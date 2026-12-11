@@ -557,6 +557,38 @@ body{letter-spacing:-.005em}
 .nvi{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:light-dark(#eaf2fd,#16233a);color:#1f4fa3}.nvi svg{width:22px;height:22px}
 .nvt{flex:1}.nvt b{display:block;font-size:15px}.nvt small{display:block;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.5}.nvcard>svg{width:18px;height:18px;color:var(--mute);flex:none}
 .nvcard:hover .nvt b{color:#1f4fa3}.nvcard:hover .nvi{background:#1f4fa3;color:#fff}
+.bans .banner.bnp{background:radial-gradient(120% 140% at 100% 0%,#4f7fd6 0%,#2a4c9a 55%,#18295a 100%)!important}
+.bans .banner.bnp::before{background:linear-gradient(90deg,rgba(10,16,40,.7) 0%,rgba(10,16,40,.3) 60%,rgba(10,16,40,.05) 100%)!important}
+.bans .banner.bnp .pen::before{content:"● ";color:#5be08f}
+.bans .banner.bnp::after{content:"";position:absolute;right:180px;top:50%;transform:translateY(-50%);width:160px;height:150px;opacity:.2;z-index:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.5h11v7H8l-3 2.5v-2.5H3z'/%3E%3Cpath d='M14 9.5h7v6.5h-2v2.2l-2.8-2.2H11v-2.5'/%3E%3C/svg%3E")}
+@media (max-width:999px){.bans .banner.bnp::after{right:-10px;top:-6px;transform:none}}
+.plz .plzjoin{display:grid;gap:18px}.pjl h3{margin:4px 0 6px;font-size:22px;font-weight:700;letter-spacing:-.03em}.pjl>p{margin:0 0 10px;color:var(--mute);font-size:14px;line-height:1.6}
+.pq{margin:14px 0 8px!important;font-weight:700;font-size:14px;color:var(--ink)!important}
+.pjc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pjc button{display:grid;justify-items:center;gap:4px;padding:10px 4px 8px;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.pjc button:hover{border-color:#b9d2f3}.pjc button.on{border-color:#1f4fa3;background:light-dark(#eaf2fd,#16233a);box-shadow:inset 0 0 0 1px #1f4fa3;font-weight:700}
+#pnick{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.pgo{margin-top:14px;min-height:50px;padding:0 24px;border-radius:4px;background:var(--ink)!important;color:var(--bg)!important;font-weight:700}.pmsg{color:#b4432c;font-size:13px;min-height:1em}
+.pjr{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;border:1px solid var(--line)}.pjr svg{position:absolute;inset:0;width:100%;height:100%}
+.plzwrap{display:grid;gap:14px}
+.plzst{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;user-select:none;touch-action:manipulation}
+.plzbg{position:absolute;inset:0;width:100%;height:100%}.plzbg,svg.av{stroke:none}.plzbg text{stroke:none}
+.pav{position:absolute;transform:translate(-50%,-92%);transition:left .9s ease,top .9s ease;display:grid;justify-items:center;pointer-events:none}
+.pav svg{width:clamp(36px,5vw,56px);height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
+.pn{margin-top:-2px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.92);color:#222;border-radius:999px;padding:1px 8px;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pav.me .pn{background:#1f4fa3;color:#fff}.pav.bot .pn{background:#ffd84d;color:#222}
+.pb{position:absolute;bottom:100%;left:50%;transform:translate(-50%,4px);max-width:220px;width:max-content;background:#fff;color:#222;border:1.5px solid #222;border-radius:12px;padding:6px 10px;font-size:13px;line-height:1.45;opacity:0;transition:opacity .2s,transform .2s;word-break:keep-all}
+.pb::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#222}
+.pb.show{opacity:1;transform:translate(-50%,-4px)}
+.plzon{position:absolute;left:12px;top:12px;background:rgba(17,17,17,.75);color:#fff;font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px}
+.plzside{display:grid;gap:8px}
+.plzlog{height:260px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:6px}
+.pl{display:flex;align-items:flex-start;gap:6px;font-size:14px;line-height:1.5}.pl svg{flex:none;width:22px;height:auto}.pl b{flex:none;font-weight:700}.pl span{word-break:break-word}
+.pl.sys{color:var(--mute);font-size:12.5px;justify-content:center}
+.plzin{display:flex;gap:8px}.plzin input{flex:1;min-width:0;min-height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
+.plzin .hb1{min-height:48px;padding:0 20px;border-radius:4px;background:var(--ink)!important;color:var(--bg)!important;font-weight:700}
+.plzhelp{margin:0;font-size:12.5px;color:var(--mute)}.plzhelp button{margin-left:6px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+@media (min-width:1000px){.plz{max-width:1280px!important}.plz .plzjoin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:40px}
+ .plzwrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.plzlog{height:calc((100vw - 96px - 354px)*.5625 - 110px);min-height:260px;max-height:440px}}
 /* end simpler */
 </style>
 </head>
@@ -759,6 +791,7 @@ V.home=()=>{
  <div class="heroBody"><div class="heroTxt"><p class="pen big">호스텔 창업,<br>이제는 쉽게</p><p>이론부터 현장, 서류, 인허가까지 한 곳에서.</p><div class="heroCta"><button class="hb1" data-go="guide">단계별 가이드 시작</button><button class="hb2" data-go="contents">호스텔 이론 읽기 →</button></div></div><div class="heroImg"><img src="hero-m.jpg" alt="불 켜진 저녁의 호스텔 건물"></div></div></div>
  <div class="sheet"><div class="tiles">${tiles.map(t=>{const inner=`<span style="color:var(--${t[4]})">${ic(t[2])}</span><b>${t[0]}</b><span>${t[1].replace('\n','<br>')}</span>`;return t[6]?`<a class="tile" style="background:var(--${t[3]});text-decoration:none;color:inherit" href="${t[6]}" target="_blank" rel="noopener">${inner}</a>`:`<button class="tile" style="background:var(--${t[3]})" data-go="${t[5]}">${inner}</button>`}).join('')}</div>
  <div class="bans"><button class="banner" data-go="guide">${ic('clip')}<div style="flex:1"><span class="pen">지금 바로 시작해보세요!</span><b>호스텔 창업, 단계별 가이드</b><small>꼭 필요한 정보만 골라서, 순서대로 안내해 드려요.</small></div><span class="go">바로가기 →</span></button>
+ <button class="banner bnp" data-go="plaza">${ic('people')}<div style="flex:1"><span class="pen">지금 접속한 사람들과 실시간으로!</span><b>사이버 광장</b><small>캐릭터를 고르고 광장을 돌아다니며, 궁금한 걸 말풍선으로 바로 물어봐요.</small></div><span class="go">입장하기 →</span></button>
  <button class="banner bng" data-go="experts">${ic('hat')}<div style="flex:1"><span class="pen">혼자 하지 않아도 돼요!</span><b>전문가 추천</b><small>건축사·행정사 등 호스텔 창업을 도와줄 분야별 전문가를 소개해요.</small></div><span class="go">바로가기 →</span></button></div></div>
  <div class="duo"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
 <div class="sec"><div class="sh"><h2>창업 내비게이터</h2></div><button class="nvcard" data-go="navi"><span class="nvi">${ic('map')}</span><span class="nvt"><b>지금 내 단계, 다음엔 뭘 해야 할까?</b><small>단계와 상황을 고르면 할 일 · 준비물 · 전화할 곳을 알려 드려요.</small></span>${ic('next')}</button></div></div>
@@ -1058,7 +1091,7 @@ const NAV=[['home','home','홈'],['contents','book','콘텐츠'],['guide','sched
 const navOf=v=>({findvideo:'home',callbook:'home',call:'home',stage:'guide',rmimg:'guide',img:'home',info:'contents',expert:'home',bizplan:'home',dc:'home',ck:'home',contents:'contents',read:'contents',part:'contents',guide:'guide',community:'community',my:'my'}[v]||'home');
 const SIDE=[['공부하기',[['home','home','홈'],['contents','book','호스텔 이론'],['guide','sched','창업 로드맵'],['gloss','abc','용어 북 100선'],['exam','quiz','호스텔 문제풀기']]],
 ['현장 · 서류',[['checklist','map','임장 체크리스트'],['findvideo','search','매물 찾는 방법'],['docs','doc','서류 준비'],['callbook','phone','관공서 문의'],['edu','shield','교육환경보호구역'],['experts','hat','전문가 추천'],['https://akaopen28-create.github.io/flame-check/','flame','방염 체크 카메라']]],
-['자료실',[['etc','clip','기타 자료'],['gallery','bmk','이미지로 보는 호스텔'],['https://akaopen28-create.github.io/hostel-law/','law','호스텔 법령집'],['community','people','커뮤니티 · Q&A'],['my','user','마이페이지']]]];
+['자료실',[['plaza','people','사이버 광장'],['etc','clip','기타 자료'],['gallery','bmk','이미지로 보는 호스텔'],['https://akaopen28-create.github.io/hostel-law/','law','호스텔 법령집'],['community','people','커뮤니티 · Q&A'],['my','user','마이페이지']]]];
 const sideOf=v=>({gallery:'etc',img:'etc',findvideo:'etc',callbook:'etc',call:'etc',quiz:'exam',read:'contents',part:'contents',info:'contents',stage:'guide',rmimg:'guide',ck:'checklist',dc:'docs',bizplan:'docs',call:'callbook',expert:'experts',img:'gallery',search:''}[v]??v);
 function renderSide(v){const cur=sideOf(v);const gi=SIDE.findIndex(g=>g[1].some(x=>x[0]===cur));$('#gh').innerHTML=`<div class="ghin"><button class="glogo" data-go="home"><b>고마운 숙박왕</b><small>HOSTEL GUIDE</small></button>
 <nav class="gnav" aria-label="주 메뉴">${SIDE.map((g,i)=>`<div class="gg${gi===i?' on':''}"><button class="gt" aria-haspopup="true">${g[0]}</button><div class="gdrop"><div class="gdin"><p class="eyebrow dk">${['STUDY','FIELD & PAPERS','LIBRARY'][i]}</p><div class="gcols">${g[1].map(x=>x[0].startsWith('http')?`<a class="gi" href="${x[0]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${ic(x[1])}<span>${x[2]} ↗</span></a>`:`<button class="gi${cur===x[0]?' on':''}" data-go="${x[0]}">${ic(x[1])}<span>${x[2]}</span></button>`).join('')}</div></div></div></div>`).join('')}</nav>
@@ -1145,6 +1178,7 @@ function paperHTML(){const st=EXST.find(x=>x[0]===EX.stage)[1];const done=Object
 function exStats(){const pool=BANK.filter(b=>EX.stage==='all'||b.p===EX.stage);const seen=pool.filter(b=>EXS.seen[b.id]).length;const rate=EXS.solved?Math.round(EXS.correct/EXS.solved*100):0;
  return `지금까지 <b>${EXS.solved}문제</b> 풀었고 정답률 <b>${rate}%</b>예요 · 이 단계 문제 ${pool.length}개 중 ${seen}개가 나왔어요`}
 V.navi=()=>top('호스텔 창업 내비게이터')+`<div class="pad"><p class="lead">지금 단계와 상황을 고르면, 다음에 할 일과 준비할 것을 알려 드려요.</p><div id="naviw">${naviHTML()}</div></div>`;
+V.plaza=()=>top('사이버 광장')+`<div class="pad plz"><div id="plzw"></div></div>`;
 V.etc=()=>top('기타 자료')+`<div class="pad"><p class="lead">현장에서 바로 써먹는 자료를 모았어요.</p><div class="etcg">
  <button class="etc e1" data-go="findvideo"><span class="ek">▶ 영상 · 약 3분 40초</span><b>호스텔 매물 찾는 방법</b><small>네이버부동산부터 건축물대장까지, 순서대로 따라 해요.</small><span class="eg">바로가기 →</span></button>
  <button class="etc e3" data-go="gallery"><span class="ek">이미지 6장 · 저장 가능</span><b>이미지로 보는 호스텔</b><small>호스텔 창업에 필요한 내용을 한 장씩 그림으로 정리했어요.</small><span class="eg">바로가기 →</span></button>
@@ -1205,11 +1239,90 @@ function naviHTML(){return `<div class="navi"><div class="nvin"><p class="nvq">1
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nvst],[data-nvfl],[data-nvreset]');if(!b)return;
  if(b.dataset.nvst)NV.st=b.dataset.nvst;else if(b.dataset.nvfl){NV.fl[b.dataset.nvfl]=!NV.fl[b.dataset.nvfl]}else{NV={st:'',fl:{}}}
  nvSave();const w=$('#naviw');if(w)w.innerHTML=naviHTML()});
+/* ===== 사이버 광장 ===== */
+const SB_URL='',SB_KEY='';   /* Supabase Project URL / anon key — 받으면 채움 */
+const PLZ_CH=[['traveler','배낭 여행자','#3f8a68'],['builder','건축 소장','#e0a21b'],['boss','숙소 사장님','#2f4f8f'],['host','호스트','#c2452a'],['student','예비 창업자','#7a5af0'],['manager','운영 매니저','#1f9a8a']];
+const plzAv=(c,sz=56)=>{const k=PLZ_CH.find(x=>x[0]===c)||PLZ_CH[0];const col=k[2];
+ const acc={traveler:`<rect x="35" y="36" width="12" height="18" rx="4" fill="#8a6a4a"/><path d="M37 38h8" stroke="#5e4630" stroke-width="2"/>`,
+  builder:`<path d="M16 21a16 12 0 0 1 32 0z" fill="#ffd84d"/><rect x="13" y="19" width="38" height="5" rx="2.5" fill="#f2bd16"/><rect x="29" y="11" width="6" height="8" rx="2" fill="#f2bd16"/>`,
+  boss:`<path d="M29 40l3 3 3-3-3 14z" fill="#e5484d"/>`,
+  host:`<path d="M20 15c4-6 20-6 24 0l-2 4H22z" fill="#3a2a20"/><circle cx="44" cy="14" r="4" fill="#ffd84d"/>`,
+  student:`<circle cx="26" cy="25" r="4.2" fill="none" stroke="#222" stroke-width="1.8"/><circle cx="38" cy="25" r="4.2" fill="none" stroke="#222" stroke-width="1.8"/><path d="M30.2 25h3.6" stroke="#222" stroke-width="1.8"/>`,
+  manager:`<path d="M17 19c3-9 27-9 30 0" fill="none" stroke="#333" stroke-width="2.4"/><rect x="13" y="20" width="6" height="9" rx="3" fill="#333"/><rect x="45" y="20" width="6" height="9" rx="3" fill="#333"/>`}[k[0]]||'';
+ return `<svg class="av" viewBox="0 0 64 72" width="${sz}" height="${sz*72/64}" aria-hidden="true"><ellipse cx="32" cy="68" rx="15" ry="3.5" fill="rgba(0,0,0,.18)"/><path d="M16 66c0-14 7-22 16-22s16 8 16 22z" fill="${col}"/><circle cx="32" cy="25" r="15" fill="#ffd9b8"/><path d="M17 22c1-9 8-14 15-14s14 5 15 14c-5-4-11-5-15-5s-10 1-15 5z" fill="#3a2a20"/><circle cx="26.5" cy="27" r="2" fill="#222"/><circle cx="37.5" cy="27" r="2" fill="#222"/><path d="M28 33q4 3 8 0" stroke="#c0503b" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="22" cy="31" r="2.4" fill="#ffb3a1" opacity=".7"/><circle cx="42" cy="31" r="2.4" fill="#ffb3a1" opacity=".7"/>${acc}</svg>`};
+const PLZ_BG=`<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" class="plzbg" aria-hidden="true">
+<defs><pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#efe9dd"/><path d="M0 0h40v40" fill="none" stroke="#e2d9c8" stroke-width="2"/></pattern>
+<radialGradient id="pool" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#bfe3f7"/><stop offset="1" stop-color="#7cc3e8"/></radialGradient></defs>
+<rect width="1000" height="560" fill="url(#tile)"/>
+<rect width="1000" height="150" fill="#dfeaf6"/><rect y="140" width="1000" height="14" fill="#cfd9e6"/>
+<g><rect x="380" y="20" width="240" height="124" fill="#fff"/><rect x="370" y="12" width="260" height="14" rx="4" fill="#1e3a8a"/>
+<g fill="#1e3a8a"><rect x="400" y="40" width="34" height="30" rx="4"/><rect x="483" y="40" width="34" height="30" rx="4"/><rect x="566" y="40" width="34" height="30" rx="4"/></g>
+<rect x="470" y="92" width="60" height="52" fill="#ffd25a"/><rect x="448" y="76" width="104" height="18" rx="4" fill="#1e3a8a"/><text x="500" y="89" text-anchor="middle" font-size="11" font-weight="800" fill="#ffd84d" letter-spacing="2" font-family="Pretendard,sans-serif">HOSTEL</text></g>
+<g fill="#c9dbf6"><rect x="60" y="50" width="110" height="94" rx="6"/><rect x="820" y="40" width="120" height="104" rx="6"/></g>
+<g><circle cx="500" cy="330" r="92" fill="#d8cdb8"/><circle cx="500" cy="330" r="76" fill="url(#pool)"/><circle cx="500" cy="330" r="16" fill="#e8f6ff"/><path d="M500 300v22M488 312c4-10 20-10 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+<g fill="#8a6a4a"><rect x="120" y="270" width="110" height="16" rx="4"/><rect x="770" y="270" width="110" height="16" rx="4"/><rect x="120" y="460" width="110" height="16" rx="4"/><rect x="770" y="460" width="110" height="16" rx="4"/></g>
+<g><circle cx="70" cy="210" r="34" fill="#3fae7d"/><circle cx="930" cy="210" r="34" fill="#3fae7d"/><circle cx="70" cy="520" r="34" fill="#5cc394"/><circle cx="930" cy="520" r="34" fill="#5cc394"/></g>
+<g><rect x="210" y="170" width="130" height="44" rx="8" fill="#fff" stroke="#1e3a8a" stroke-width="2"/><text x="275" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a" font-family="Pretendard,sans-serif">질문 벤치</text>
+<rect x="660" y="170" width="130" height="44" rx="8" fill="#fff" stroke="#1f9a8a" stroke-width="2"/><text x="725" y="198" text-anchor="middle" font-size="15" font-weight="700" fill="#1f9a8a" font-family="Pretendard,sans-serif">수다 카페</text></g>
+</svg>`;
+let PLZ={me:null,sb:null,ch:null,peers:{},log:[],demo:false,last:0,bots:null};
+try{const m=JSON.parse(localStorage.getItem('sbk_plaza_me')||'null');if(m&&m.nick)PLZ.saved=m}catch(e){}
+const PLZ_BAD=['시발','씨발','ㅅㅂ','병신','ㅂㅅ','개새','좆','존나','fuck','shit'];
+const plzClean=t=>{t=String(t).replace(/\s+/g,' ').trim().slice(0,100);t=t.replace(/https?:\/\/\S+|www\.\S+/gi,'(링크 생략)');PLZ_BAD.forEach(w=>{t=t.split(w).join('*'.repeat(w.length))});return t};
+function plazaView(){const s=PLZ.saved||{};
+ if(!PLZ.me)return `<div class="plzjoin"><div class="pjl"><p class="eyebrow dk">CYBER PLAZA</p><h3>캐릭터를 고르고 광장에 들어와요</h3><p>지금 접속한 예비 창업자들과 말풍선으로 궁금한 걸 바로 물어보는 공간이에요. 대화는 저장되지 않고, 나가면 사라져요.</p>
+ <p class="pq">1. 캐릭터 고르기</p><div class="pjc">${PLZ_CH.map((c,i)=>`<button class="${(s.char||'traveler')===c[0]?'on':''}" data-pch="${c[0]}">${plzAv(c[0],48)}<span>${c[1]}</span></button>`).join('')}</div>
+ <p class="pq">2. 닉네임</p><input id="pnick" maxlength="12" placeholder="예: 마포 예비사장" value="${esc(s.nick||'')}" autocomplete="off">
+ <button class="hb1 pgo" data-pjoin>광장 입장하기</button><p class="pmsg" id="pmsg"></p></div>
+ <div class="pjr">${PLZ_BG}</div></div>`;
+ return `<div class="plzwrap"><div class="plzst" id="plzst">${PLZ_BG}<div id="plzppl"></div><div class="plzon" id="plzon"></div></div>
+ <div class="plzside"><div class="plzlog" id="plzlog"></div><form class="plzin" id="plzin"><input id="plzmsg" maxlength="100" placeholder="궁금한 걸 물어보세요 (Enter로 보내기)" autocomplete="off"><button class="hb1">보내기</button></form>
+ <p class="plzhelp">광장 바닥을 누르면 그곳으로 걸어가요 · 대화는 저장되지 않아요 · 링크와 욕설은 자동으로 가려져요 <button data-pleave>나가기</button></p></div></div>`}
+function plzRenderPeople(){const box=$('#plzppl');if(!box)return;const all={...PLZ.peers};if(PLZ.me)all[PLZ.me.id]=PLZ.me;
+ const ids=Object.keys(all);box.querySelectorAll('.pav').forEach(el=>{if(!all[el.dataset.id])el.remove()});
+ ids.forEach(id=>{const p=all[id];let el=box.querySelector(`.pav[data-id="${CSS.escape(id)}"]`);
+  if(!el){el=document.createElement('div');el.className='pav'+(PLZ.me&&id===PLZ.me.id?' me':'')+(p.bot?' bot':'');el.dataset.id=id;el.innerHTML=`<div class="pb"></div>${plzAv(p.char)}<span class="pn"></span>`;box.appendChild(el)}
+  el.querySelector('.pn').textContent=p.nick+(p.bot?' · 안내':'')+(PLZ.me&&id===PLZ.me.id?' (나)':'');el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.zIndex=Math.round(p.y*10)});
+ const on=$('#plzon');if(on)on.textContent=PLZ.demo?'연결 준비 중 · 혼자 둘러보기 모드':`지금 광장에 ${ids.filter(i=>!all[i].bot).length}명`}
+function plzBubble(id,text){const el=document.querySelector(`.pav[data-id="${CSS.escape(id)}"] .pb`);if(!el)return;el.textContent=text;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),7000)}
+function plzAddLog(m){PLZ.log.push(m);if(PLZ.log.length>80)PLZ.log.shift();const lg=$('#plzlog');if(!lg)return;
+ const d=document.createElement('div');d.className='pl'+(m.sys?' sys':'');if(m.sys){d.textContent=m.text}else{const b=document.createElement('b');b.textContent=m.nick;const s=document.createElement('span');s.textContent=m.text;d.innerHTML=plzAv(m.char,22);d.append(b,s)}
+ lg.appendChild(d);lg.scrollTop=lg.scrollHeight;if(!m.sys)plzBubble(m.id,m.text)}
+function plzSay(text){text=plzClean(text);if(!text)return;const now=Date.now();if(now-PLZ.last<2000){plzAddLog({sys:1,text:'조금만 천천히 보내 주세요 (2초 간격)'});return}PLZ.last=now;
+ const m={id:PLZ.me.id,nick:PLZ.me.nick,char:PLZ.me.char,text};plzAddLog(m);if(PLZ.ch)PLZ.ch.send({type:'broadcast',event:'chat',payload:m});else if(PLZ.demo)plzBotReply(text)}
+function plzMove(x,y){x=Math.max(4,Math.min(96,x));y=Math.max(34,Math.min(94,y));PLZ.me.x=x;PLZ.me.y=y;plzRenderPeople();
+ if(PLZ.ch){PLZ.ch.send({type:'broadcast',event:'move',payload:{id:PLZ.me.id,x,y}});clearTimeout(PLZ._tk);PLZ._tk=setTimeout(()=>PLZ.ch&&PLZ.ch.track({nick:PLZ.me.nick,char:PLZ.me.char,x:PLZ.me.x,y:PLZ.me.y}),800)}}
+function plzBotReply(t){const g=PLZ.peers.bot1;if(!g)return;setTimeout(()=>{const r=/주차/.test(t)?'주차는 호스텔 이론 3파트에 정리돼 있어요. 사용승인 5년·1,000㎡ 미만 예외도 꼭 보세요!':/학교|교육/.test(t)?'학교 근처라면 교육환경보호구역 메뉴에서 심의 이력부터 확인해 보세요.':/어디서|처음|시작/.test(t)?'처음이라면 홈의 창업 내비게이터에서 지금 단계를 골라 보세요!':'좋은 질문이에요! 실시간 연결이 열리면 다른 분들이 답해 줄 거예요.';
+ plzAddLog({id:'bot1',nick:g.nick,char:g.char,text:r})},900)}
+function plzStartDemo(){PLZ.demo=true;PLZ.peers={bot1:{nick:'숙박왕',char:'boss',x:62,y:58,bot:1}};plzRenderPeople();
+ plzAddLog({sys:1,text:'실시간 연결이 아직 준비 중이라, 지금은 혼자 둘러보기 모드예요.'});setTimeout(()=>plzAddLog({id:'bot1',nick:'숙박왕',char:'boss',text:'어서 오세요! 바닥을 눌러 걸어 보고, 아래 칸에 궁금한 걸 적어 보세요.'}),600)}
+function plzLoadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function plzConnect(){if(!SB_URL||!SB_KEY){plzStartDemo();return}
+ try{await plzLoadSB();PLZ.sb=PLZ.sb||window.supabase.createClient(SB_URL,SB_KEY);
+  const ch=PLZ.sb.channel('plaza',{config:{presence:{key:PLZ.me.id},broadcast:{self:false}}});PLZ.ch=ch;
+  ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();const np={};Object.keys(st).forEach(k=>{if(k===PLZ.me.id)return;const v=st[k][0];if(v)np[k]={nick:String(v.nick||'손님').slice(0,12),char:v.char,x:+v.x||50,y:+v.y||70,...(PLZ.peers[k]?{x:PLZ.peers[k].x,y:PLZ.peers[k].y}:{})}});PLZ.peers=np;plzRenderPeople()});
+  ch.on('presence',{event:'join'},({key,newPresences})=>{if(key!==PLZ.me.id&&newPresences[0])plzAddLog({sys:1,text:`${String(newPresences[0].nick||'손님').slice(0,12)} 님이 광장에 들어왔어요`})});
+  ch.on('broadcast',{event:'move'},({payload:p})=>{const q=PLZ.peers[p.id];if(q){q.x=+p.x;q.y=+p.y;plzRenderPeople()}});
+  ch.on('broadcast',{event:'chat'},({payload:p})=>{if(!p||!p.id||p.id===PLZ.me.id)return;plzAddLog({id:p.id,nick:String(p.nick||'손님').slice(0,12),char:p.char,text:plzClean(p.text)})});
+  ch.subscribe(async s=>{if(s==='SUBSCRIBED'){await ch.track({nick:PLZ.me.nick,char:PLZ.me.char,x:PLZ.me.x,y:PLZ.me.y});plzAddLog({sys:1,text:'광장에 들어왔어요. 반갑게 인사해 보세요!'})}
+   else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'){plzAddLog({sys:1,text:'연결이 불안정해요. 잠시 후 다시 들어와 주세요.'})}})}
+ catch(e){plzStartDemo()}}
+function plzLeave(){try{if(PLZ.ch&&PLZ.sb)PLZ.sb.removeChannel(PLZ.ch)}catch(e){}PLZ.ch=null;PLZ.me=null;PLZ.peers={};PLZ.log=[];PLZ.demo=false;const w=$('#plzw');if(w)w.innerHTML=plazaView()}
+function plazaInit(){const w=$('#plzw');if(!w)return;w.innerHTML=plazaView();if(PLZ.me){plzRenderPeople();PLZ.log.slice().forEach(()=>{});}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pch],[data-pjoin],[data-pleave]');
+ if(b){if(b.dataset.pch){document.querySelectorAll('[data-pch]').forEach(x=>x.classList.toggle('on',x===b));PLZ.saved={...(PLZ.saved||{}),char:b.dataset.pch}}
+  else if(b.dataset.pjoin!=null){const nick=plzClean($('#pnick').value).slice(0,12);if(nick.length<2){$('#pmsg').textContent='닉네임을 두 글자 이상 적어 주세요.';return}
+   const ch=(document.querySelector('[data-pch].on')||{}).dataset?.pch||'traveler';PLZ.saved={nick,char:ch};try{localStorage.setItem('sbk_plaza_me',JSON.stringify(PLZ.saved))}catch(e){}
+   PLZ.me={id:'u'+Math.random().toString(36).slice(2,10),nick,char:ch,x:20+Math.random()*60,y:70+Math.random()*15};$('#plzw').innerHTML=plazaView();plzRenderPeople();plzConnect()}
+  else plzLeave();return}
+ const st=e.target.closest('#plzst');if(st&&PLZ.me&&!e.target.closest('.pav')){const r=st.getBoundingClientRect();plzMove((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)}});
+document.addEventListener('submit',e=>{if(e.target.id!=='plzin')return;e.preventDefault();const i=$('#plzmsg');if(PLZ.me){plzSay(i.value);i.value=''}});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
  renderSide(v);
  const n=navOf(v);$('#nav').innerHTML=NAV.map(x=>`<button data-go="${x[0]}" class="${n===x[0]?'on':''}" aria-label="${x[2]}">${ic(x[1])}${x[2]}</button>`).join('');
+ if(v==='plaza')plazaInit();else if(PLZ.me)plzLeave();
  if(v==='gloss'){renderGloss();$('#gsearch').addEventListener('input',e=>{gq=e.target.value;renderGloss()})}
  if(v==='search'){renderSearch();const i=$('#ssearch');i.addEventListener('input',e=>{sq=e.target.value;renderSearch()});if(!sq)i.focus()}
  if(focus){const el=document.getElementById('s-'+focus);if(el){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));return}}
