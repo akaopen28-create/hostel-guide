@@ -1263,7 +1263,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-nvst],[dat
  if(b.dataset.nvst)NV.st=b.dataset.nvst;else if(b.dataset.nvfl){NV.fl[b.dataset.nvfl]=!NV.fl[b.dataset.nvfl]}else{NV={st:'',fl:{}}}
  nvSave();const w=$('#naviw');if(w)w.innerHTML=naviHTML()});
 /* ===== 우리끼리 대화방 ===== */
-const SB_URL='',SB_KEY='';   /* Supabase Project URL / anon key — 받으면 채움 */
+const SB_URL='https://wbfyjdzbicusxqopqpmv.supabase.co',SB_KEY='sb_publishable_RrWGvpWWap7Nqs9tWsRNVQ_sc77wrwP';
+const SB_ON=/(^|\.)github\.io$/.test(location.hostname);   /* claude.ai에서는 바깥 서버 접속이 막혀 있어 깃허브 사이트에서만 연결 */   /* Supabase Project URL / anon key — 받으면 채움 */
 const PLZ_CH=[['traveler','여행 토끼','#5fb38a'],['builder','소장님 곰','#f59e2b'],['boss','사장님 고양이','#2f4f8f'],['host','호스트 강아지','#e0664f'],['student','공부 펭귄','#7a5af0'],['manager','매니저 여우','#1f9a8a']];
 const plzAv=(c,sz=56)=>{const k=PLZ_CH.find(x=>x[0]===c)||PLZ_CH[0],K=k[0],bc=k[2];
  const F={traveler:'#fff7f0',builder:'#c58b5c',boss:'#f4b35e',host:'#f6e7cf',student:'#2f3a4f',manager:'#f07f3c'}[K];
@@ -1349,7 +1350,7 @@ function plzRenderPeople(){const box=$('#plzppl');if(!box)return;const all={...P
  ids.forEach(id=>{const p=all[id];let el=box.querySelector(`.pav[data-id="${CSS.escape(id)}"]`);
   if(!el){el=document.createElement('div');el.className='pav'+(PLZ.me&&id===PLZ.me.id?' me':'')+(p.bot?' bot':'');el.dataset.id=id;el.innerHTML=`<div class="pb"></div>${plzAv(p.char)}<span class="pn"></span>`;box.appendChild(el)}
   el.querySelector('.pn').textContent=p.nick+(p.bot?' · 안내':'')+(PLZ.me&&id===PLZ.me.id?' (나)':'');el.style.left=p.x+'%';el.style.top=p.y+'%';el.style.zIndex=Math.round(p.y*10)});
- const on=$('#plzon');if(on)on.textContent=PLZ.demo?'연결 준비 중 · 혼자 둘러보기 모드':`지금 대화방에 ${ids.filter(i=>!all[i].bot).length}명`}
+ const on=$('#plzon');if(on)on.textContent=PLZ.demo?'혼자 둘러보기 모드':`지금 대화방에 ${ids.filter(i=>!all[i].bot).length}명`}
 function plzBubble(id,text){const el=document.querySelector(`.pav[data-id="${CSS.escape(id)}"] .pb`);if(!el)return;el.textContent=text;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),7000)}
 function plzAddLog(m){PLZ.log.push(m);if(PLZ.log.length>80)PLZ.log.shift();const lg=$('#plzlog');if(!lg)return;
  const d=document.createElement('div');d.className='pl'+(m.sys?' sys':'');if(m.sys){d.textContent=m.text}else{const b=document.createElement('b');b.textContent=m.nick;const s=document.createElement('span');s.textContent=m.text;d.innerHTML=plzAv(m.char,22);d.append(b,s)}
@@ -1361,9 +1362,9 @@ function plzMove(x,y){x=Math.max(4,Math.min(96,x));y=Math.max(34,Math.min(94,y))
 function plzBotReply(t){const g=PLZ.peers.bot1;if(!g)return;setTimeout(()=>{const r=/주차/.test(t)?'주차는 호스텔 이론 3파트에 정리돼 있어요. 사용승인 5년·1,000㎡ 미만 예외도 꼭 보세요!':/학교|교육/.test(t)?'학교 근처라면 교육환경보호구역 메뉴에서 심의 이력부터 확인해 보세요.':/어디서|처음|시작/.test(t)?'처음이라면 홈의 창업 내비게이터에서 지금 단계를 골라 보세요!':'좋은 질문이에요! 실시간 연결이 열리면 다른 분들이 답해 줄 거예요.';
  plzAddLog({id:'bot1',nick:g.nick,char:g.char,text:r})},900)}
 function plzStartDemo(){PLZ.demo=true;PLZ.peers={bot1:{nick:'숙박왕',char:'boss',x:62,y:58,bot:1}};plzRenderPeople();
- plzAddLog({sys:1,text:'실시간 연결이 아직 준비 중이라, 지금은 혼자 둘러보기 모드예요.'});setTimeout(()=>plzAddLog({id:'bot1',nick:'숙박왕',char:'boss',text:'어서 오세요! 모닥불 쪽으로 걸어와 보고, 아래 칸에 궁금한 걸 적어 보세요.'}),600)}
-function plzLoadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
-async function plzConnect(){if(!SB_URL||!SB_KEY){plzStartDemo();return}
+ plzAddLog({sys:1,text:SB_ON?'연결이 잠시 원활하지 않아 혼자 둘러보기 모드로 열었어요.':'이 화면에서는 실시간 연결이 안 돼서 혼자 둘러보기 모드예요. 여럿이 대화하려면 akaopen28-create.github.io/hostel-guide 에서 들어와 주세요.'});setTimeout(()=>plzAddLog({id:'bot1',nick:'숙박왕',char:'boss',text:'어서 오세요! 모닥불 쪽으로 걸어와 보고, 아래 칸에 궁금한 걸 적어 보세요.'}),600)}
+function plzLoadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function plzConnect(){if(!SB_URL||!SB_KEY||!SB_ON){plzStartDemo();return}
  try{await plzLoadSB();PLZ.sb=PLZ.sb||window.supabase.createClient(SB_URL,SB_KEY);
   const ch=PLZ.sb.channel('plaza',{config:{presence:{key:PLZ.me.id},broadcast:{self:false}}});PLZ.ch=ch;
   ch.on('presence',{event:'sync'},()=>{const st=ch.presenceState();const np={};Object.keys(st).forEach(k=>{if(k===PLZ.me.id)return;const v=st[k][0];if(v)np[k]={nick:String(v.nick||'손님').slice(0,12),char:v.char,x:+v.x||50,y:+v.y||70,...(PLZ.peers[k]?{x:PLZ.peers[k].x,y:PLZ.peers[k].y}:{})}});PLZ.peers=np;plzRenderPeople()});
@@ -1386,8 +1387,8 @@ document.addEventListener('submit',e=>{if(e.target.id!=='plzin')return;e.prevent
 /* ===== 우리끼리 게시판 (후기·질문) ===== */
 const BD_CAT=[['후기','#1f9a8a'],['질문','#1f4fa3'],['정보','#c27a1a'],['잡담','#7a5af0']];
 let BD={cat:'전체',mode:'list',id:null,rows:null,err:'',busy:false,wcat:'질문'};
-const bdLive=()=>!!(SB_URL&&SB_KEY);
-const bdHead=()=>({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'});
+const bdLive=()=>!!(SB_URL&&SB_KEY&&SB_ON);
+const bdHead=()=>({apikey:SB_KEY,'Content-Type':'application/json'});
 const bdNotice={id:0,kind:'q',cat:'공지',nick:'고마운 숙박왕',title:'우리끼리 게시판 이용 안내',created_at:'2026-12-12T00:00:00Z',parent_id:null,
  body:'호스텔 창업 후기, 궁금한 점, 알게 된 정보를 자유롭게 남겨 주세요.\n\n· 서로 존중하는 말로 써 주세요.\n· 전화번호·주소 같은 개인정보는 올리지 마세요.\n· 광고·도배 글은 관리자가 지울 수 있어요.\n· 법령 해석은 지역마다 다를 수 있으니, 최종 확인은 관할 구청과 건축사에게 받으세요.'};
 function bdLocal(){try{return JSON.parse(localStorage.getItem('sbk_board_local')||'[]')}catch(e){return[]}}
@@ -1407,7 +1408,7 @@ const bdTag=c=>{const k=BD_CAT.find(x=>x[0]===c);return `<span class="bdt" style
 const bdTxt=t=>esc(t).replace(/\n/g,'<br>');
 function bdNick(){return (PLZ.saved&&PLZ.saved.nick)||''}
 function bdView(){
- const note=bdLive()?'':`<p class="bdnote">아직 실시간 연결 전이라, 지금 쓰는 글은 <b>이 기기에만</b> 저장돼요. 연결되면 모두가 함께 보는 게시판이 돼요.</p>`;
+ const note=bdLive()?'':`<p class="bdnote">이 화면에서는 바깥 서버에 연결할 수 없어 글이 <b>이 기기에만</b> 저장돼요. 모두가 함께 보는 게시판은 <a href="https://akaopen28-create.github.io/hostel-guide/#plaza-board" target="_blank" rel="noopener">고마운 숙박왕 사이트</a>에서 이용해 주세요.</p>`;
  if(BD.rows===null)return note+`<p class="bdempty">불러오는 중…</p>`;
  const posts=[bdNotice,...BD.rows.filter(x=>x.kind==='q')],cm=id=>BD.rows.filter(x=>x.kind==='a'&&x.parent_id===id);
  if(BD.mode==='write')return note+`<form class="bdform" id="bdw"><p class="bdl">말머리</p><div class="bdcats">${BD_CAT.map(c=>`<button type="button" data-bwc="${c[0]}" class="${BD.wcat===c[0]?'on':''}" style="--c:${c[1]}">${c[0]}</button>`).join('')}</div>
