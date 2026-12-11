@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="숙박왕 가이드">
+<meta name="application-name" content="숙박왕 가이드">
+<meta name="theme-color" content="#1e3a8a">
+<script>/* GitHub Pages: claude.ai 밖에서 다운로드가 되도록 */
+if(!window.claude){window.claude={use:async n=>n==='downloads'?{save:async({filename,data})=>{const blob=data instanceof Blob?data:new Blob([data]);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}}:null}}</script>
+<title>고마운 숙박왕 · 호스텔 창업 가이드북</title>
+<style>
+/* 깔끔한 UI: 하나의 서체(Pretendard), 흰 카드 + 얇은 선, 남색 하나와 노랑 포인트 하나 */
+@font-face{font-family:"Pretendard";src:url(pretendard.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f7,#0b0f17);--app:light-dark(#f7f8fa,#10151f);--card:light-dark(#fff,#171d29);
+--ink:light-dark(#191f28,#eef1f6);--mute:light-dark(#6b7684,#98a2b3);--line:light-dark(#e5e8ec,#262e3d);--line-strong:light-dark(#d1d6db,#343d4f);
+--navy:light-dark(#1e3a8a,#8fb0ff);--navyInk:light-dark(#fff,#0b0f17);--sky:light-dark(#e8f1fd,#131c2c);--sky-soft:light-dark(#f7f8fa,#10151f);
+--hl:#ffd84d;--soft:light-dark(#f2f4f6,#1d2433);
+--t1:light-dark(#eef3fd,#182238);--t2:light-dark(#eaf7f2,#14271f);--t3:light-dark(#f2efff,#201c35);--t4:light-dark(#fff4e6,#2a2115);
+--t5:light-dark(#fdeeee,#2d1a1d);--t6:light-dark(#e8f6f4,#13262a);--t7:light-dark(#eaf2fd,#162235);--t8:light-dark(#f1f0fd,#1d1c33);
+--c1:#3b6fe0;--c2:#1aa37a;--c3:#7a5af0;--c4:#f08a1c;--c5:#e5484d;--c6:#14a090;--c7:#3b82f6;--c8:#6e62e8;--ok:#1aa37a;
+--r:16px;--sh:light-dark(0 1px 2px rgba(16,24,40,.04),0 1px 2px rgba(0,0,0,.3));--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 "Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-tap-highlight-color:transparent;word-break:keep-all;overflow-wrap:break-word}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;touch-action:manipulation}a{color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:10px}
+svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--app);position:relative;padding-bottom:88px;border-inline:1px solid var(--line)}
+/* header */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:4px;padding:8px 10px;min-height:56px;background:color-mix(in srgb,var(--app) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top h1{font-size:17px;font-weight:700;margin:0 0 0 4px;flex:1;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ib{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;flex:none;transition:background .15s}.ib:hover{background:var(--soft)}.ib svg{width:22px;height:22px}
+/* home hero */
+.hero{background:var(--sky);padding:14px 18px 0;position:relative;overflow:hidden}
+.brand{display:flex;align-items:center;gap:10px;position:relative;z-index:3}
+.brand>svg{width:40px;height:40px;padding:8px;border-radius:12px;background:var(--card);color:var(--navy);stroke-width:2;flex:none;border:1px solid var(--line)}
+.brand b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;line-height:1.2}.brand small{font-size:12.5px;color:var(--mute)}.brand .sp{flex:1}
+.heroBody{position:relative;min-height:268px;display:flex}
+.heroTxt{position:relative;z-index:2;width:58%;padding:22px 0 34px}
+.pen{font-family:inherit;font-size:16px;font-weight:600;line-height:1.4;margin:0;color:var(--mute);letter-spacing:-.02em}
+.pen.big{font-size:30px;font-weight:800;line-height:1.25;margin-top:8px;color:var(--ink);letter-spacing:-.04em}
+.pen mark{background:linear-gradient(transparent 60%,var(--hl) 60%);color:inherit}
+.heroTxt>p:not(.pen){font-size:13px;color:var(--mute);margin:14px 0 0;line-height:1.55}
+.heroImg{position:absolute;right:-6px;bottom:0;width:48%;max-width:230px;mix-blend-mode:multiply;pointer-events:none}
+:root[data-theme=dark] .heroImg{mix-blend-mode:normal;opacity:.9}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .heroImg{mix-blend-mode:normal;opacity:.9}}
+.sheet{background:var(--app);border-radius:22px 22px 0 0;margin-top:-20px;position:relative;z-index:3;padding:20px 16px 4px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--card)!important;border:1px solid var(--line);border-radius:var(--r);padding:16px 8px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:138px;transition:border-color .15s,transform .15s var(--ease)}
+.tile:hover{border-color:var(--line-strong)}.tile:active{transform:scale(.97)}
+.tile>span:first-child{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 11%,transparent);margin-bottom:4px}
+.tile svg{width:24px;height:24px}.tile b{font-size:14px;font-weight:700;line-height:1.3;letter-spacing:-.02em}.tile span:last-child{font-size:11.5px;color:var(--mute);line-height:1.4}
+.banner{margin:14px 0 4px;border-radius:var(--r);background:var(--navy);color:var(--navyInk);padding:16px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;transition:transform .15s var(--ease)}
+.banner:active{transform:scale(.98)}.banner svg{width:40px;height:40px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--navyInk) 14%,transparent);flex:none}
+.banner .pen{font-size:12.5px;color:inherit;opacity:.75;font-weight:500}.banner b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.03em}.banner small{display:block;font-size:12.5px;opacity:.75;margin-top:2px;line-height:1.4}
+.go{background:var(--hl);color:#191f28;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;white-space:nowrap;flex:none}
+/* sections */
+.sec{padding:18px 16px 4px}.sh{display:flex;justify-content:space-between;align-items:center;margin:2px 0 12px}
+.sh h2{font-size:18px;font-weight:800;margin:0;letter-spacing:-.03em}.sh button{font-size:13px;color:var(--mute);min-height:32px;padding:0 6px;border-radius:8px}.sh button:hover{background:var(--soft)}
+.card{flex:0 0 150px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:#fff;margin-bottom:6px}
+.progressCard{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;width:100%;text-align:left;transition:border-color .15s}
+button.progressCard:hover{border-color:var(--line-strong)}.progressCard b{font-weight:700}
+.ring{width:52px;height:52px;flex:none;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--mute);padding:18px 16px 10px;line-height:1.65}
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:30}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;font-size:11px;font-weight:500;color:var(--mute)}
+.nav svg{width:23px;height:23px}.nav button.on{color:var(--navy);font-weight:700}.nav button.on svg{stroke-width:2.2}
+/* lists */
+.pad{padding:16px}.lead{font-size:14.5px;color:var(--mute);margin:0 0 16px;line-height:1.6}.lead b{color:var(--ink)}
+.part{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.pno{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;flex:none}
+.bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;border-radius:999px;background:var(--ok);transition:width .4s var(--ease)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 2px;border-top:1px solid var(--line);font-size:15px;min-height:48px}.row .pg{margin-left:auto;color:var(--mute)}
+.dot{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line-strong);background:var(--card);flex:none;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.dot.on{background:var(--ok);border-color:var(--ok)}.dot.on::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+/* reader */
+.rhead{padding:20px 16px 8px}.rhead h2{font-size:24px;font-weight:800;line-height:1.3;margin:2px 0 6px;letter-spacing:-.04em;text-wrap:balance}.rhead small{color:var(--mute);font-size:13.5px}
+.sum{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:10px;scroll-margin-top:72px}
+.sum.hl{border-color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb,var(--navy) 14%,transparent)}
+.sum h3{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.45;display:flex;gap:8px;letter-spacing:-.02em}
+.sum h3 i{font-style:normal;font-size:12px;font-weight:700;color:var(--navy);background:color-mix(in srgb,var(--navy) 9%,transparent);min-width:22px;height:22px;border-radius:7px;display:inline-grid;place-items:center;flex:none;margin-top:1px}
+.sum p{margin:0 0 12px;font-size:14.5px;line-height:1.75}
+/* stages */
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.stage>header{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff}
+.stage>header b{width:36px;height:36px;border-radius:11px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px;font-weight:800;flex:none}
+.stage>header h3{margin:0;font-size:17px;font-weight:700;line-height:1.3}.stage>header small{display:block;font-size:12.5px;opacity:.88;font-weight:400;margin-top:1px}
+.rs{display:flex;gap:12px;padding:14px 16px;border-top:1px solid var(--line);width:100%;text-align:left;align-items:flex-start}.stage>header+.rs{border-top:0}
+.rs .sn{font-size:11.5px;font-weight:700;color:#fff;border-radius:7px;padding:2px 7px;flex:none;margin-top:2px;font-variant-numeric:tabular-nums}
+.rs b{display:block;font-size:15px;font-weight:700}.rs ul{margin:4px 0 0;padding-left:16px;font-size:13.5px;color:var(--mute);line-height:1.65}.rs .dot{margin-left:auto}.rs.on b{color:var(--mute);text-decoration:line-through}
+.tip{margin:2px 14px 14px;border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.65}.tip b{display:block;margin-bottom:3px}
+/* buttons */
+.ext{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;background:var(--c6);color:#fff;font-weight:700;font-size:15px;text-decoration:none;margin-bottom:14px}
+.rfoot{padding:16px;display:grid;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;font-weight:700;font-size:15px;width:100%;padding:0 16px;transition:transform .12s var(--ease),background .15s}
+.btn:active:not(:disabled){transform:scale(.98)}.btn.pri{background:var(--navy);color:var(--navyInk)}.btn.sub{background:var(--card);border:1px solid var(--line);color:var(--ink)}.btn.sub:hover{background:var(--soft)}
+.btn.done{background:var(--ok);color:#fff}.btn svg{width:19px;height:19px}
+.warn{border-radius:12px;background:light-dark(#fff1f1,#2d1a1d);color:light-dark(#b42318,#ffb4ae);padding:13px 15px;font-size:14px;margin:0 0 16px;line-height:1.6}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.lk{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--navy);background:color-mix(in srgb,var(--navy) 7%,transparent);border-radius:999px;padding:6px 12px;min-height:34px;text-align:left;line-height:1.35}
+.tg{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;min-height:36px;color:var(--mute)}
+/* checklist */
+.ck{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;overflow:hidden}
+.ck>header{padding:15px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.ck>header h3{margin:0;font-size:16px;font-weight:700;flex:1;line-height:1.4}.ck>header small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:1px}
+.ck .cnt{font-size:12.5px;font-weight:700;color:var(--ok);white-space:nowrap;font-variant-numeric:tabular-nums}
+.item{display:flex;gap:12px;padding:13px 16px;border-top:1px solid var(--line);width:100%;text-align:left;align-items:flex-start;min-height:52px}
+.ck>header+.item,.ck>header+.drow{border-top:0}
+.item b{display:block;font-size:14.5px;font-weight:500;line-height:1.5}.item small{display:block;font-size:12.5px;color:var(--mute);line-height:1.5;margin-top:2px}
+.item.on b{color:var(--mute);text-decoration:line-through}
+/* tabs & search */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:13.5px;min-height:36px}
+.tabs button.on{background:var(--ink);color:var(--card);border-color:var(--ink);font-weight:700}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;margin:0 16px 12px}
+.search:focus-within{border-color:var(--navy)}.search svg{width:20px;height:20px;color:var(--mute);flex:none}
+.search input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);padding:12px 0;width:100%;outline:none}
+.term{border-top:1px solid var(--line);background:var(--card)}
+.term>button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;padding:14px 16px;min-height:54px}
+.term .n{font-size:12px;color:var(--mute);font-weight:600;width:28px;flex:none;font-variant-numeric:tabular-nums}
+.term .tt{font-weight:700;font-size:15.5px;display:block}.term .ez{font-size:13.5px;color:var(--mute);display:block;line-height:1.5;margin-top:2px}
+.term .more{padding:0 16px 16px 56px;font-size:14.5px;line-height:1.72;display:none}.term.open .more{display:block}.term .more p{margin:0 0 10px}
+.scene{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+/* quiz */
+.qbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
+.qn{font-size:12.5px;color:var(--navy);font-weight:700}.qq{font-size:18px;font-weight:700;line-height:1.5;margin:8px 0 16px;letter-spacing:-.025em}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line-strong);border-radius:12px;padding:13px 15px;margin-bottom:8px;font-size:15px;min-height:50px;line-height:1.45}
+.opt:hover:not(:disabled){border-color:var(--navy)}.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 9%,var(--card));font-weight:700}.opt.wrong{border-color:var(--c5);background:color-mix(in srgb,var(--c5) 8%,var(--card))}
+.exp{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.68;margin:6px 0 12px}
+.score{text-align:center;padding:26px 10px}.score .big{font-size:56px;font-weight:800;line-height:1;color:var(--navy);letter-spacing:-.04em;margin-top:8px}.score .pen{font-size:20px;font-weight:700;color:var(--ink);margin:12px 0}
+/* misc */
+.empty{text-align:center;color:var(--mute);padding:40px 20px;font-size:14.5px}.empty svg{width:48px;height:48px;margin-bottom:8px;opacity:.6}
+.box2{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 16px;margin-bottom:12px}
+.box2 h3{margin:0 0 8px;font-size:16px;font-weight:700}.box2 p{margin:0 0 8px;font-size:14.5px;line-height:1.7}.box2 ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.8}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 16px}
+.flow div{border-radius:14px;padding:13px 8px;text-align:center;font-size:12.5px;line-height:1.45}.flow b{display:block;font-size:14.5px;font-weight:700;margin-bottom:2px}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}
+.stat b{display:block;font-size:22px;font-weight:800;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--mute)}
+.res{display:block;width:100%;text-align:left;padding:13px 16px;border-top:1px solid var(--line);background:var(--card);min-height:52px}
+.res b{display:block;font-size:14.5px;font-weight:700}.res span{font-size:13px;color:var(--mute);line-height:1.5;display:block}.res mark{background:color-mix(in srgb,var(--hl) 70%,transparent);color:inherit;border-radius:3px}
+/* Q&A */
+.qa{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.qa summary{display:flex;gap:10px;align-items:center;padding:14px 15px;cursor:pointer;font-weight:600;font-size:14.5px;line-height:1.5;list-style:none;min-height:52px}
+.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"";width:8px;height:8px;border-right:1.8px solid var(--mute);border-bottom:1.8px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px auto;flex:none;transition:transform .2s}
+.qa[open] summary::after{transform:rotate(225deg);margin-bottom:-4px}
+.qmark{color:var(--navy);font-weight:800;font-size:14px;flex:none;width:16px}.qmark.a{color:var(--c4)}
+.ans{display:flex;gap:10px;padding:0 15px 15px;font-size:14px;line-height:1.72;color:var(--mute)}.ans .lk{margin-top:2px}
+/* part / step cards */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pbtn{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 14px;min-height:180px;transition:border-color .15s,transform .15s var(--ease)}
+.pbtn:hover{border-color:color-mix(in srgb,var(--pc) 45%,var(--line))}.pbtn:active{transform:scale(.97)}
+.pgrid>.pbtn:last-child:nth-child(odd){grid-column:1/-1;min-height:auto}
+.pbtn b{font-size:16px;font-weight:700;line-height:1.35;letter-spacing:-.025em;margin-top:4px}.pbtn small{font-size:12.5px;color:var(--mute);line-height:1.5;flex:1}
+.pbtn .bar{display:block;width:100%;margin:4px 0 0}.pbtn em{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.ebook{display:flex;align-items:center;gap:12px;margin-top:16px;padding:16px;border-radius:var(--r);background:var(--navy);color:var(--navyInk);text-decoration:none;min-height:64px}
+.ebook small{display:block;font-size:12.5px;opacity:.75}.ebook b{font-size:15.5px;font-weight:700}
+/* checklist images & docs */
+.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.thumbs button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute)}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.drow{display:flex;align-items:center;border-top:1px solid var(--line)}.drow .item{border-top:0;flex:1}
+.golinks{display:flex;flex-direction:column;gap:6px;padding:8px 12px 8px 0;flex:none}
+.go2{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 11px;border-radius:9px;background:color-mix(in srgb,var(--navy) 9%,transparent);color:var(--navy);font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.go2.form{background:color-mix(in srgb,var(--c4) 13%,transparent);color:light-dark(#b45309,#ffb866)}.fhint{color:light-dark(#b45309,#ffb866)!important}
+/* bizplan */
+.qa.bp{border:0;border-top:1px solid var(--line);border-radius:0;margin:0;padding:0 16px}.stage>header+.qa.bp{border-top:0}
+.qa.bp summary{font-size:15px;padding:14px 0}.bpb ul{margin:0 0 8px;padding-left:18px;font-size:14px;line-height:1.75}
+.tipline{margin:4px 0 14px;font-size:13.5px;background:var(--soft);border-radius:10px;padding:9px 12px;line-height:1.6}
+.bpban{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:100%;margin-top:14px;padding:26px 18px 22px;border-radius:var(--r);background:#1b1f2a;color:#fff}
+.bpdoc{position:absolute;right:-44px;top:20px;width:120px;transform:rotate(12deg);opacity:.45}.bpban>*:not(.bpdoc){position:relative}
+.bptag{background:var(--hl);color:#191f28;font-weight:700;font-size:12px;border-radius:999px;padding:3px 11px}
+.bptit{font-size:25px;font-weight:800;line-height:1.25;letter-spacing:-.04em}.bpsub{font-size:13.5px;opacity:.78;line-height:1.55;max-width:300px}
+.bpchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.bpchips i{font-style:normal;font-size:12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:3px 10px}
+.bpgo{background:var(--hl);color:#191f28;font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 22px;margin-top:4px}
+.sample{background:var(--card);border:1px solid color-mix(in srgb,var(--hl) 60%,var(--line));border-radius:var(--r);padding:18px;margin-bottom:14px}
+.sample b{font-size:16px;font-weight:700}.sample p{margin:4px 0 12px;font-size:14px;line-height:1.6;color:var(--mute)}
+/* experts */
+.gpban{border-radius:var(--r);padding:18px;background:var(--navy);color:var(--navyInk);display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.gpban b{font-size:18px;font-weight:800}.gpban span{font-size:13.5px;opacity:.8}
+.samp{font-size:12.5px;color:var(--mute);background:var(--soft);border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.excard{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:10px}
+.excard b{font-size:16.5px;font-weight:700}.excard b small{font-size:13px;color:var(--mute);font-weight:500;margin-left:4px}
+.exorg{font-size:13px;color:var(--mute);margin-top:2px}.extags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.extags i{font-style:normal;font-size:12px;background:var(--soft);border-radius:999px;padding:3px 10px}
+.av{border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
+.exhead{display:flex;gap:16px;align-items:center;margin-bottom:16px}.exhead b{font-size:22px;font-weight:800}
+.tl{list-style:none;padding:0;margin:0}.tl li{position:relative;padding:0 0 10px 18px;font-size:14.5px}.tl li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.work{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.work:first-of-type{border-top:0}.work b{display:block;font-size:14.5px;font-weight:600}.work small{font-size:13px;color:var(--mute)}
+.wn{width:22px;height:22px;border-radius:7px;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+/* galleries */
+.infos{margin-top:20px}.igrid,.ggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.igrid button,.ggrid button{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.igrid img{width:100%;aspect-ratio:1/.46;object-fit:cover;display:block}.igrid span{padding:9px 11px;font-size:13.5px;font-weight:600}
+.gimg{display:block;aspect-ratio:1/1;background:var(--soft)}.gimg img{width:100%;height:100%;object-fit:contain;display:block}.gt{padding:9px 11px;font-size:13.5px;font-weight:600;line-height:1.4}
+/* roadmap */
+.rmwrap{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}.rmwrap img{width:100%;display:block}
+.hot{position:absolute;left:1.5%;width:97%;border-radius:10px;border:2px solid transparent;transition:background .15s,border-color .15s}
+.hot span{position:absolute;right:6px;bottom:6px;font-size:11px;font-weight:700;color:#fff;background:var(--hc);border-radius:999px;padding:2px 9px}
+.hot:hover,.hot:focus-visible{background:color-mix(in srgb,var(--hc) 12%,transparent);border-color:var(--hc)}
+.stbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;margin-bottom:8px}
+.stbtn .stn{width:34px;height:34px;border-radius:10px;background:var(--hc);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.stbtn b{font-weight:700}.stbtn small{display:block;font-size:12.5px;color:var(--mute)}.stbtn em{font-style:normal;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}.stbtn .bar{display:block;margin:6px 0 0}
+/* toast & motion */
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;transition:.22s var(--ease);pointer-events:none;z-index:50;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.view{animation:fade .22s var(--ease)}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.view{animation:none}.toast,.bar i{transition:none}}
+@media (max-width:380px){.tile b{font-size:13px}.tile span:last-child{font-size:11px}.pen.big{font-size:26px}.banner{flex-wrap:wrap}}
+
+.vbtn{margin:8px 0 4px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.vbtn small{display:block;font-size:12px;color:var(--mute)}.vbtn b{font-size:15.5px;font-weight:700}
+.vplay{width:40px;height:40px;border-radius:12px;background:#ff0033;color:#fff;display:grid;place-items:center;flex:none}.vplay svg{width:18px;height:18px}
+.vcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;aspect-ratio:16/9;border-radius:var(--r);background:radial-gradient(100% 100% at 50% 30%,#2a2f3d,#11141b);color:#fff;text-decoration:none}
+.vbig{width:68px;height:48px;border-radius:14px;background:#ff0033;display:grid;place-items:center}.vbig svg{width:24px;height:24px}
+.vcard b{font-size:17px;font-weight:700}.vcard small{font-size:13px;opacity:.75}
+.dm{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:4px 0 22px;box-shadow:0 2px 10px rgba(20,40,90,.06)}
+.dmh{padding:16px 16px 14px;background:var(--sky);border-bottom:1px solid var(--line)}.dmh b{display:block;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}.dmh small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.dr{display:flex;gap:12px;width:100%;text-align:left;padding:14px 16px;border-top:1px solid var(--line);align-items:flex-start}.dr:first-of-type{border-top:0}.dr:active{background:var(--soft)}
+.dn{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--navy);color:var(--navy);display:grid;place-items:center;font-size:12.5px;font-weight:800;margin-top:1px}
+.dc{flex:1;display:block}.d1{display:flex;flex-wrap:wrap;align-items:center;gap:5px}.d1 b{font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-right:3px}
+.d1 em{font-style:normal;font-size:11px;font-weight:700;color:var(--navy);background:color-mix(in srgb,var(--navy) 8%,transparent);border-radius:999px;padding:2px 8px}
+.d2{display:block;font-size:13.5px;line-height:1.5;margin-top:5px;color:var(--ink)}.d3{display:block;font-size:12px;line-height:1.5;margin-top:3px;color:var(--mute)}
+.dmf{margin:0;padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);background:var(--sky-soft)}.dmf b{color:var(--ink)}
+.upd{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ur{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-top:1px solid var(--line);min-height:60px}.ur:first-child{border-top:0}.ur:active{background:var(--soft)}
+.ud{flex:none;font-size:12px;font-weight:800;color:var(--navy);background:color-mix(in srgb,var(--navy) 8%,transparent);border-radius:8px;padding:4px 7px;font-variant-numeric:tabular-nums}
+.ut{flex:1}.ut b{display:flex;align-items:center;gap:6px;font-size:15px}.ut b i{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:#e5484d;border-radius:999px;padding:1px 7px}
+.ut small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.45}.ur>svg{width:18px;height:18px;color:var(--mute);flex:none}
+.say{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:13px 14px 10px;margin:0 0 10px}
+.say .sayt{display:block;font-size:13px;color:var(--navy);margin-bottom:4px}.say p{margin:0 0 8px;font-size:15px;line-height:1.75}
+.cpy{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;color:var(--navy);min-height:36px;padding:0 10px;border-radius:9px;background:color-mix(in srgb,var(--navy) 8%,transparent)}.cpy svg{width:16px;height:16px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;min-height:28px}.fold>summary::-webkit-details-marker{display:none}.fold>summary b{font-size:15.5px}
+.fold>summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin:0 4px 3px auto;transition:transform .2s}.fold[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}.fold[open]>summary{margin-bottom:10px}
+.ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.75}.ol li{margin-bottom:4px}
+.dlist{display:grid;gap:8px}.dbtn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 12px;min-height:64px}.dbtn:active{transform:scale(.99)}.dbtn>svg{width:18px;height:18px;color:var(--mute);flex:none}
+.dno{flex:none;width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--navyInk);display:grid;place-items:center;font-weight:800;font-size:14px}.dbtn.alt .dno{background:#e5484d;color:#fff}
+.dtx{flex:1}.dtx b{display:block;font-size:15.5px}.dtx small{display:block;font-size:12.5px;color:var(--mute);line-height:1.45;margin-top:1px}.dtx em{display:inline-block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--navy);background:color-mix(in srgb,var(--navy) 8%,transparent);border-radius:6px;padding:1px 7px;margin-top:5px}
+.chead{display:flex;gap:12px;align-items:flex-start}.chead b{display:block;font-size:17.5px;line-height:1.4;letter-spacing:-.02em}.chead small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.5}
+.ch3{font-size:16px;margin:18px 0 10px}.asks{margin:0;padding-left:18px;font-size:14.5px;line-height:1.75}.asks li{margin-bottom:4px}.warn b{margin-right:4px}
+.logf{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.logf span{font-size:13px;border:1px dashed var(--line);border-radius:8px;padding:5px 9px}
+.vban{margin-top:10px}.vban svg{color:#fff;background:#ff0033!important}
+.vid{display:block;width:100%;aspect-ratio:1148/720;border-radius:var(--r);background:#000}
+.sline{display:flex;gap:12px;width:100%;text-align:left;padding:10px 2px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;align-items:baseline}
+.scr h3+p+.sline{border-top:0}.stime{font-size:12.5px;font-weight:700;color:var(--navy);background:color-mix(in srgb,var(--navy) 8%,transparent);border-radius:6px;padding:1px 7px;flex:none;font-variant-numeric:tabular-nums}
+.scr summary{display:flex;align-items:center;cursor:pointer;list-style:none;min-height:40px}.scr summary::-webkit-details-marker{display:none}
+.scr summary b{display:block;font-size:16px}.scr summary small{display:block;font-size:12.5px;color:var(--mute)}
+.scr summary::after{content:"펼치기";margin-left:auto;font-size:12.5px;font-weight:600;color:var(--navy);background:color-mix(in srgb,var(--navy) 8%,transparent);border-radius:999px;padding:5px 11px;flex:none}
+.scr[open] summary::after{content:"접기"}.scr[open] summary{margin-bottom:6px}.scr summary+.sline{border-top:0}
+.sum .key{background:color-mix(in srgb,var(--navy) 6%,var(--card));border-radius:12px;padding:11px 13px;font-size:14px;line-height:1.65;margin:0 0 14px}
+.sum .key b{color:var(--navy);margin-right:6px}
+.sum .bp{font-size:15px;line-height:1.85;margin:0 0 12px;color:var(--ink)}
+.sum .bh{font-size:15px;font-weight:700;margin:18px 0 6px;color:var(--navy)}
+.sum h3{font-size:17.5px}
+.bodyd{margin:0 0 10px}.bodyd>summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:14px;font-weight:700;color:var(--navy);background:color-mix(in srgb,var(--navy) 6%,transparent);border-radius:10px;padding:10px 12px;min-height:44px}
+.bodyd>summary::-webkit-details-marker{display:none}.bodyd>summary::after{content:"";width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:rotate(45deg);margin:0 4px 3px auto;transition:transform .2s}
+.bodyd[open]>summary::after{transform:rotate(225deg);margin-bottom:-3px}.bodyd[open]>summary{margin-bottom:14px}
+.bodyd[open]>summary span{display:none}
+.bimg{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin:4px 0 14px;background:#fff}
+
+/* ===== desktop edition ===== */
+.side{display:none}
+.heroArt{stroke:none;fill:none;stroke-width:0}.heroArt *{stroke-linecap:butt}
+.heroImg{position:static;width:100%;max-width:none;mix-blend-mode:normal!important;opacity:1!important;margin:4px 0 34px}.heroImg svg{width:100%;height:auto;display:block}
+.heroBody{flex-direction:column;min-height:0}.heroTxt{width:auto;padding:22px 0 18px}
+.heroCta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.hb1,.hb2{min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px}
+.hb1{background:var(--navy);color:var(--navyInk)}.hb2{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.hb1:hover{filter:brightness(1.08)}.hb2:hover{border-color:var(--line-strong)}
+@media (min-width:1000px){
+ body{background:var(--bg)}
+ .app{max-width:none;margin:0;border:0;padding-bottom:48px;background:var(--bg);min-height:100vh}
+ .nav{display:none}
+ .top{padding:10px 40px;min-height:64px}.top h1{font-size:20px}.top .ib[data-go=search]{display:none}
+ .pad{max-width:1120px;margin:0 auto;padding:28px 40px}
+ .sec{max-width:1120px;margin:0 auto;padding:28px 40px 4px}
+ .note{max-width:1120px;margin:0 auto;padding:28px 40px}
+ .lead{font-size:16px}
+ .hero{padding:0}.hero .brand{display:none}
+ .heroBody{max-width:1120px;margin:0 auto;padding:44px 40px 80px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+ .heroTxt{padding:0}.pen{font-size:19px}.pen.big{font-size:52px;margin-top:12px}.heroTxt>p:not(.pen){font-size:16.5px;margin-top:18px}
+ .heroCta{margin-top:28px;gap:10px}.hb1,.hb2{min-height:52px;padding:0 24px;font-size:16px}
+ .heroImg{margin:0}
+ .sheet{max-width:1120px;margin:-40px auto 0;padding:28px 40px 4px;background:var(--bg);border-radius:26px 26px 0 0}
+ .tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.tile{min-height:168px;padding:22px 10px 18px}.tile b{font-size:15.5px}.tile span:last-child{font-size:12.5px}
+ .bans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+ .bans .banner{margin:0!important;flex-direction:column;align-items:flex-start;gap:12px;padding:20px}.bans .banner>div{flex:1}
+ .bans .banner:hover{filter:brightness(1.1)}.bans .banner:active{transform:none}
+ .duo{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:0 40px}
+ .duo .sec{max-width:none;margin:0;padding:28px 0 4px}
+ .bp,.key{max-width:78ch}
+ .cybs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:8px}.cybs>div>a:first-child{margin:0 0 10px!important}
+ .rmwrap{max-width:780px;margin-inline:auto}
+ .pgrid{gap:14px}
+ .dm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dmh,.dmf{grid-column:1/-1}.dr:nth-of-type(2){border-top:0}.dr:nth-of-type(even){border-left:1px solid var(--line)}
+}
+@media (min-width:1400px){.tiles{gap:16px}.heroBody{padding-top:56px}}
+
+/* ===== Snow Peak mood: monochrome, flat, airy, photo-led ===== */
+:root{--bg:light-dark(#fff,#0f0f0e);--app:light-dark(#fff,#0f0f0e);--card:light-dark(#fff,#171716);
+--ink:light-dark(#141414,#efede8);--mute:light-dark(#76736d,#a19d95);--line:light-dark(#e7e4de,#2a2926);--line-strong:light-dark(#cfcac1,#3a3834);
+--navy:light-dark(#141414,#efede8);--navyInk:light-dark(#fff,#141414);--sky:light-dark(#f4f2ed,#191917);--sky-soft:light-dark(#f8f7f4,#141413);
+--hl:#d9c9a8;--soft:light-dark(#f4f2ed,#1d1c1a);
+--t1:var(--soft);--t2:var(--soft);--t3:var(--soft);--t4:var(--soft);--t5:var(--soft);--t6:var(--soft);--t7:var(--soft);--t8:var(--soft);
+--c1:var(--ink);--c2:var(--ink);--c3:var(--ink);--c4:var(--ink);--c5:#b4432c;--c6:var(--ink);--c7:var(--ink);--c8:var(--ink);
+--r:4px;--sh:none}
+body{letter-spacing:-.005em}
+.eyebrow{margin:0 0 10px;font-size:11.5px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.75)}.eyebrow.dk{color:var(--mute)}
+.gh{display:none}
+.tile,.banner,.ur,.upd,.box2,.say,.dbtn,.dm,.qa,.card{box-shadow:none!important}
+.tile{border-color:var(--line)}.tile:hover{border-color:var(--ink)}
+.tile>span:first-child{background:transparent!important;border:1px solid var(--line);border-radius:50%}
+.banner{background:var(--sky)!important;color:var(--ink)!important;border:1px solid var(--line)}
+.banner .pen{color:var(--mute)!important}.banner small{color:var(--mute)!important;opacity:1!important}
+.banner>svg{color:var(--ink)!important;background:transparent!important;border:1px solid var(--line-strong);border-radius:50%}
+.banner .go{background:transparent!important;color:var(--ink)!important;padding:0!important;border-bottom:1px solid var(--ink);border-radius:0!important;font-weight:600}
+.vban>svg{background:transparent!important}
+.ud{background:transparent!important;border:1px solid var(--line-strong);color:var(--ink)!important;border-radius:2px}.ut b i{background:#b4432c;border-radius:2px}
+.hb1{background:var(--ink);color:var(--bg);border-radius:2px}.hb2{border-radius:2px;background:transparent}
+/* hero, all widths */
+.hero{background:#09173c!important;color:#fff;padding:14px 18px 0}
+.hero .brand b,.hero .brand small{color:#fff}.hero .brand>svg{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}.hero .ib{color:#fff}.hero .ib:hover{background:rgba(255,255,255,.08)}
+.hero .pen{color:rgba(255,255,255,.72)!important}.hero .pen.big{color:#fff!important;font-weight:600;letter-spacing:-.03em}
+.hero .heroTxt>p:not(.pen):not(.eyebrow){color:rgba(255,255,255,.78)!important;text-shadow:none!important}
+.hero .hb1{background:#fff;color:#141414}.hero .hb2{border:1px solid rgba(255,255,255,.55);color:#fff}.hero .hb2:hover{background:rgba(255,255,255,.08)}
+.heroImg{margin:28px -18px 0!important;width:auto!important}.heroImg img{width:100%;display:block}
+.sheet{border-radius:0!important}
+@media (min-width:1000px){
+ .gh{display:block;position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+ .ghin{max-width:1280px;margin:0 auto;height:72px;padding:0 48px;display:flex;align-items:center;gap:40px}
+ .glogo{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}.glogo b{font-size:19px;font-weight:800;letter-spacing:-.04em}.glogo small{font-size:9.5px;font-weight:600;letter-spacing:.32em;color:var(--mute);margin-top:4px}
+ .gnav{display:flex;gap:6px;flex:1;height:100%}
+ .gg{position:static;height:100%;display:flex;align-items:center}
+ .gt{height:100%;padding:0 18px;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+ .gg.on .gt{font-weight:700;border-bottom-color:var(--ink)}.gg:hover .gt{border-bottom-color:var(--ink)}
+ .gdrop{position:absolute;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);visibility:hidden;opacity:0;transition:opacity .18s,visibility .18s}
+ .gg:hover .gdrop,.gg:focus-within .gdrop{visibility:visible;opacity:1}
+ .gdin{max-width:1280px;margin:0 auto;padding:28px 48px 34px}
+ .gcols{display:grid;grid-template-columns:repeat(3,minmax(0,240px));gap:4px 24px}
+ .gi{display:flex;align-items:center;gap:12px;min-height:46px;font-size:15.5px;text-align:left;border-bottom:1px solid transparent}
+ .gi svg{width:20px;height:20px;color:var(--mute)}.gi:hover span,.gi.on span{text-decoration:underline;text-underline-offset:5px}
+ .gact{display:flex;align-items:center;gap:6px}.gs{width:40px;height:40px;display:grid;place-items:center}.gs svg{width:21px;height:21px}
+ .gbook{margin-left:8px;height:38px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid var(--ink);font-size:13.5px;font-weight:600;text-decoration:none}.gbook:hover{background:var(--ink);color:var(--bg)}
+ .shell{display:block}
+ .side{display:none!important}
+ .top{position:static;background:transparent;backdrop-filter:none;border-bottom:1px solid var(--line);max-width:1280px;margin:0 auto;padding:36px 48px 20px;min-height:0}
+ .top h1{font-size:30px;font-weight:600;letter-spacing:-.03em}
+ .pad,.sec,.note{max-width:1280px;padding-left:48px;padding-right:48px}
+ .duo{max-width:1280px;padding:0 48px;gap:48px}
+ /* hero: full-bleed photo */
+ .hero{padding:0;background:#09173c url(hero-wide.jpg) 62% center/cover no-repeat!important;min-height:min(78vh,720px);display:flex;align-items:center}
+ .hero .brand{display:none}.heroImg{display:none}
+ .heroBody{display:block;max-width:1280px;width:100%;margin:0 auto;padding:80px 48px}
+ .heroTxt{max-width:560px}.eyebrow{font-size:12px}
+ .pen{font-size:20px;font-weight:400}.pen.big{font-size:60px;line-height:1.12;margin-top:14px}
+ .heroTxt>p:not(.pen):not(.eyebrow){font-size:17px;margin-top:22px;line-height:1.7}
+ .heroCta{margin-top:36px;gap:12px}.hb1,.hb2{min-height:54px;padding:0 30px;font-size:15.5px;font-weight:600}
+ .sheet{max-width:1280px;margin:0 auto;padding:72px 48px 8px;background:var(--bg)}
+ .tiles{gap:0;border-top:1px solid var(--ink)}.tile{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;min-height:200px;padding:34px 14px 26px;gap:10px}.tile:last-child{border-right:0}
+ .tile:hover{background:var(--sky)!important}.tile>span:first-child{width:56px;height:56px}
+ .bans{gap:0;margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+ .heroTxt .eyebrow{margin-bottom:18px}
+ .rhead{max-width:1280px;margin:0 auto;padding:24px 48px 8px}.rhead h2{display:none}
+ .rhead .chip{background:var(--ink)!important;color:var(--bg);border-radius:2px}.rhead .bar i{background:var(--ink)!important}
+ .cybs img{border-radius:4px!important}
+ .bans .banner{border:0;border-right:1px solid var(--line);border-radius:0;background:transparent!important;padding:34px 30px 30px}.bans .banner:last-child{border-right:0}
+ .bans .banner:hover{background:var(--sky)!important;filter:none}
+ .bans .banner b{font-size:20px;font-weight:600}
+ .duo .sec{padding-top:72px}
+ .sh h2{font-size:24px;font-weight:600;letter-spacing:-.03em}
+ .note{padding-top:56px;padding-bottom:56px;border-top:1px solid var(--line);margin-top:56px}
+}
+
+/* ===== simpler ===== */
+.hero .pen.big{font-weight:600}
+.hero .hb2{border:0!important;padding-left:6px!important;background:transparent!important}.hero .hb2:hover{text-decoration:underline;text-underline-offset:5px}
+.tile>span:first-child{border:0!important;width:auto!important;height:auto!important;background:transparent!important}
+.banner>svg,.banner .pen{display:none!important}
+.banner{background:transparent!important}
+.ut b i{display:none}
+@media (min-width:1000px){
+ .gbook{border:0;padding:0 4px;font-weight:500}.gbook:hover{background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+ .gt{font-weight:500!important}.gg.on .gt{border-bottom-color:transparent}.gg:hover .gt{border-bottom-color:var(--ink)}
+ .hero{min-height:min(72vh,640px)}
+ .pen.big{font-size:56px!important;line-height:1.15}
+ .heroTxt>p:not(.pen):not(.eyebrow){margin-top:20px}
+ .heroCta{margin-top:40px}
+ .sheet{padding-top:96px}
+ .tiles{border-top:0;border-bottom:0;gap:0}
+ .tile{border:0!important;border-left:1px solid var(--line)!important;min-height:0;padding:8px 20px 4px;align-items:flex-start;text-align:left;gap:8px}
+ .tile:first-child{border-left:0!important;padding-left:0}.tile:hover{background:transparent!important}.tile:hover b{text-decoration:underline;text-underline-offset:5px}
+ .tile>span:first-child svg{width:22px;height:22px;stroke-width:1.5}
+ .tile b{font-size:16px!important;font-weight:600}.tile span:last-child{white-space:normal}
+ .bans{margin-top:96px;border-top:1px solid var(--ink);border-bottom:0}
+ .bans .banner{border-right:0!important;padding:28px 32px 0 0}.bans .banner:hover{background:transparent!important}.bans .banner:hover b{text-decoration:underline;text-underline-offset:6px}
+ .bans .banner small{font-size:14px}
+ .duo .sec{padding-top:96px}
+ .upd{border:0;border-top:1px solid var(--line);border-radius:0}.ur{padding-left:0;padding-right:0}
+ .sh h2{font-size:22px}
+ .qa{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;background:transparent}.qa summary{padding-left:0;padding-right:0;font-weight:500;font-size:15.5px;min-height:64px}
+}
+ @media (min-width:1000px){.progressCard{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-left:0!important;background:transparent!important}}
+.igrid.ic button{border-radius:var(--r);background:var(--card)}
+.igrid.ic .iic{position:relative;display:grid;place-items:center;aspect-ratio:1/.62;background:var(--soft);padding:0}
+.igrid.ic .iic svg{width:52px;height:52px;stroke-width:1.2;color:var(--ink)}
+.igrid.ic .iic em{position:absolute;top:10px;left:12px;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--mute)}
+.igrid.ic .itx{display:block;padding:11px 12px 12px}.igrid.ic .itx b{display:block;font-size:14.5px;font-weight:600}.igrid.ic .itx small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.igrid.ic button:hover .iic{background:var(--line)}
+@media (min-width:1000px){.igrid.ic{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.igrid.ic .iic{aspect-ratio:1/.9}}
+.tool{display:flex;align-items:center;gap:16px;margin:18px 0 8px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--ink);background:var(--card)}
+.tool:hover{border-color:var(--ink)}.tool:hover .tgo{text-decoration:underline;text-underline-offset:5px}
+.tic{flex:none;width:52px;height:52px;display:grid;place-items:center;background:var(--soft);border-radius:var(--r)}.tic svg{width:28px;height:28px;stroke-width:1.4}
+.ttx{flex:1}.ttx small{display:block;font-size:12px;color:var(--mute)}.ttx b{display:block;font-size:17px;font-weight:600;margin-top:1px}.ttx em{display:block;font-style:normal;font-size:13.5px;color:var(--mute);margin-top:2px}
+.tgo{flex:none;font-size:14.5px;font-weight:600}
+@media (max-width:600px){.tgo{display:none}}
+.toolimg{display:block;margin:22px 0 10px}.toolimg img{width:100%;display:block;border-radius:4px;aspect-ratio:1200/380;object-fit:cover}.toolimg:hover img{filter:brightness(1.06)}
+@media (min-width:1000px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:40px!important}.tile:nth-child(4n+1){border-left:0!important;padding-left:0}}
+.exam .lead{margin-bottom:14px}
+.exs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}.exs button{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--mute)}.exs button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.paper{--pk:#111;--pr:#c0392b;background:#fff;color:var(--pk);border:1px solid #d9d6cf;padding:22px 18px 16px;font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.pt{display:flex;justify-content:space-between;font-family:Pretendard,sans-serif;font-size:12px;color:#444;border-bottom:1px solid #111;padding-bottom:8px}
+.psub{text-align:center;margin:14px 0 2px;font-size:13px;letter-spacing:.12em;font-weight:600}
+.ptitle{text-align:center;margin:0;font-size:30px;font-weight:900;letter-spacing:.32em;text-indent:.32em}
+.pgyo{text-align:center;margin:4px 0 14px;font-size:15.5px;font-weight:700}
+.pinfo{display:grid;grid-template-columns:1.3fr 1.1fr 1fr;border:2px solid #111;font-family:Pretendard,sans-serif}
+.pinfo>div{display:flex;align-items:center;gap:10px;padding:9px 12px;border-left:1px solid #111;min-height:42px}.pinfo>div:first-child{border-left:0}
+.pinfo b{font-size:13.5px;font-weight:700;flex:none}.pinfo span{flex:1;font-size:13.5px;color:#333}.pinfo em{font-style:normal;font-size:14px}
+.psc{text-align:right;font-family:"Noto Serif KR",serif;font-size:22px!important;font-weight:900;color:var(--pr)!important}
+.pnote{margin:8px 0 10px;font-size:12.5px;color:#333;font-family:Pretendard,sans-serif;border-bottom:3px double #111;padding-bottom:10px}
+.pcols{display:block}
+.pq{list-style:none;margin:0;padding:0}
+.eq{position:relative;padding:14px 0 10px;break-inside:avoid}
+.eh{display:flex;align-items:center;gap:6px;margin:0 0 6px}.eh b{font-size:21px;font-weight:900;margin-right:2px}
+.et{font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:600;border:1px solid #111;padding:1px 6px}.ep{font-size:13px;color:#555}
+.qq{margin:0 0 8px;font-size:16px;line-height:1.6;font-weight:500}
+.qo{display:grid;gap:1px}
+.qo button{display:flex;gap:6px;text-align:left;padding:3px 4px;border:0;border-radius:0;background:transparent;font:inherit;font-size:15px;line-height:1.6;color:#222;min-height:0}
+.qo button em{font-style:normal;flex:none;width:1.4em}
+.qo button:not([disabled]):hover span{text-decoration:underline;text-underline-offset:4px}
+.qo .ok{font-weight:700}.qo .ok em{color:var(--pr);position:relative}.qo .ok em::after{content:"";position:absolute;left:-5px;top:-2px;width:24px;height:24px;border:2px solid var(--pr);border-radius:50%}
+.qo .no span{text-decoration:line-through;text-decoration-color:var(--pr)}
+.qo button[disabled]{cursor:default}
+.mk{position:absolute;left:-9px;top:10px;width:38px;height:38px;pointer-events:none}
+.mk.o{border:3px solid var(--pr);border-radius:50%;opacity:.85}
+.mk.x::before,.mk.x::after{content:"";position:absolute;left:18px;top:-3px;width:3px;height:44px;background:var(--pr);transform:rotate(35deg);opacity:.85}.mk.x::after{display:none}
+.qe{margin:8px 0 0;padding:8px 10px;background:#f6f4ef;font-family:Pretendard,sans-serif;font-size:13px;line-height:1.6;color:#444}.qe b{color:var(--pr);margin-right:4px}
+.ql{font-size:12.5px;font-weight:600;color:#111;text-decoration:underline;text-underline-offset:3px;margin-left:2px}
+.exans{display:block;margin-top:16px;border:2px solid #111;font-family:Pretendard,sans-serif;break-inside:avoid}
+.exah{display:block;background:#111;color:#fff;text-align:center;font-weight:700;font-size:14px;letter-spacing:.3em;padding:7px 0}
+.exag{display:grid;grid-template-columns:repeat(5,1fr)}.exag span{border-left:1px solid #111;border-top:1px solid #111;text-align:center;padding:6px 0;font-size:14px;min-height:34px}
+.exag span:nth-child(10n+1){border-left:0}.exag span:nth-child(n+11){font-family:"Noto Serif KR","Noto Serif CJK KR",serif;font-size:18px;padding:3px 0}.exag span.o{color:#111;font-weight:700}.exag span.x{color:var(--pr);font-weight:700}
+.pft{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:8px;border-top:1px solid #111;font-family:Pretendard,sans-serif;font-size:12.5px}.pft b{font-size:14px;font-weight:800}
+.exbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}.exbar .exst{margin:0}.exbar .hb1{min-height:48px;padding:0 22px;border-radius:2px;background:var(--ink);color:var(--bg);font-weight:600}
+@media (min-width:760px){.paper{padding:34px 44px 22px}.ptitle{font-size:40px}
+ .pcols{columns:2;column-gap:44px;column-rule:1px solid #111}}
+@media (min-width:1000px){.exam{max-width:980px!important}}
+.exst{font-size:13px;color:var(--mute);margin:14px 0 0}.exst b{color:var(--ink)}
+
+.rmap{display:grid;gap:10px;margin:6px 0 18px}
+.rcol{position:relative;display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left;padding:16px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.rcol{transition:background-color .18s,border-color .18s}.rcol:hover,.rcol:focus-visible{background:light-dark(#eaf2fd,#16233a);border-color:light-dark(#b9d2f3,#2c4670)}
+.rnode{grid-row:1/span 6;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 12%,var(--card));border:1.5px solid var(--hc);color:var(--hc)}
+.rnode svg{width:26px;height:26px;stroke-width:1.6}
+.rstep{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--hc)}.rt{font-size:18px;font-weight:700;letter-spacing:-.03em;margin-top:1px}.rs2{font-size:13px;color:var(--mute);line-height:1.5;margin-top:2px}
+.rsub{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--line-strong);display:grid;gap:7px}
+.rsub li{display:flex;align-items:center;gap:8px;font-size:14px}.rsub svg{width:18px;height:18px;flex:none;stroke-width:1.6;color:var(--ink)}.rsub em{font-style:normal;font-size:11.5px;color:var(--mute);min-width:24px}
+.rsub li.on span{text-decoration:line-through;color:var(--mute)}.rsub li.on svg{color:var(--hc)}
+.rft{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;color:var(--mute)}.rft span:last-child{color:var(--ink);font-weight:600}
+@media (min-width:1000px){
+ .rmap{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;margin-top:22px}
+ .rmap::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:2px;background:var(--line-strong)}
+ .rcol{display:flex;flex-direction:column;align-items:flex-start;padding:18px 16px 16px;position:relative;z-index:1}
+ .rnode{width:58px;height:58px;margin-bottom:12px;background:var(--card)}.rnode svg{width:28px;height:28px}
+ .rs2{min-height:3em}.rsub{width:100%}.rft{width:100%;margin-top:auto;padding-top:14px}
+}
+.r1p{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:6px 0 18px;padding:16px;border:1px solid var(--line);border-radius:var(--r);background:var(--sky)}
+.r1img{display:block;border:1px solid var(--line);background:#fff;overflow:hidden;max-height:260px}.r1img img{width:100%;display:block}.r1img:hover{border-color:var(--ink)}
+.r1tx h3{margin:0 0 6px;font-size:20px;font-weight:700;letter-spacing:-.03em}.r1tx p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
+.r1b{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.r1b .hb1{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:2px;background:var(--ink);color:var(--bg);font-weight:600}.r1b .hb1 svg{width:18px;height:18px}.r1b .hb2{min-height:48px;padding:0 14px;border:0;background:transparent;font-weight:600}
+@media (min-width:1000px){.r1p{grid-template-columns:220px 1fr;align-items:center;gap:32px;padding:22px 26px}.r1img{max-height:300px}}
+.d2 .dd{font-weight:700;color:var(--ink)}.d1 b{font-size:15px!important}
+.d1 b{color:#1f4fa3}
+.cbs{display:flex;align-items:center;gap:8px;margin-top:12px;min-height:46px;padding:0 14px;background:var(--card);border:1px solid var(--line-strong);border-radius:var(--r)}.cbs:focus-within{border-color:#1f4fa3;box-shadow:0 0 0 3px color-mix(in srgb,#1f4fa3 15%,transparent)}
+.cbs svg{width:18px;height:18px;color:var(--mute);flex:none}.cbs input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);min-width:0}
+.cbn{margin:8px 0 0;font-size:12.5px;color:#1f4fa3;font-weight:600;min-height:0}.cbn:empty{display:none}
+.dr[hidden]{display:none!important}.dm.filtering .dr{border-left:0!important}
+.cbe{grid-column:1/-1;margin:0;padding:22px 16px;font-size:14px;color:var(--mute)}
+/* home banners */
+.bans .banner{position:relative;overflow:hidden;min-height:210px;border:0!important;border-radius:6px!important;color:#fff!important;padding:24px 24px 22px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end;align-items:flex-start!important;gap:6px!important;margin:0 0 10px!important}
+.bans .banner::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,34,.05) 0%,rgba(10,16,34,.55) 45%,rgba(10,16,34,.88) 100%);z-index:0}
+.bans .banner>*{position:relative;z-index:1}
+.bans .banner:nth-child(1){background:radial-gradient(120% 140% at 100% 0%,#3f8a68 0%,#1f5a43 55%,#143a2c 100%)!important}
+.bans .banner:nth-child(1)::before{background:linear-gradient(180deg,transparent 30%,rgba(8,24,18,.45) 100%)}
+.bans .banner:nth-child(1)::after{content:"";position:absolute;right:-10px;top:-6px;width:190px;height:170px;opacity:.18;z-index:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='5' cy='18' r='2'/%3E%3Ccircle cx='19' cy='6' r='2'/%3E%3Cpath d='M7 18h6.5a3.5 3.5 0 0 0 0-7h-3a3.5 3.5 0 0 1 0-7H17' stroke-dasharray='2 2.2'/%3E%3C/svg%3E")}
+.bans .banner:nth-child(2){background:#111 url(find-poster.jpg) center 30%/cover no-repeat!important}
+.bans .banner:nth-child(3){background:radial-gradient(120% 140% at 100% 0%,#3d5a8f 0%,#1c2c4f 55%,#121c33 100%)!important}
+.bans .banner:nth-child(3)::before{background:linear-gradient(180deg,transparent 30%,rgba(10,16,34,.5) 100%)}
+.bans .banner:nth-child(3)::after{content:"";position:absolute;right:-18px;top:-10px;width:170px;height:170px;opacity:.16;z-index:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
+.bans .banner>svg{display:none!important}
+.bans .banner>div{flex:0 0 auto!important}
+.bans .banner .pen{display:block!important;color:rgba(255,255,255,.78)!important;font-size:12.5px!important;margin:0 0 2px}
+.bans .banner b{color:#fff!important;font-size:20px!important;font-weight:700!important;letter-spacing:-.03em;text-decoration:none!important}
+.bans .banner small{color:rgba(255,255,255,.8)!important;font-size:13.5px!important;line-height:1.5}
+.bans .banner .go{margin-top:10px;background:#fff!important;color:#111!important;border:0!important;border-radius:999px!important;padding:8px 16px!important;font-size:13.5px;font-weight:700}
+.bans .banner:nth-child(2) .pen::before{content:"▶ ";color:#ff4b3a}
+.bans .banner:hover{filter:none!important;transform:translateY(-2px);transition:transform .2s}.bans .banner:hover .go{background:#eaf2fd!important}
+@media (min-width:1000px){.bans{display:grid!important;grid-template-columns:1fr!important;border:0!important;gap:14px!important;margin-top:80px!important}
+ .bans .banner{min-height:170px;margin:0!important;padding:30px 40px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}
+ .bans .banner>div{max-width:640px}.bans .banner b{font-size:24px!important}.bans .banner .go{margin-top:0;padding:12px 22px!important;font-size:14.5px}
+ .bans .banner::before{background:linear-gradient(90deg,rgba(10,16,34,.9) 0%,rgba(10,16,34,.65) 45%,rgba(10,16,34,.2) 100%)!important}
+ .bans .banner:nth-child(1)::after,.bans .banner:nth-child(3)::after{right:180px;top:50%;transform:translateY(-50%);width:150px;height:150px}
+ .bans .banner:nth-child(2){background-position:center 40%!important}}
+.etcg{display:grid;gap:14px}
+.etc{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;min-height:200px;padding:26px 26px 22px;border-radius:6px;color:#fff;justify-content:flex-end}
+.etc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,34,.1),rgba(10,16,34,.85));z-index:0}.etc>*{position:relative;z-index:1}
+.etc.e1{background:#111 url(find-poster.jpg) center 35%/cover}.etc.e2{background:radial-gradient(120% 140% at 100% 0%,#3d5a8f 0%,#1c2c4f 55%,#121c33 100%)}
+.ek{font-size:12.5px;color:rgba(255,255,255,.8)}.etc b{font-size:22px;font-weight:700;letter-spacing:-.03em}.etc small{font-size:14px;color:rgba(255,255,255,.82)}
+.eg{margin-top:12px;background:#fff;color:#111;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700}.etc:hover{transform:translateY(-2px);transition:transform .2s}.etc:hover .eg{background:#eaf2fd}
+@media (min-width:1000px){.etcg{grid-template-columns:1fr 1fr}.etc{min-height:300px}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))!important}.tile:nth-child(4n+1){border-left:1px solid var(--line)!important;padding-left:20px}.tile:nth-child(3n+1){border-left:0!important;padding-left:0}}
+.bans .banner.bng{background:radial-gradient(120% 140% at 100% 0%,#a5733a 0%,#6e4520 55%,#3f2612 100%)!important}
+.bans .banner.bng::before{background:linear-gradient(90deg,rgba(30,16,6,.75) 0%,rgba(30,16,6,.35) 60%,rgba(30,16,6,.05) 100%)!important}
+.bans .banner.bng .pen::before{content:none!important}
+.bans .banner.bng::after{content:"";position:absolute;right:180px;top:50%;transform:translateY(-50%);width:150px;height:150px;opacity:.18;z-index:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z'/%3E%3Cpath d='M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M8 7.5h8M8 11h6'/%3E%3C/svg%3E")}
+@media (max-width:999px){.bans .banner.bng::after{right:-10px;top:-6px;transform:none;width:150px;height:150px}}
+.etc.e3{background:#2b2b2b url(gal/g1.jpg) center 20%/cover}.etc.e3::before{background:linear-gradient(180deg,rgba(10,16,34,.45) 0%,rgba(10,16,34,.8) 45%,rgba(10,16,34,.95) 100%)}
+@media (min-width:1000px){.etcg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+/* end simpler */
+</style>
+</head>
+<body>
+<header class="gh" id="gh"></header>
+<div class="shell">
+<div class="app">
+  <main id="view"><div class="empty">불러오는 중…</div></main>
+  <nav class="nav" id="nav" aria-label="하단 메뉴"></nav>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const D={}; // filled by data.json
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- storage ---------- */
+const mem={};
+const st={get(k,d){try{const v=localStorage.getItem('sbk_'+k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
+ set(k,v){mem[k]=v;try{localStorage.setItem('sbk_'+k,JSON.stringify(v))}catch(e){}}};
+let S={read:st.get('read',{}),ck:st.get('ck2',{}),steps:st.get('road',{}),best:st.get('best',null)};
+const save=k=>st.set({ck:'ck2',steps:'road'}[k]||k,S[k]);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
+/* ---------- icons ---------- */
+const I={
+house:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M8 20v-5h3v5"/><path d="M13 14h4v3h-4z"/>',
+book:'<path d="M3 5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v14c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 5.8v14"/>',
+map:'<path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M9 5v12M15 7v12"/><circle cx="12" cy="9" r="2.6"/><path d="M12 11.6v3"/>',
+doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15h6M9 18h4"/>',
+hat:'<path d="M5 14a7 7 0 0 1 14 0"/><path d="M3 14h18v2H3zM10 7V5h4v2"/><circle cx="12" cy="18.5" r="0"/><path d="M8 20c1-1.5 2.4-2 4-2s3 .5 4 2"/>',
+bldg:'<path d="M5 21V5l7-2v18M12 7h7v14M3 21h18"/><path d="M8 8h1M8 11h1M8 14h1M15 11h1M15 14h1M15 17h1"/>',
+shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+cal:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 11l1.5 1.5 2.5-2.5M8.5 16l1.5 1.5 2.5-2.5M14.5 11.5h2M14.5 16.5h2"/>',
+plus:'<circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7"/>',
+search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',
+sched:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>',
+people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.3 3-5 6-5s5.4 1.7 6 5M15 15c2.8-.4 5 1.2 5.6 4"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/>',
+bmk:'<path d="M7 3h10v18l-5-4-5 4z"/>',
+check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="M8.5 11l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3M15 11h1.5M15 16.5h1.5"/>',
+quiz:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h0"/>',
+abc:'<path d="M4 18 8 6l4 12M5.5 14h5M14 6h3.5a2.5 2.5 0 0 1 0 5H14zM14 11h4a3.5 3.5 0 0 1 0 7h-4z"/>',
+next:'<path d="M9 5l7 7-7 7"/>',
+flame:'<path d="M12 3c3 3.2 5.5 6 5.5 9.6A5.5 5.5 0 0 1 6.5 12.6c0-1.8.7-3.4 2-5 .4 1.6 1.2 2.6 2.3 3.1C10.2 8.3 10.7 5.6 12 3z"/>',
+law:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+phone:'<path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/>'};
+const ic=(n,extra='')=>`<svg viewBox="0 0 24 24" aria-hidden="true" ${extra}>${I[n]}</svg>`;
+/* ---------- content ---------- */
+const ROAD=[
+{n:1,t:'매물 찾기',s:'좋은 매물이 좋은 시작을 만듭니다.',c:'#3f8f5a',items:[
+ ['1-1','매물 검색',['네이버 부동산 / 당근부동산','경매(법원) / 직거래','신축건물 사용승인 목록']],
+ ['1-2','1차 매물 검토',['지구단위계획 확인','교육환경보호구역 확인','용도지역 확인','토지이음 및 건축물대장']],
+ ['1-3','현장 확인',['도로 폭 / 대지안의공지','계단(직통계단 가능 여부)','창문 / 화장실 / 주차','불법건축물 여부']]],
+ tip:['체크포인트!',['토지이음, 지적편집도','네이버 지도(상업/주거 구분)','로드뷰, 현장 방문','주위 환경(학교, 유해시설 등)']]},
+{n:2,t:'가능성 확인',s:'건축 가능 여부와 기관별 허가 가능성을 체크합니다.',c:'#2f86c4',items:[
+ ['2-1','건축사 검토',['용도변경 가능 여부','직통계단 / 방화구획','피난시설 / 주차','정화조 / 창문']],
+ ['2-2','관련기관 사전 확인',['건축과 (용도변경)','관광과 (사업계획승인)','위생과 (영업신고)','교육청 (상대보호구역)','소방서 (소방시설)']],
+ ['2-3','법령·기준 확인',['주차장 기준','화재안전 기준','건축물대장 변동사항']],
+ ['2-4','사업성 분석',['예상 공사비','임대료 / 관리비','수익성 분석','운영사(청소, 관리) 협의']],
+ ['2-5','매물 최종 결정',['건물주 협의','임대조건 협상','장기계약 가능 여부','공실 리스크 확인']]]},
+{n:3,t:'계약',s:'꼼꼼한 계약이 리스크를 줄입니다.',c:'#e07b2c',items:[
+ ['3-1','임대인 협의',['호스텔 임대 조건','임대료 / 보증금 / 관리비','공사 등의 여부']],
+ ['3-2','임대차 계약',['호스텔 영업 불가 시 계약 해지 특약 필수','건물 하자에 대한 특약','불법건축물 확인']],
+ ['3-3','계약 후 준비',['건축사 설계 계약','인허가 서류 준비','인테리어 업체 선정']]],
+ tip:['계약서 특약 예시',['"건축물의 하자로 인하여 호스텔업 영업허가를 받지 못하는 경우, 본 계약은 해제되며, 임대인은 임차인으로부터 수수한 계약금을 즉시 반환한다."','+ 불법건축물 발견 시 계약 해제 조항']]},
+{n:4,t:'인허가 & 공사',s:'법적 절차와 공사를 순서대로 진행합니다.',c:'#7d5cc2',items:[
+ ['4-1','사업계획승인',['관광과 승인','관련 서류 제출']],
+ ['4-2','용도변경',['건축사 설계','건축과 승인']],
+ ['4-3','인테리어 공사',['철거 / 목공','전기 / 설비','소방(간이스프링클러 등)','화장실 / 방수·방음']],
+ ['4-4','소방 검사',['소방시설 설치','사용승인 확인']],
+ ['4-5','건축 검사',['건축물대장 확인','준공 확인']],
+ ['4-6','숙박업 등록',['관광숙박업 등록','호스텔업 등록']],
+ ['4-7','공사 완료',['시설 점검','안전 점검']]]},
+{n:5,t:'운영',s:'지금부터가 진짜 시작입니다.',c:'#1f9a8a',items:[
+ ['5-1','객실 세팅',['가구 / 침구 / 비품','청소 시스템 구축']],
+ ['5-2','플랫폼 등록',['에어비앤비 / OTA','네이버']],
+ ['5-3','오픈',['사진 촬영','상품 등록','가격 설정']],
+ ['5-4','운영 관리',['예약 관리','고객 응대(CS)','청소 / 점검','정산 / 리뷰 관리']],
+ ['5-5','확장',['1호점 운영 안정화','2호점 / 3호점 확장','브랜드 강화']]]}];
+const ROADN=ROAD.reduce((a,r)=>a+r.items.length,0);
+const CK=[
+{id:'a',t:'1단계 · 계약 전 서류 3관문',s:'책상 앞에서 몇 분이면 확인할 수 있어요',items:[
+ ['지구단위계획구역인지 확인','토지이음 → 지역지구등 지정여부 칸에 \'지구단위계획구역\' 글자가 있는지','p2-5'],
+ ['지구단위계획구역이면 불허용도에 숙박시설이 있는지','서울은 서울도시공간포털, 그 외 지역은 지자체 홈페이지·담당 부서','p2-4'],
+ ['교육환경보호구역 확인','절대보호구역(출입문 50m)이면 불가 · 상대보호구역(경계 200m)이면 심의 필요','p2-7'],
+ ['상대보호구역이면 인근 숙박시설과 심의 이력 확인','심의맵에서 해제·금지 사례를 먼저 살펴보고 신청','p2-11'],
+ ['용도지역 확인','일반주거 · 준주거 · 상업 · 준공업 · 자연녹지 중 하나면 가능','p2-14'],
+ ['(일반주거라면) 도로조건','폭 8m 이상 도로에 대지가 4m 이상 접해야 함 · 지역별 완화/강화 확인','p2-18'],
+ ['(일반주거라면) 건물높이','인접대지 경계선까지 거리의 2배 이내','p2-20'],
+ ['(일반주거·준주거라면) 대지 안의 공지','인접대지경계선에서 1m 이상(서울 조례 기준)','p2-22']]},
+{id:'b',t:'2단계 · 임장 전 온라인 점검',s:'사이트별로 묶어 두면 빠뜨리지 않아요',items:[
+ ['디스코 부동산: 한 층 전체를 독립적으로 쓸 수 있는지','구분상가로는 호스텔을 할 수 없어요','p3-24'],
+ ['토지이음 행위가능여부에서 \'호스텔\' 검색','내 땅의 용도지역·지구에서 가능하다고 나오는지','p3-24'],
+ ['로드뷰로 창문 위치와 개수 확인','객실에는 창문이 필요해요','p3-24'],
+ ['네이버 지도 거리재기로 옆 건물과의 거리','인접대지경계선 1.5m 이내 창문은 방화창 대상','p3-12'],
+ ['건축물대장: 위반건축물 여부','위반건축물이면 용도변경이 어려워요','p3-2'],
+ ['건축물대장: 연면적과 층별 면적','','p3-2'],
+ ['건축물대장: 방화지구 여부 · 사용승인일','방화지구는 방화창 기준 거리가 3m/5m로 넓어져요','p3-15'],
+ ['건축물대장: 주차대수 · 정화조 인원','서울은 숙박시설 134㎡당 1대, 소수점 올림','p3-4'],
+ ['건축물현황도 · 배치도 발급','세움터 → 민원서비스 → 발급서비스','p3-2']]},
+{id:'c',t:'3단계 · 현장 임장',s:'서류와 실제 건물이 같은지 비교해요',items:[
+ ['주차 공간이 건축물대장 대수와 맞는지','','p3-3'],
+ ['(상업지가 아니라면) 도로 폭과 이격거리 실측','','p2-18'],
+ ['계단 개수: 직통계단 2개소 대상인지','3층 이상 층 거실면적 합계 200㎡(약 60평) 이상이면 2개소','p3-6'],
+ ['계단 유효너비 120cm 이상인지','1980~90년대 건물은 100cm인 경우가 많아요','p3-10'],
+ ['서류에 없는 계단·구조물(불법 증축)이 없는지','','p3-9'],
+ ['나무 계단이라면 방염 처리 필요','','p3-11'],
+ ['소방설비: 수신기 · 발신기세트 · 유도등 · 감지기','현장에 도착하면 수신기부터 찾기','p3-18'],
+ ['완강기 · 피난시설 상태','3층 이상은 객실마다 완강기','p3-19'],
+ ['방화창 설치 여부','','p3-12'],
+ ['창 크기: 채광 1/10 · 환기 1/20 이상, 실제로 열리는 창인지','고정창(통창)은 환기 면적으로 인정받기 어려워요','p3-20'],
+ ['전력 용량 · 가스 배관 · 실외기 공간','부족하면 공사비가 크게 늘어요','p3-24']]},
+{id:'d',t:'4단계 · 건축사에게 물어볼 것',s:'예상 공사 범위를 알고 계약하기',items:[
+ ['직통계단을 2개소 설치해야 하나요?','',''],['주차장을 추가로 확보해야 하나요?','',''],['방화구획 · 방화창 · 방화문 공사가 필요한가요?','',''],
+ ['창문 없는 객실, 기계환기로 가능한가요?','',''],['완강기 같은 피난시설에 문제가 없나요?','',''],['소방시설을 추가해야 하나요?','',''],
+ ['위반건축물이나 건축물대장에 문제가 없나요?','',''],['정화조 용량을 늘려야 하나요?','','']].map(x=>{x[2]='p3-24';return x})},
+{id:'e',t:'5단계 · 계약서 특약',s:'용도변경이 안 될 위험을 줄이는 조건',items:[
+ ['호스텔 용도변경·인허가 불가 시 계약 해제 및 계약금 반환','','p3-24'],
+ ['공사 기간 렌트프리(임대료 면제) 협의','',''],
+ ['용도변경·인테리어 공사에 대한 임대인 동의 범위 명시','',''],
+ ['공사 기간 임대료·관리비 부담 주체 확인','',''],
+ ['건물주 인감·위임장·건축물 용도변경 동의서 협조 약속','',''] ].map(x=>{x[2]='p3-24';return x})}];
+const DOCS=[
+{id:'edu',t:'교육환경 심의 신청',s:'교육지원청 방문 또는 정부24 · 수수료 없음 · 보통 15~40일',items:[
+ ['금지행위 및 시설 제외 신청서','정부24에서 \'금지행위 및 시설 제외\' 검색 · 건물주가 아니어도 신청 가능',[["정부24", "https://www.gov.kr"]],["별지 제2호서식", "https://www.law.go.kr/법령/교육환경보호에관한법률시행규칙"]],['건축물대장','세움터 또는 정부24',[["세움터", "https://www.eais.go.kr"], ["정부24", "https://www.gov.kr"]],null],['토지이용계획확인서','정부24 · 토지이음에서 열람',[["정부24", "https://www.gov.kr"], ["토지이음", "https://www.eum.go.kr"]],null],['주변약도','지도 화면을 캡처해 표시',[],null]]},
+{id:'biz',t:'사업계획승인 신청',s:'구청 관광과 담당 주무관에게 제출 · 승인까지 약 30일',items:[
+ ['사업계획 승인신청서','구청 관광과 양식에 기본 내용 작성',[],["사업계획 승인신청서 서식", "https://www.law.go.kr/법령/관광진흥법시행규칙"]],['범죄경력조회 동의서','구청 관광과에 양식 요청 · 법령 서식이 아니라 구청마다 달라요',[],null],['행정정보 공동이용 동의서','구청 관광과에 양식 요청 · 신청서 안에 포함된 경우도 있어요',[],null],['신청인 신분증 사본','스캔본',[],null],
+ ['토지이용계획확인서','정부24',[["정부24", "https://www.gov.kr"]],null],['주민등록초본','정부24',[["정부24", "https://www.gov.kr"]],null],['건축물대장','세움터 또는 정부24',[["세움터", "https://www.eais.go.kr"], ["정부24", "https://www.gov.kr"]],null],['토지·건물 등기부등본','대법원 인터넷등기소',[["인터넷등기소", "https://www.iros.go.kr"]],null],
+ ['임대차계약서 사본','건물을 임차하는 경우',[],null],['예금잔고증명서','주거래 은행 인터넷뱅킹에서 발급',[],null],
+ ['사업계획서(건설계획서) ★','직접 작성 · 사업의 개요 / 건설계획 / 소요자금조달계획',[],null],['평면 및 시설배치도 ★','PPT 등으로 직접 그려 제출',[],null]]},
+{id:'reg',t:'관광숙박업 등록 · 영업신고',s:'구청 관광과 · 관광과와 위생과의 현장 실사',items:[
+ ['관광사업 등록신청서','구청 관광과 · 사업계획승인 때 서류가 기본',[],["별지 제1호서식", "https://www.law.go.kr/법령/관광진흥법시행규칙"]],['숙박업 영업신고서','구청 또는 정부24',[["정부24", "https://www.gov.kr"]],["별지 제1호서식", "https://www.law.go.kr/법령/공중위생관리법시행규칙"]],['소방시설완공검사증명서','소방 공사 후 소방시설공사업체가 신고 → 소방서장 명의로 발급',[],null],['위생교육 수료증','공사 마지막 단계에 숙박업 위생교육 이수',[],null]]},
+{id:'tax',t:'사업자등록',s:'홈택스 또는 관할 세무서',items:[['사업자등록 신청','관광사업 등록증 · 숙박업 영업신고증을 준비해 신청',[["홈택스", "https://www.hometax.go.kr"]],null],['관광사업 등록증','구청 관광과에서 발급',[],null],['숙박업 영업신고증','구청에서 발급',[],null]]}];
+const Q=[
+['호스텔업은 어떤 법을 따를까요?',['관광진흥법','공중위생관리법','청소년활동진흥법','주택법'],0,'호스텔업은 문화체육관광부 소관 관광진흥법을 따릅니다. 모텔 같은 일반숙박업은 공중위생관리법입니다.','p1-2'],
+['다른 숙박업에는 없고 호스텔업에만 있는 필수 조건은?',['문화정보교류시설','객실 내 취사시설','엘리베이터','전용 주차장'],0,'손님들이 모여 정보를 나누는 공용 공간으로, 모든 손님이 자유롭게 드나들 수 있어야 합니다.','p1-3'],
+['흔히 모텔이라 부르는 일반숙박업은 어디서만 영업할 수 있을까요?',['상업지역','일반주거지역','자연녹지지역','준공업지역'],0,'일반숙박업은 상업지역에서만 가능하고 객실 내 취사도 할 수 없습니다.','p1-6'],
+['계약 전에 서류로 확인할 \'세 가지 관문\'이 아닌 것은?',['주차대수','지구단위계획','교육환경보호구역','용도지역'],0,'주차는 현장에서 확인하는 5가지 법령에 속합니다. 서류 3관문은 지구단위계획·교육환경보호구역·용도지역입니다.','p2-23'],
+['절대보호구역은 어떤 범위일까요?',['학교 출입문에서 직선거리 50m 이내','학교 경계선에서 200m 이내','학교 출입문에서 100m 이내','학교 경계선에서 500m 이내'],0,'절대보호구역에서는 숙박시설을 설치할 수 없고 심의로 예외를 받을 수도 없습니다.','p2-6'],
+['상대보호구역에 있는 매물은 어떻게 될까요?',['교육환경보호위원회 심의로 가능 여부를 판단한다','무조건 불가능하다','신고만 하면 된다','건물주만 신청할 수 있다'],0,'심의 결과는 보통 15~40일 걸리고, 건물주가 아니어도 신청할 수 있으며 수수료도 없습니다.','p2-9'],
+['다음 중 호스텔이 불가능한 지역은?',['전용주거지역','준주거지역','준공업지역','자연녹지지역'],0,'이름에 \'전용\'이 붙은 전용주거지역은 주거를 엄격히 보호해 호스텔이 불가능합니다.','p2-13'],
+['일반주거지역 매물이라면 추가로 확인할 세 가지는?',['도로조건 · 건물높이 · 대지 안의 공지','주차 · 계단 · 창문','정화조 · 전기 · 가스','건폐율 · 용적률 · 층수'],0,'상업지역이라면 확인이 거의 끝나지만, 일반주거지역은 이 세 가지를 더 통과해야 합니다.','p2-16'],
+['일반주거지역의 도로조건은?',['폭 8m 이상 도로에 대지가 4m 이상 접할 것','폭 4m 이상 도로에 8m 이상 접할 것','폭 12m 이상 도로에 접할 것','도로 조건은 없다'],0,'8m는 도로 폭, 4m는 내 땅이 도로에 닿은 길이입니다. 지역에 따라 완화·강화되기도 합니다.','p2-18'],
+['창문이 인접대지경계선에서 얼마 이내면 방화창을 달아야 할까요?',['1.5m','0.5m','3m','10m'],0,'방화창은 일반 창보다 4~5배 비싸 공사비를 크게 좌우합니다. 창문마다 따로 판단합니다.','p3-12'],
+['방화지구에서 2층 이상 창문의 방화 기준 거리는?',['5m','1.5m','2m','10m'],0,'방화지구에서는 1층 3m, 2층 이상 5m로 기준이 넓어집니다.','p3-15'],
+['직통계단을 2개소 설치해야 하는 기준은?',['3층 이상 층의 거실면적 합계 200㎡ 이상','모든 숙박시설','연면적 1,000㎡ 이상','객실 10개 이상'],0,'바닥면적이 아니라 거실면적으로 판단합니다. 100평을 계약해도 객실은 60평까지인 사례가 여기서 나옵니다.','p3-6'],
+['서울에서 숙박시설 부설주차장 기준은?',['134㎡당 1대','200㎡당 1대','50㎡당 1대','주차 기준 없음'],0,'법령은 200㎡당 1대지만 서울 등은 조례로 134㎡당 1대이며, 소수점은 반드시 올림합니다.','p3-4'],
+['객실 창문의 채광·환기 기준은?',['채광 바닥면적의 1/10, 환기 1/20 이상','채광 1/2, 환기 1/4 이상','채광 1/20, 환기 1/10 이상','기준 없음'],0,'10㎡ 방이라면 채광 창 1㎡, 환기 창 0.5㎡ 이상이 필요합니다.','p3-20'],
+['열리지 않는 통창(고정창)은 환기 면적으로 어떻게 볼까요?',['인정받기 어렵다','크기만큼 모두 인정된다','두 배로 인정된다','방화창이면 인정된다'],0,'그래서 통창을 슬라이딩 창으로 바꾸고 난간까지 달아야 했던 사례가 책에 나옵니다.','p3-21'],
+['미닫이문으로 나눈 두 공간은 법에서 어떻게 볼까요?',['하나의 거실(방)로 본다','두 개의 객실로 본다','복도로 본다','창고로 본다'],0,'창 없는 침실도 미닫이로 창 있는 공간과 이으면 채광·환기를 함께 따질 수 있습니다. 여닫이문은 인정되지 않습니다.','p3-22'],
+['욕실의 일반 환풍기는 기계환기장치로 인정될까요?',['인정되지 않는다','인정된다','방염 처리하면 인정된다','2개 이상이면 인정된다'],0,'덕트와 급기·배기 설비를 갖춘 기계환기장치여야 환기 창문 기준을 적용하지 않을 수 있습니다.','p3-23'],
+['3층 이상 숙박시설에서 객실마다 설치해야 하는 피난 장비는?',['완강기','스프링클러 헤드 2개','방화셔터','비상 엘리베이터'],0,'가로 0.5m·세로 1m 이상의 창에 달고, 층마다 같은 수직선에 놓이지 않게 엇갈려 배치합니다.','p3-19'],
+['사업계획승인 신청은 어디에 하고, 보통 얼마나 걸릴까요?',['구청 관광과 · 약 30일','구청 건축과 · 약 7일','세무서 · 당일','교육지원청 · 약 90일'],0,'보완 요청이 올 수 있으니 일정에 여유를 두는 것이 좋습니다.','p4-2'],
+['사업계획승인 신청과 \'동시에\' 접수하면 기간을 줄일 수 있는 것은?',['용도변경 허가 신청','사업자등록','위생교육','소방 완공 신청'],0,'관광과와 건축과가 각각 심사하므로 함께 넣어도 부딪히지 않고, 기간을 한 달 이상 줄일 수 있습니다.','p4-7'],
+['사업계획승인 서류 중 직접 만들어야 해서 가장 중요한 두 가지는?',['사업계획서와 평면 및 시설배치도','신분증과 주민등록초본','등기부등본과 건축물대장','예금잔고증명서와 임대차계약서'],0,'심사 담당자가 가장 꼼꼼히 보는 서류입니다.','p4-2'],
+['한 층을 여러 칸으로 나눈 구분상가로 호스텔을 할 수 있을까요?',['할 수 없다 — 한 층 전체를 독립적으로 써야 한다','할 수 있다','2칸 이상이면 할 수 있다','상업지역이면 할 수 있다'],0,'디스코 부동산 등에서 한 층 전체를 쓸 수 있는지 먼저 확인하세요.','p3-24'],
+['계약서 특약에 꼭 넣어야 할 조건은?',['인허가 불가 시 계약 해제 및 계약금 반환','임대료 매년 인상','원상복구 면제 불가','중도 해지 위약금 2배'],0,'렌트프리 기간, 공사 동의 범위, 공사 기간 임대료·관리비 부담도 함께 정합니다.','p3-24'],
+['호스텔 창업 8단계의 마지막 단계는?',['사업자등록','관광숙박업 등록','용도변경 사용승인','인테리어 공사'],0,'관광사업 등록증과 영업신고증을 가지고 홈택스나 세무서에서 신청합니다.','p4-10'],
+['숙박시설 인테리어에서 사업주가 가장 신경 써야 할 것은?',['방염','조명 색온도','가구 브랜드','외부 간판'],0,'벽지·필름·카펫·커튼·블라인드 등에 방염 성능이 필요하고, 결과통보서를 완공 검사 증빙으로 씁니다.','p4-8'],
+['유스호스텔과 호스텔업의 관계는?',['전혀 다른 업종이다','같은 업종이다','유스호스텔이 호스텔업의 한 종류다','호스텔업이 유스호스텔의 한 종류다'],0,'유스호스텔은 여성가족부 소관 청소년활동진흥법을 따릅니다.','p1-1']];
+const FAQ=[
+['어디서부터 시작해야 할지 모르겠어요','건물부터 계약하지 마세요. 먼저 토지이음에서 지구단위계획·교육환경보호구역·용도지역 세 가지를 확인하고, 통과한 매물만 현장에 가서 주차·계단·방화창·소방·채광환기를 봅니다. 이 두 단계를 계약 전에 끝내는 것이 시작이에요.','p2-1'],
+['호스텔과 모텔(일반숙박업)은 뭐가 달라요?','따르는 법부터 달라요. 호스텔은 관광진흥법, 모텔은 공중위생관리법을 따릅니다. 호스텔은 취사가 가능하고 일반주거지역에서도 운영할 수 있지만, 문화정보교류시설을 꼭 갖춰야 해요.','p1-6'],
+['왜 다들 호스텔을 선호하나요?','관광진흥개발기금 융자를 받을 수 있고, 주거지역에서도 운영할 수 있으며, 내국인과 외국인을 모두 합법적으로 받을 수 있어요. 에어비앤비 경험을 키워 가기에도 좋은 다음 단계예요.','p1-8'],
+['일반주거지역 매물도 봐도 되나요?','네, 볼 만해요. 경쟁이 적고 임대료가 낮을 수 있어요. 다만 도로조건(8m 도로에 4m 접함), 건물높이, 대지 안의 공지를 추가로 통과해야 해서 확인할 것이 더 많아요.','p2-17'],
+['주차대수가 모자라면 포기해야 하나요?','꼭 그렇지 않아요. 사용승인 후 5년이 지났고 연면적 1,000㎡ 미만인 건물은 주차장을 추가로 만들지 않고 용도변경할 수 있어요. 지역에 따라 주차비 납부나 공영주차장 대체 같은 대안도 있어요.','p3-5'],
+['환기창이 없으면 용도변경을 못 하나요?','법이 인정하는 기계환기장치(또는 중앙관리방식 공기조화설비)를 달면 환기 창문 기준을 적용하지 않을 수 있어요. 단, 욕실의 일반 환풍기는 인정되지 않아요.','p3-23'],
+['방화창 대신 방화석고보드로 막아도 되나요?','많이 쓰는 방법이에요. 방화창이 일반 창의 4~5배라 창을 방화석고보드로 막아 벽으로 만들곤 해요. 다만 인정하지 않는 구청도 있으니 계약 전에 꼭 물어보세요.','p3-13'],
+['사업계획승인은 누가 신청하는 게 좋아요?','직접 하면 비용을 아낄 수 있고, 건축사 사무소나 행정사에 맡기면 보통 100만~200만 원이 들어요. 용도변경은 전문 도면이 필요해서 건축사와 함께 진행하는 것이 일반적이에요.','p4-2']];
+const qa=list=>list.map(f=>`<details class="qa"><summary><span class="qmark">Q</span>${esc(f[0])}</summary><div class="ans"><span class="qmark a">A</span><div>${esc(f[1])}<div style="margin-top:8px"><button class="lk" data-go="read-${f[2]}">호스텔 이론에서 더 보기</button></div></div></div></details>`).join('');
+/* ---------- helpers ---------- */
+let SEC={},ORDER=[];
+const secOfPage=p=>ORDER.find(s=>p>=s.s&&p<=s.e);
+const partOf=id=>D.parts.find(p=>p.sections.some(s=>s.id===id));
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const readCount=()=>ORDER.filter(s=>S.read[s.id]).length;
+const ckTotal=()=>CK.reduce((a,c)=>a+c.items.length,0);
+const ckDone=()=>CK.reduce((a,c)=>a+c.items.filter((_,i)=>S.ck[c.id+i]).length,0);
+const docTotal=()=>DOCS.reduce((a,c)=>a+c.items.length,0);
+const docDone=()=>DOCS.reduce((a,c)=>a+c.items.filter((_,i)=>S.ck['d'+c.id+i]).length,0);
+const ring=(v,col='var(--ok)')=>`<svg class="ring" viewBox="0 0 36 36" aria-hidden="true" style="stroke-linecap:round"><circle cx="18" cy="18" r="15" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" stroke="${col}" stroke-width="4" stroke-dasharray="${v*0.9425} 100" transform="rotate(-90 18 18)"/><text x="18" y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">${v}%</text></svg>`;
+const top=(title,back=true,right='')=>`<div class="top">${back?`<button class="ib" data-back aria-label="뒤로">${ic('back')}</button>`:''}<h1>${esc(title)}</h1>${right}<button class="ib" data-go="search" aria-label="검색">${ic('search')}</button></div>`;
+const secLink=id=>{const s=SEC[id];return s?`<button class="lk" data-go="read-${id}">${esc(s.t)}</button>`:''};
+/* ---------- views ---------- */
+const V={};
+const HERO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" class="heroArt" aria-hidden="true"><defs><linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#e2d8c6"/></linearGradient><linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#c9bba4"/><stop offset="1" stop-color="#b3a38a"/></linearGradient><linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f4b860"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4f7a"/><stop offset="1" stop-color="#1c2747"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf73" stop-opacity=".28"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient></defs><g fill="#fff"><circle cx="40" cy="40" r="1.2" opacity=".7"/><circle cx="96" cy="22" r="1" opacity=".5"/><circle cx="262" cy="30" r="1.3" opacity=".6"/><circle cx="20" cy="120" r="1" opacity=".4"/><circle cx="286" cy="150" r="1" opacity=".5"/></g><path d="M250 44a16 16 0 1 0 14 22a13 13 0 1 1 -14 -22z" fill="#f3d48c" opacity=".9"/><ellipse cx="150" cy="300" rx="150" ry="22" fill="#0b1430" opacity=".35"/><circle cx="150" cy="190" r="150" fill="url(#glow)"/><!-- side volume --><polygon points="210,70 250,86 250,300 210,300" fill="url(#side)"/><!-- main facade --><rect x="70" y="70" width="140" height="230" fill="url(#wall)"/><rect x="64" y="62" width="152" height="12" rx="2" fill="#2a2f3d"/><polygon points="216,62 256,78 256,90 216,74" fill="#1d2230"/><!-- sign --><rect x="102" y="84" width="76" height="20" rx="3" fill="#1c2747"/><text x="140" y="98.5" font-family="Georgia,serif" font-size="11" letter-spacing="3" fill="#e9c77b" text-anchor="middle">HOSTEL</text><!-- windows grid --><g><rect x="84" y="118" width="34" height="40" rx="2" fill="url(#win)"/><rect x="128" y="118" width="34" height="40" rx="2" fill="url(#glass)"/><rect x="172" y="118" width="26" height="40" rx="2" fill="url(#win)"/><rect x="84" y="174" width="34" height="40" rx="2" fill="url(#glass)"/><rect x="128" y="174" width="34" height="40" rx="2" fill="url(#win)"/><rect x="172" y="174" width="26" height="40" rx="2" fill="url(#glass)"/></g><g stroke="#2a2f3d" stroke-width="1.2" opacity=".55"><path d="M101 118v40M145 118v40M185 118v40M101 174v40M145 174v40M185 174v40"/></g><!-- balconies --><g stroke="#2a2f3d" stroke-width="1.4" fill="none"><path d="M80 158h122M80 214h122"/><path d="M80 152v6M202 152v6M80 208v6M202 208v6" /></g><rect x="78" y="158" width="126" height="3" fill="#2a2f3d"/><rect x="78" y="214" width="126" height="3" fill="#2a2f3d"/><!-- side windows --><g fill="#ffd27a" opacity=".85"><polygon points="220,124 240,132 240,156 220,150"/><polygon points="220,180 240,188 240,212 220,206"/></g><!-- ground floor --><rect x="70" y="232" width="140" height="68" fill="#2a2f3d"/><rect x="84" y="244" width="50" height="56" rx="2" fill="url(#win)"/><path d="M109 244v56" stroke="#2a2f3d" stroke-width="1.4"/><rect x="146" y="244" width="52" height="40" rx="2" fill="url(#glass)"/><rect x="64" y="228" width="152" height="6" fill="#e9c77b"/><!-- awning lamps --><circle cx="78" cy="242" r="2.4" fill="#ffe3a3"/><circle cx="202" cy="242" r="2.4" fill="#ffe3a3"/><!-- trees --><g><rect x="34" y="256" width="4" height="44" fill="#3d3a2e"/><ellipse cx="36" cy="246" rx="18" ry="26" fill="#2f5d4e"/><ellipse cx="31" cy="240" rx="9" ry="14" fill="#3f7563" opacity=".8"/></g><g><rect x="266" y="262" width="4" height="38" fill="#3d3a2e"/><ellipse cx="268" cy="252" rx="15" ry="22" fill="#2f5d4e"/></g><!-- planters --><rect x="0" y="298" width="300" height="4" fill="#1a2238"/></svg>`;
+const UPD=[['12.11','사이버 임장 3편 · 4편','주거지역 필로티 건물, 방화지구 40년 상가 임장 체험','checklist'],['11.27','사이버 임장 2편','4층 건물의 3층 매물을 사진으로 걸어 보는 임장 체험','checklist'],['11.24','관공서 문의 스크립트북','부서 지도와 그대로 읽는 전화 대본','callbook'],['11.23','호스텔 이론 본문 · 그림','가이드북 본문과 그림 112장을 장마다 접어서 정리','contents'],['11.22','호스텔 매물 찾는 방법 영상','영상과 장면별 스크립트로 따라 하기','findvideo']];
+V.home=()=>{
+ const tiles=[['호스텔 이론','호스텔 창업\n핵심 내용 요약','book','t1','c1','contents'],['임장 체크리스트','현장에 가기 전\n꼭 확인할 것들','map','t2','c2','checklist'],['서류 준비','인허가, 등록에 필요한\n서류 한눈에','doc','t3','c3','docs'],
+ ['교육환경​보호구역','심의 이력 조회\n& 확인 방법','shield','t6','c6','edu'],['전문가 추천','믿을 수 있는\n전문가 매칭','hat','t4','c4','experts'],['방염 체크','사진을 올리면\n방염할 곳 표시','flame','t5','c1','','https://akaopen28-create.github.io/flame-check/'],['호스텔 법령집','키워드로 찾는\n법령·유권해석','law','t7','c7','','https://akaopen28-create.github.io/hostel-law/'],['호스텔 문제풀기','단계별 문제를\n랜덤으로 계속','quiz','t8','c8','exam'],['기타 자료','이미지로 보는 호스텔,\n매물 찾기, 관공서 문의','bmk','t7','c7','etc']];
+
+ const r=pct(readCount(),ORDER.length);
+ const nextSec=ORDER.find(s=>!S.read[s.id]);
+ return `<div class="hero"><div class="brand"><svg viewBox="0 0 24 24">${I.house}</svg><div><b>고마운 숙박왕</b><small>호스텔 창업의 모든 것</small></div><span class="sp"></span><button class="ib" data-go="search" aria-label="검색">${ic('search')}</button><button class="ib" data-go="more" aria-label="메뉴">${ic('menu')}</button></div>
+ <div class="heroBody"><div class="heroTxt"><p class="pen big">호스텔 창업,<br>이제는 쉽게</p><p>이론부터 현장, 서류, 인허가까지 한 곳에서.</p><div class="heroCta"><button class="hb1" data-go="guide">단계별 가이드 시작</button><button class="hb2" data-go="contents">호스텔 이론 읽기 →</button></div></div><div class="heroImg"><img src="hero-m.jpg" alt="불 켜진 저녁의 호스텔 건물"></div></div></div>
+ <div class="sheet"><div class="tiles">${tiles.map(t=>{const inner=`<span style="color:var(--${t[4]})">${ic(t[2])}</span><b>${t[0]}</b><span>${t[1].replace('\n','<br>')}</span>`;return t[6]?`<a class="tile" style="background:var(--${t[3]});text-decoration:none;color:inherit" href="${t[6]}" target="_blank" rel="noopener">${inner}</a>`:`<button class="tile" style="background:var(--${t[3]})" data-go="${t[5]}">${inner}</button>`}).join('')}</div>
+ <div class="bans"><button class="banner" data-go="guide">${ic('clip')}<div style="flex:1"><span class="pen">지금 바로 시작해보세요!</span><b>호스텔 창업, 단계별 가이드</b><small>꼭 필요한 정보만 골라서, 순서대로 안내해 드려요.</small></div><span class="go">바로가기 →</span></button>
+ <button class="banner bng" data-go="gloss">${ic('abc')}<div style="flex:1"><span class="pen">헷갈리는 말부터 정리해요!</span><b>호스텔 용어 북 100선</b><small>용도변경·사업계획승인처럼 창업에 꼭 나오는 용어 100개를 쉽게 풀었어요.</small></div><span class="go">바로가기 →</span></button></div></div>
+ <div class="duo"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
+ <div class="sec"><div class="sh"><h2>내 공부 진도</h2></div><button class="progressCard" data-go="${nextSec?'read-'+nextSec.id:'my'}">${ring(r)}<div><b style="font-size:15.5px">${r===0?'첫 장부터 함께 시작해요':r===100?'가이드북을 모두 읽었어요!':'이어서 읽기'}</b><div style="font-size:13.5px;color:var(--mute);line-height:1.5">${nextSec?esc(nextSec.t):'퀴즈로 실력을 확인해 보세요'}</div></div></button></div></div>
+<div class="sec"><div class="sh"><h2>Q&A</h2><button data-go="community">전체보기 ›</button></div>${qa(FAQ.slice(0,4))}</div>
+ <p class="note">이 앱은 『호스텔 창업 가이드북 · 용도변경편』(고마운 숙박왕 지음)을 바탕으로 만들었습니다. 법령과 조례는 바뀌고 지역마다 해석이 다를 수 있으니, 내 매물에 대한 최종 확인은 관할 구청과 건축사에게 받으세요.</p>`};
+const INFO_IC=['<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 17V7h3.6a3 3 0 0 1 0 6H9.5"/>',
+'<path d="M3 20h4.5v-4.5H12V11h4.5V6.5H21"/><path d="M3 20h18"/>',
+'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>',
+'<rect x="3.5" y="3.5" width="17" height="17" rx="1.5"/><path d="M12 7.5c2.2 2.3 3.2 4 3.2 5.6a3.2 3.2 0 0 1-6.4 0c0-1 .4-1.9 1.2-2.9.3.9.8 1.4 1.4 1.6-.4-1.5-.1-2.9.6-4.3z"/>',
+'<path d="M9 8h6v12.5a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M10.5 8V5.5h3V8M13.5 5.5h3.5l2 2M12 12.5v4"/>',
+'<path d="M3 8.5h10.5a2.8 2.8 0 1 0-2.8-2.8M3 12.5h14.5a2.8 2.8 0 1 1-2.8 2.8M3 16.5h7"/>'];
+const INFO=['주차대수','계단','채광·환기','방화창','소방설비','환기창 실제 사례'];
+V.info=n=>{const i=+n;if(!(i>=1&&i<=INFO.length))return V.contents();return top(INFO[i-1]+', 이것만 알면 끝!')+`<div class="pad" style="padding-top:12px"><button class="btn pri" data-file="info/info-${i}.jpg" data-name="고마운숙박왕_${INFO[i-1].replace(/[·\s]/g,'')}_이것만알면끝.jpg">${ic('doc')}이 이미지 저장하기</button><p class="dlmsg" style="font-size:12.5px;color:var(--mute);margin:8px 0 12px;text-align:center"></p>
+ <img src="info/info-${i}.jpg" alt="${esc(INFO[i-1])} 정리 이미지" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line)">
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">${i>1?`<button class="btn sub" data-go="info-${i-1}">‹ ${esc(INFO[i-2])}</button>`:'<span></span>'}${i<INFO.length?`<button class="btn sub" data-go="info-${i+1}">${esc(INFO[i])} ›</button>`:'<span></span>'}</div>
+ <div style="margin-top:10px"><button class="btn sub" data-go="contents">호스텔 이론으로</button></div></div>`};
+const GAL=['광역자치단체별 호스텔 주차 기준','호스텔 창업할 때 절대 서두르지 말 것 12가지','면적·층수별로 추가되는 기준','일반숙박업 · 생활숙박업 · 호스텔업 비교','호스텔에서 자주 보이는 숫자, 200','거실 면적 200㎡와 직통계단 개수'];
+V.rmimg=()=>top('호스텔 창업 로드맵 한 장')+`<div class="pad" style="padding-top:12px"><button class="btn pri" data-file="roadmap1p.jpg" data-name="고마운숙박왕_호스텔창업로드맵_한장.jpg">${ic('doc')}이 이미지 저장하기</button><p class="dlmsg" style="font-size:12.5px;color:var(--mute);margin:8px 0 12px;text-align:center"></p><img src="roadmap1p.jpg" alt="호스텔 창업 로드맵 한 장" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line)"><div style="margin-top:12px"><button class="btn sub" data-go="guide">로드맵으로 돌아가기</button></div></div>`;
+const SCRIPT=[[0, "오늘도 매물을 함께 찾아볼게요^^"], [5, "지적편집도를 켜주세요!"], [18, "매물정보를 확인합니다"], [26, "네이버지도를 열어주시고, 지적편집도를 켜줍니다!"], [33, "번호 14번 기억해 주고"], [37, "네이버지도에서 우클릭하여 주소를 확인합니다"], [50, "주소를 복사했으면, 디스코부동산을 열어주세요"], [55, "주소 입력하고 건물 3층 면적을 확인합니다"], [65, "네이버 매물정보랑 동일한지 확인합니다"], [73, "로드뷰로 건물 컨디션과 창문 위치를 확인합니다"], [80, "이제 다들 아시죠? ^^"], [100, "토지이음에서 규제정보들을 확인합니다"], [111, "상업지역 OK, 지구단위 확인, 상대보호구역"], [120, "서울도시공간포털에서 불허용도 확인해 볼게요"], [156, "교육환경정보시스템에서 상대보호구역 확인해 볼게요"], [175, "학교 200미터 안에 있네요"], [179, "이제 심의이력을 확인해 볼게요"], [194, "지금까지 심의이력이 쭉 나옵니다. 숙박업 업종만 확인하면 돼요"], [212, "오늘 매물도 심의를 받아야 하는 매물이네요 ㅠ 쉽지 않네"]];
+V.findvideo=()=>top('호스텔 매물 찾는 방법')+`<div class="pad"><video class="vid" src="find-hostel.mp4" poster="find-poster.jpg" controls playsinline preload="metadata"></video>
+ <p class="note" style="padding:8px 0 16px;text-align:center">재생 버튼을 눌러 영상을 보세요 · 약 3분 40초</p>
+ <details class="box2 scr"><summary><span><b>영상 스크립트</b><small>시간을 누르면 그 장면부터 재생돼요</small></span></summary>${SCRIPT.map(([s,t])=>`<button class="sline" data-seek="${s}"><span class="stime">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span><span>${esc(t)}</span></button>`).join('')}</details>
+ <div class="box2"><h3>영상 보면서 따라 해 보세요</h3><ul>
+ <li><b>네이버부동산</b> — 상업지역의 근린생활시설 건물 매물을 찾아요.</li>
+ <li><b>디스코 부동산</b> — 같은 주소의 층별 면적을 보고 한 층 전체를 쓸 수 있는지 확인해요. 구분상가는 안 돼요.</li>
+ <li><b>로드뷰</b> — 외관과 창문 위치·개수를 확인해요.</li>
+ <li><b>네이버 지도 거리재기</b> — 옆 건물과 1.5m 이내인 창문이 있는지 봐요(방화창 대상).</li>
+ <li><b>토지이음</b> — 용도지역, 교육환경보호구역, 지구단위계획, 행위가능여부(호스텔)를 확인해요.</li>
+ <li><b>건축물대장</b> — 위반건축물, 층별 면적, 방화지구, 사용승인일, 주차대수, 정화조 인원을 정리해요.</li></ul></div>
+ <div style="display:grid;gap:8px"><button class="btn pri" data-go="checklist">임장 체크리스트로 이어서 확인하기</button><button class="btn sub" data-go="guide">호스텔 창업 로드맵 보기</button></div></div>`;
+const CALL_HI='안녕하세요. ○○동 ○○번지 건물에서 관광진흥법상 \'호스텔업\' 창업을 검토하고 있는 예비 창업자입니다. 아직 계약 전이라 몇 가지 확인하고 싶어서 전화드렸는데요, 이 내용 담당하시는 주무관님 맞으실까요?';
+const CALL_NOT='그럼 ○○ 업무는 어느 과, 어느 팀에서 맡고 계신지 알려 주실 수 있을까요? 담당 주무관님 성함과 직통 번호도 함께 부탁드립니다.';
+const CALL_END='말씀해 주신 내용 정리해 보면 ○○○라는 거죠? 실례지만 주무관님 성함을 여쭤봐도 될까요? 나중에 서류 낼 때 다시 여쭤볼 수도 있어서요. 감사합니다.';
+const CALL=[
+{d:'도시계획과',q:'이 땅에 숙박시설이 들어올 수 있나요?',topic:'용도지역, 지구단위계획, 숙박시설 허용 여부',alt:'도시관리과, 도시계획팀, 도시디자인과',when:'계약 전',
+ intro:'가장 먼저 걸어야 하는 전화예요. 여기서 막히면 나머지 확인은 필요 없어요.',
+ cases:['토지이용계획에 \'지구단위계획구역\'이라고 나왔는데 숙박시설 제한 여부를 모를 때','한 필지에 용도지역이 두 개 걸쳐 있을 때 (예: 일반주거 + 일반상업)','서울 외 지역이라 지구단위계획 결정조서를 홈페이지에서 못 찾았을 때'],
+ sc:[['지구단위계획','안녕하세요. ○○동 ○○번지 건물 ○층에서 관광진흥법상 호스텔업을 검토하고 있습니다. 토지이용계획을 보니 ○○ 지구단위계획구역으로 나오는데요, 이 필지의 불허용도에 숙박시설이 포함되어 있는지 확인 부탁드립니다. 포함돼 있다면 호스텔업도 불가능한 건지요?'],
+  ['용도지역이 두 개일 때','○○번지 필지가 일반주거지역과 일반상업지역에 걸쳐 있는 것으로 나옵니다. 호스텔업 사업계획승인을 받는다면 이 땅은 어느 용도지역 기준을 적용받게 되나요? 면적이 더 큰 쪽 기준인지, 다른 기준이 있는지 알려 주시면 감사하겠습니다.']],
+ ask:['현재 지구단위계획 변경이 진행 중이거나 열람공고된 것이 있나요?','건축선 후퇴, 저층부 용도 지정(지정용도) 같은 다른 제한이 있나요?','주거지역이라면, 도로 조건(8m 이상 도로에 4m 이상 접함)을 어느 부서가 판단하나요?'],
+ warn:'두 지역에 걸친 땅은 면적이 작은 쪽(예: 일반주거 20%)으로 보는 경우도 흔해요. \'면적 큰 쪽이 기준\'이라는 말만 믿고 계약하지 마세요.'},
+{d:'교육지원청',q:'교육환경보호구역 심의, 어떻게 받나요?',topic:'교육환경보호구역, 금지행위 및 시설 제외(해제) 심의',alt:'교육환경보호 담당, 평생교육건강과, 학교지원과',when:'계약 전',
+ intro:'구청이 아니라 교육지원청이에요. 초보자가 가장 많이 헷갈리는 곳이에요. 교육환경보호구역은 학교 경계에서 200m 안이고, 그중 학교 출입문에서 50m까지는 절대보호구역(숙박시설 불가), 나머지는 상대보호구역(심의를 통과하면 가능)이에요.',
+ cases:['토지이용계획에 \'상대보호구역\' 또는 \'절대보호구역\'이 표시됐을 때','근처에 학교·유치원이 있는데 표시가 없어서 불안할 때','정부24로 금지행위 및 시설 제외(해제) 심의를 신청하기 전'],
+ pre:['전화 전에 해 둘 것',['고마운숙박왕 사이트나 교육환경정보시스템에서 주변 해제심의 이력과 인근에 이미 운영 중인 숙박시설을 먼저 찾아봐요.','가장 가까운 학교 이름을 알아 둬요.']],
+ sc:[['해당 여부 확인','안녕하세요. ○○동 ○○번지 ○층에서 호스텔업(숙박시설)을 검토하는 예비 창업자입니다. 이 건물이 ○○초등학교 교육환경보호구역에 들어가는지, 들어간다면 절대보호구역인지 상대보호구역인지 확인 부탁드립니다.'],
+  ['심의 신청 전','상대보호구역이라 금지행위 및 시설 제외 심의를 신청하려고 합니다. 아직 임대차 계약 전인데 예비 창업자 자격으로 신청이 가능한지, 정부24 온라인 접수가 되는지, 제출 서류는 무엇인지 알려 주실 수 있을까요?']],
+ ask:['다음 지역교육환경보호위원회는 언제이고, 접수 마감은 며칠인가요?','결과는 보통 얼마 뒤에 나오고, 어떻게 통보되나요? (책 기준 15~40일)','심의 때 현장 확인을 오시나요? 참고할 사진이나 자료가 있을까요?','불허가 나오면 재신청은 언제부터 가능한가요?','심의 결과는 신청인 기준인가요, 건물(주소) 기준인가요?'],
+ warn:'심의 신청 수수료는 없고 계약 전에도 신청할 수 있어요. 계약부터 하지 말고 심의 결과를 본 뒤 계약을 결정하세요.'},
+{d:'관광과',q:'호스텔업 사업계획승인, 이 구조로 가능할까요?',topic:'호스텔업 사업계획승인, 등록기준, 관광사업 등록',alt:'문화관광과, 문화체육관광과, 관광정책과',when:'계약 전 · 승인 신청 · 등록',
+ intro:'호스텔업 인허가의 출발점이자 끝점이에요. 사업계획승인(약 30일)을 여기서 받고, 공사가 끝나면 관광사업 등록도 여기서 해요.',
+ cases:['내 구조(객실 수, 취사장, 문화·정보 교류시설 배치)가 호스텔업 등록기준에 맞는지 궁금할 때','사업계획승인 신청서를 직접 내기 전 서류 목록을 확인할 때','공사를 마치고 관광사업 등록·숙박업 신고를 함께 낼 때'],
+ sc:[['계약 전 가능성 확인','안녕하세요. ○○동 ○○번지 ○층(약 ○○㎡, 현재 용도는 근린생활시설)을 임차해서 관광진흥법상 호스텔업을 하려고 합니다. 용도지역은 ○○지역이고, 객실 ○개에 공용 화장실·샤워장·취사장, 문화·정보 교류시설을 따로 두는 구조입니다. 이 구조로 사업계획승인 신청이 가능할지, 구청에서 따로 보는 기준이 있는지 여쭤보고 싶습니다.'],
+  ['신청 서류 확인','사업계획승인 신청을 직접 준비하려고 합니다. 사업계획서(건설계획서), 평면 및 시설배치도 외에 구청에서 추가로 요구하는 서류가 있나요? 양식은 구청 홈페이지에서 받으면 되는지, 방문 접수만 가능한지도 알려 주세요.']],
+ ask:['문화·정보 교류시설은 면적이나 구성에 정해진 기준이 있나요? (라운지 겸용 가능 여부)','객실이 1~2개인 소형 호스텔도 가능한가요?','사업계획승인 신청과 건축과 용도변경 신청을 동시에 접수해도 되나요?','승인 시 협의하는 부서는 어디어디인가요? (미리 각 부서에 물어보려고 합니다)','등록 때 숙박업 영업신고를 함께 접수(의제)할 수 있나요? 현장 실사는 어느 부서가 오나요?'],
+ warn:'같은 질문도 구청마다 답이 달라요. 1객실 호스텔을 물었을 때 서울 중구는 "문화정보교류시설 취지에 맞지 않아 불가", 마포구는 "시설이 구분돼 있으면 가능할 것"이라고 답했어요. 내 매물이 있는 구청의 답만 믿으세요.'},
+{d:'건축과',q:'이 층을 숙박시설로 용도변경할 수 있나요?',topic:'용도변경, 직통계단, 방화구획·방화창, 채광·환기, 위반건축물',alt:'건축허가과, 건축행정과, 건축택지과',when:'계약 전 · 용도변경 · 사용승인',
+ intro:'용도변경 신청은 보통 건축사가 대신 내지만, 계약 전에 큰 문제가 있는지는 직접 물어볼 수 있어요. 건축물대장을 펼친 채로 전화하세요.',
+ cases:['건축물대장에 위반건축물 표시가 있거나, 현장과 대장이 다를 때','계단이 하나뿐인데 직통계단 2개소 기준에 걸릴지 걱정될 때','창문이 옆 건물과 가까워 방화창이 필요할지 궁금할 때','창문이 없는 방을 객실로 쓰고 싶을 때'],
+ sc:[['기본 확인','안녕하세요. ○○동 ○○번지 ○층짜리 건물 중 ○층(약 ○○㎡)을 제2종 근린생활시설에서 숙박시설(호스텔업)로 용도변경하려고 검토 중입니다. 건축물대장상 위반건축물 표시는 없는데요, 이 건물에 용도변경을 막는 사항이나 미리 알아야 할 내용이 있는지 여쭤볼 수 있을까요?'],
+  ['계단','이 건물은 계단이 하나입니다. ○층 객실 바닥면적 합계가 약 ○○㎡인데, 이 경우 직통계단을 2개소 설치해야 하는 대상인지 확인 부탁드립니다. 면적을 어느 기준으로 합산하는지도 알려 주세요.'],
+  ['방화창·채광환기','객실 창문이 인접 건물과 1.5m 이내에 있습니다. 방화창 대신 방화석고보드로 창을 막는 방법을 이 구청에서도 인정해 주시나요? 또 창문이 없는 객실은 기계환기장치를 설치하면 환기창 기준을 대신할 수 있는지, 인정되는 설비 기준이 무엇인지 알고 싶습니다.']],
+ ask:['이 건물이 방화지구에 들어 있나요?','미닫이문으로 나눈 두 공간은 하나의 거실로 보나요? (채광·환기 면적 계산에 영향)','오래된 건물의 계단 폭이 지금 기준보다 좁으면 어떻게 보나요?','나무 계단은 방염 처리로 해결되나요?','용도변경 허가와 사용승인은 각각 얼마나 걸리나요?'],
+ warn:'방화석고보드는 지역마다 달라요. 서울 마포구는 이 방법을 인정하지 않아 방화창 설치나 조적(벽돌 쌓기)만 가능해요. 일반 환풍기는 기계환기장치로 인정되지 않으니 \'환풍기\'라고 말하지 말고 \'기계환기장치\'로 정확히 물으세요.'},
+{d:'주차 담당',q:'용도변경하면 주차를 더 만들어야 하나요?',topic:'부설주차장 설치기준, 용도변경 시 추가 주차대수',alt:'주차관리과, 교통행정과, 교통지도과',when:'계약 전',
+ intro:'숙박시설 부설주차장 기준은 법령상 시설면적 200㎡당 1대지만, 조례로 더 촘촘한 곳이 많아요. 가이드북 기준으로 서울·대전·광주·울산·부산은 134㎡당 1대, 대구·세종은 150㎡당 1대예요. 조례는 바뀌니 계약 전에 꼭 확인하세요.',
+ sc:[['주차 기준 확인','안녕하세요. ○○동 ○○번지 ○층 약 ○○㎡를 근린생활시설에서 숙박시설로 용도변경하려고 합니다. 현재 건축물대장상 주차는 ○대입니다. 지금 적용되는 숙박시설 부설주차장 설치기준이 몇 ㎡당 1대인지, 이번 용도변경으로 주차대수를 추가로 확보해야 하는지 확인 부탁드립니다.']],
+ ask:['기존 용도와 바뀔 용도의 주차 기준 차이만큼만 더 확보하면 되나요?','부족하면 인근 주차장 확보나 주차장 설치 부담금(납부)으로 대신할 수 있나요? 금액은 얼마인가요?','대장에는 주차장이 있는데 현장에서 창고로 쓰고 있으면 문제가 되나요?'],
+ warn:'대장의 주차대수와 현장이 다르면 위반으로 잡힐 수 있어요. 임장 때 눈으로 확인한 뒤 전화하세요.'},
+{d:'하수·정화조 담당',q:'정화조 용량을 늘려야 하나요?',topic:'정화조 용량, 하수·오수 처리, 원인자부담금',alt:'하수도과, 물관리과, 환경과, 청소행정과',when:'계약 전',
+ intro:'숙박시설은 사무실보다 오수가 많이 나오는 용도라 정화조 용량이 부족해질 수 있어요. 하수처리구역이면 정화조 대신 원인자부담금 문제가 나올 수 있어요. 건축물대장 2쪽의 \'하수처리시설\' 칸을 보고 전화하세요.',
+ sc:[['정화조 확인','안녕하세요. ○○동 ○○번지 건물 ○층을 근린생활시설에서 숙박시설(호스텔업)로 용도변경하려고 합니다. 건축물대장상 정화조는 ○○인용으로 되어 있는데요, 이 주소가 하수처리구역인지, 용도변경 후 정화조 용량을 늘려야 하는지 확인하고 싶습니다.']],
+ ask:['정화조 용량은 건물 전체 기준으로 다시 계산하나요, 바뀌는 층만 계산하나요?','하수도 원인자부담금이 부과되나요? 대략 얼마인가요?','용량을 늘려야 한다면 어떤 신고가 필요하고, 건물주 동의가 필요한가요?'],
+ warn:'정화조 증설은 건물 전체에 영향을 주는 공사라 임차인 혼자 결정할 수 없어요. 필요하다는 답을 들었다면 계약 전에 건물주와 비용 부담을 먼저 정하세요.'},
+{d:'소방서 예방과',q:'이 규모면 어떤 소방시설이 필요한가요?',topic:'소방시설 기준, 건축허가 동의, 완공검사, 방염',alt:'화재예방과, 예방안전과, 건축허가동의 담당',when:'계약 전 · 공사 전후',
+ intro:'구청이 아니라 건물을 관할하는 소방서예요. 대표번호로 걸어 "예방과 건축허가동의 담당"을 찾으세요. 소방시설 기준은 공사비를 가장 크게 바꾸는 항목이라 계약 전에 물어보는 게 좋아요.',
+ pre:['미리 알고 가면 좋은 기준 (가이드북 기준)',['숙박시설이면 기본: 자동화재탐지설비(모든 층), 시각경보기, 가스누설경보기, 피난유도등, 휴대용비상조명등','바닥면적 300㎡ 이상 600㎡ 미만: 간이스프링클러 / 600㎡ 이상: 스프링클러','3층 이상 10층 이하: 완강기 등 피난기구']],
+ sc:[['계약 전 기준 확인','안녕하세요. ○○동 ○○번지 ○층짜리 건물(연면적 약 ○○㎡) 중 ○층 약 ○○㎡를 숙박시설(호스텔업)로 용도변경하려고 합니다. 이 경우 간이스프링클러 설치 대상인지, 숙박시설 면적은 우리 층만 보는지 건물 전체를 합산하는지 확인 부탁드립니다.'],
+  ['공사 전','용도변경 허가를 받고 인테리어 공사를 시작하려고 합니다. 소방시설 착공신고는 소방시설공사업체가 하는 것이 맞나요? 완공검사 때 준비해야 할 방염 서류도 알려 주시면 감사하겠습니다.']],
+ ask:['완강기는 방마다 필요한가요, 층마다 몇 개인가요? 창문 크기 기준도 있나요?','나무 계단이 있는데 방염 처리 대상인가요?','완공검사 때 방염성능검사 결과통보서, 방염 라벨 사진 외에 더 필요한 것이 있나요?','기존 건물에 설치된 소방시설을 그대로 쓸 수 있나요?'],
+ warn:'간이스프링클러 같은 소방 기준은 법령이 자주 바뀌어요. 위 숫자는 참고만 하고 최신 기준은 소방서와 소방업체에 다시 확인하세요.'},
+{d:'위생과',q:'숙박업 영업신고와 위생교육은 어떻게 하나요?',topic:'숙박업 영업신고, 객실·위생시설 기준, 위생교육',alt:'보건위생과, 위생관리과, 공중위생팀',when:'등록 직전',
+ intro:'호스텔업은 관광진흥법으로 등록하지만, 실제 영업을 위해서는 공중위생관리법상 숙박업 신고도 함께 갖춰야 해요. 보통 관광과에 함께 접수하고, 등록 전 현장 실사에 위생과가 나와요.',
+ sc:[['영업신고·위생교육','안녕하세요. ○○동 ○○번지에서 관광진흥법상 호스텔업을 등록하려고 준비 중입니다. 관광사업 등록할 때 숙박업 영업신고를 함께 하려면 어떤 서류가 필요한지, 위생교육은 언제 어디서 받아야 하는지 알려 주실 수 있을까요?']],
+ ask:['위생교육은 영업신고 전에 이수해야 하나요? 온라인으로도 되나요?','영업자 배상책임보험은 언제까지 가입하고 어떤 증서를 내면 되나요?','전기안전점검 확인서, 가스완성검사증명서 같은 서류가 필요한가요?','현장 실사 때 객실·화장실·샤워실에서 특히 보는 위생 기준이 있나요?','위탁관리업체에 운영을 맡겨도 교육은 영업자 본인이 받아야 하나요?']},
+{d:'세무서',q:'등록증을 받았는데 사업자등록은 어떻게 하나요?',topic:'사업자등록, 업종 코드, 세금',alt:'민원봉사실',when:'등록증 받은 뒤',
+ intro:'구청에서 관광사업 등록증과 숙박업 영업신고증을 받은 뒤 마지막으로 가는 곳이에요. 홈택스로도 신청할 수 있고, 국세청 대표번호 126으로 먼저 물어볼 수도 있어요.',
+ sc:[['사업자등록','안녕하세요. 구청에서 관광사업(호스텔업) 등록증과 숙박업 영업신고증을 받아서 사업자등록을 하려고 합니다. 필요한 서류와, 호스텔업은 어떤 업종 코드로 등록하는지 알려 주실 수 있을까요?']],
+ ask:['개인사업자로 할지 법인으로 할지에 따라 서류가 달라지나요?','일반과세자와 간이과세자 중 어느 쪽으로 등록되나요?','공사비 부가세 환급을 받으려면 사업자등록 전에 낸 세금계산서는 어떻게 처리하나요?','에어비앤비 같은 해외 플랫폼 매출은 신고할 때 따로 구분해야 하나요?'],
+ warn:'세금 문제는 개인 사정에 따라 달라져요. 구체적인 절세는 세무사와 상담하세요.'}];
+const CALL_LETTER='제목: ○○동 ○○번지 호스텔업(관광진흥법) 사업계획승인 가능 여부 질의\n\n안녕하세요. ○○동 ○○번지 ○층(약 ○○㎡, 현재 제2종 근린생활시설)을 임차해 호스텔업을 하려는 예비 창업자입니다. 계약 전에 아래 내용을 확인하고자 질의드립니다.\n\n1. 위 건물에서 호스텔업 사업계획승인이 가능한지\n2. 객실 ○개, 공용 취사장·샤워장, 문화·정보 교류시설을 두는 구조가 등록기준에 맞는지\n3. 추가로 확인이 필요한 부서가 있다면 어느 부서인지\n\n평면도와 건축물대장을 첨부합니다. 감사합니다.';
+const say=(t,label)=>`<div class="say">${label?`<b class="sayt">${esc(label)}</b>`:''}<p>${esc(t).replace(/\n/g,'<br>')}</p><button class="cpy" data-copy="${esc(t)}">${ic('doc')}대본 복사</button></div>`;
+const CALL_FULL=['시·구청 도시계획과','관할 교육지원청','시·구청 관광과','시·구청 건축과','시·구청 주차 담당','시·구청 하수 담당','관할 소방서 예방과','시·구청 위생과','관할 세무서'];
+V.callbook=()=>top('관공서 문의 스크립트북')+`<div class="pad"><p class="lead">관공서 문의는 <b>어느 부서에, 무엇을, 어떤 순서로</b> 묻느냐만 알면 어렵지 않아요. 창업 순서대로 부서를 나누고, 그대로 읽어도 되는 전화 대본을 담았어요.</p>
+ <section class="dm"><div class="dmh"><b>한눈에 보는 부서 지도</b><small>문의하는 순서대로예요. 누르면 그 부서 전화 대본으로 가요.</small><label class="cbs">${ic('search')}<input id="cbq" type="search" placeholder="궁금한 내용을 검색해 보세요 (예: 주차, 정화조, 방화창)" autocomplete="off"></label><p class="cbn" id="cbn"></p></div>
+ ${CALL.map((c,i)=>`<button class="dr" data-go="call-${i+1}" data-k="${esc([c.topic,CALL_FULL[i],c.d,c.alt,c.q,c.intro,(c.cases||[]).join(' '),c.sc.map(x=>x[0]+' '+x[1]).join(' '),c.ask.join(' '),c.warn||''].join(' ').toLowerCase())}"><span class="dn">${i+1}</span><span class="dc"><span class="d1"><b>${esc(c.topic)}</b>${c.when.split(' · ').map(w=>`<em>${esc(w)}</em>`).join('')}</span><span class="d2"><b class="dd">${esc(CALL_FULL[i])}</b>에 문의</span><span class="d3">다른 이름 · ${esc(c.alt)}</span></span></button>`).join('')}
+ <p class="cbe" id="cbe" hidden>검색 결과가 없어요. 다른 단어로 찾아보거나, 헷갈리면 <b>관광과</b>부터 물어보세요.</p>
+ <p class="dmf">부서 이름은 지자체마다 조금씩 달라요. 헷갈리면 <b>관광과</b>부터 거세요.</p></section>
+ <details class="box2 fold" open><summary><b>전화 걸기 전에 손에 쥐고 있을 것</b></summary><ul>
+ <li><b>매물 지번 주소</b> — 도로명 주소보다 지번이 정확해요.</li><li><b>건축물대장</b> (세움터) — 층수, 연면적, 현재 용도, 주차대수, 정화조 칸</li><li><b>토지이용계획확인원</b> (토지이음) — 용도지역, 지구단위계획구역 여부, 교육환경보호구역 표시</li><li>호스텔로 쓸 <b>층과 면적</b> (예: 3층 전체, 약 66㎡)</li><li>메모할 종이와 펜, 또는 통화 녹음 앱</li></ul></details>
+ <details class="box2 fold"><summary><b>어느 통화에나 쓰는 공통 대본</b></summary>${say(CALL_HI,'첫인사')}${say(CALL_NOT,'담당자가 아니라고 할 때')}${say(CALL_END,'통화를 마칠 때 꼭 하는 말')}</details>
+ <details class="box2 fold"><summary><b>지키면 좋은 세 가지 습관</b></summary><ol class="ol"><li>질문은 한 번에 하나씩, \'예/아니오\'로 답할 수 있게 물어요.</li><li>통화가 끝나면 바로 날짜·부서·담당자·답변을 기록해요.</li><li>중요한 답은 전화로 끝내지 말고 국민신문고나 구청 전자민원으로 한 번 더 서면 질의해요. 같은 법도 지역과 담당자마다 해석이 달라요.</li></ol></details>
+ <div class="dlist" style="margin-top:14px"> <button class="dbtn alt" data-go="call-10"><span class="dno">!</span><span class="dtx"><b>답변이 애매하거나 서로 다를 때</b><small>대처 순서, 국민신문고 서면 질의 예시, 통화 기록 양식</small></span>${ic('next')}</button></div>
+ <p class="note" style="padding:14px 0 0">부서 이름은 지자체마다 조금씩 달라요. 대표 전화나 시청·구청 홈페이지 \'조직도/직원검색\'에서 각 부서의 다른 이름으로 찾아보세요. 이 스크립트는 『호스텔 창업 가이드북 — 용도변경편』을 바탕으로 만들었고, 최종 판단은 관할 기관의 답변을 따르세요.</p></div>`;
+V.call=n=>{const i=+n;if(i===10)return V.callx();const c=CALL[i-1];if(!c)return V.callbook();
+ return top(c.d)+`<div class="pad"><div class="chead"><span class="dno">${i}</span><div><b>"${esc(c.q)}"</b><small>${esc(c.when)} · 다른 이름: ${esc(c.alt)}</small></div></div>
+ <p class="lead" style="margin-top:12px">${esc(c.intro)}</p>
+ ${c.cases?`<div class="box2"><h3>이럴 때 전화하세요</h3><ul>${c.cases.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ ${c.pre?`<div class="box2"><h3>${esc(c.pre[0])}</h3><ul>${c.pre[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+ <h3 class="ch3">전화 대본</h3>${c.sc.map(s=>say(s[1],s[0])).join('')}
+ <details class="box2 fold" style="margin-top:12px"><summary><b>함께 물어볼 질문 ${c.ask.length}개</b></summary><ul class="asks">${c.ask.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>
+ ${c.warn?`<div class="warn"><b>주의</b> ${esc(c.warn)}</div>`:''}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${i>1?`<button class="btn sub" data-go="call-${i-1}">‹ ${esc(CALL[i-2].d)}</button>`:'<span></span>'}<button class="btn sub" data-go="call-${i+1}">${i<9?esc(CALL[i].d):'애매할 때'} ›</button></div>
+ <div style="margin-top:10px"><button class="btn sub" data-go="callbook">부서 목록으로</button></div></div>`};
+V.callx=()=>top('답변이 애매하거나 다를 때')+`<div class="pad"><p class="lead">전화 답변은 담당자가 바뀌면 뒤집힐 수 있어요. <b>계약을 좌우하는 답은 서면으로 남기세요.</b></p>
+ <div class="box2"><h3>대처 순서</h3><ol class="ol"><li>"관련 규정이나 조항을 알려 주실 수 있을까요?"라고 근거를 물어요.</li><li>답이 "검토해 봐야 한다"면 "언제쯤 다시 연락드리면 될까요?"로 약속을 잡아요.</li><li>계약을 좌우하는 답은 국민신문고(epeople.go.kr)나 시·구청 전자민원으로 서면 질의해요.</li><li>부서끼리 답이 다르면 관광과에 "다른 부서에서는 ○○라고 하는데 어느 쪽 기준을 따르면 될까요?"라고 정리를 부탁해요.</li></ol></div>
+ <h3 class="ch3">서면 질의 예시 (국민신문고)</h3>${say(CALL_LETTER)}
+ <a class="ebook" href="https://www.epeople.go.kr" target="_blank" rel="noopener" style="margin:12px 0">${ic('doc','style="width:26px;height:26px;flex:none"')}<span><small>서면 질의하러 가기</small><b>국민신문고 열기</b></span><span style="margin-left:auto">›</span></a>
+ <div class="box2"><h3>통화 기록 양식</h3><p>통화할 때마다 아래 항목을 한 줄씩 남기세요. 나중에 건축사나 다른 부서에 보여 주기에도 좋아요.</p><div class="logf">${['날짜','기관·부서','담당 주무관','연락처','질문','답변','서면 질의 필요'].map(x=>`<span>${x}</span>`).join('')}</div></div>
+ <button class="btn sub" data-go="callbook">부서 목록으로</button></div>`;
+
+V.gallery=()=>top('이미지로 보는 호스텔')+`<div class="pad"><p class="lead">호스텔 창업에 필요한 내용을 한 장으로 정리한 이미지예요. 눌러서 크게 보고 저장하세요.</p>
+ <div class="ggrid">${GAL.map((t,i)=>`<button data-go="img-${i+1}"><span class="gimg"><img src="gal/gt${i+1}.jpg" alt="${esc(t)}" loading="lazy"></span><span class="gt">${esc(t)}</span></button>`).join('')}</div></div>`;
+V.img=n=>{const i=+n;if(!(i>=1&&i<=GAL.length))return V.gallery();return top(GAL[i-1])+`<div class="pad" style="padding-top:12px"><button class="btn pri" data-file="gal/g${i}.jpg" data-name="고마운숙박왕_${GAL[i-1].replace(/[^가-힣0-9A-Za-z]/g,'')}.jpg">${ic('doc')}이 이미지 저장하기</button><p class="dlmsg" style="font-size:12.5px;color:var(--mute);margin:8px 0 12px;text-align:center"></p>
+ <img src="gal/g${i}.jpg" alt="${esc(GAL[i-1])}" style="width:100%;display:block;border-radius:14px;border:1px solid var(--line)">
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">${i>1?`<button class="btn sub" data-go="img-${i-1}">‹ 이전</button>`:'<span></span>'}${i<GAL.length?`<button class="btn sub" data-go="img-${i+1}">다음 ›</button>`:'<span></span>'}</div>
+ <div style="margin-top:10px"><button class="btn sub" data-go="gallery">이미지로 보는 호스텔 목록으로</button></div></div>`};
+V.contents=()=>top('호스텔 이론')+`<div class="pad"><p class="lead">보고 싶은 파트를 눌러 보세요. 가이드북 각 장의 내용을 읽기 좋게 정리해 두었어요.</p>
+ <div class="pgrid">${D.parts.map(p=>{const n=p.sections.filter(s=>S.read[s.id]).length;return `<button class="pbtn" data-go="part-${p.id}" style="--pc:${p.color}"><span class="pno" style="background:${p.color}">${p.no}</span><b>${esc(p.title)}</b><small>${esc(p.sub)}</small><span class="bar"><i style="width:${pct(n,p.sections.length)}%;background:${p.color}"></i></span><em>${n}/${p.sections.length} 읽음 · ${p.sections.length}개 장</em></button>`}).join('')}</div>
+ <section class="infos"><div class="sh"><h2>호스텔 창업, 이것만 알면 끝!</h2></div><p style="font-size:13.5px;color:var(--mute);margin:-6px 0 12px">핵심 주제를 한 장씩 정리한 이미지예요. 눌러서 보고 저장하세요.</p>
+ <div class="igrid ic">${INFO.map((t,i)=>`<button data-go="info-${i+1}"><span class="iic"><em>${String(i+1).padStart(2,"0")}</em><svg viewBox="0 0 24 24" aria-hidden="true">${INFO_IC[i]}</svg></span><span class="itx"><b>${esc(t)}</b><small>이것만 알면 끝</small></span></button>`).join('')}</div></section></div>`;
+V.part=(pid,focus)=>{const p=D.parts.find(x=>x.id===pid);if(!p)return V.contents();const i=D.parts.indexOf(p),nx=D.parts[i+1];const n=p.sections.filter(s=>S.read[s.id]).length;
+ return top(p.title)+`<div class="rhead"><span class="chip" style="background:${p.color}">PART ${p.no}</span><h2>${esc(p.title)}</h2><small>${esc(p.sub)} · ${n}/${p.sections.length} 읽음</small><div class="bar"><i style="width:${pct(n,p.sections.length)}%;background:${p.color}"></i></div></div>
+ <div class="pad" style="padding-top:6px">${p.sections.map((s,k)=>`<article class="sum ${focus===s.id?'hl':''}" id="s-${s.id}"><h3>${p.sections.length>1?`<i>${k+1}</i>`:''}${esc(s.t)}</h3><p class="key"><b>핵심</b> ${esc(s.sum)}</p>${(s.body||[]).length?`<details class="bodyd" ${focus===s.id?'open':''}><summary>본문 읽기${s.body.filter(x=>x.startsWith('@img:')).length?` · 그림 ${s.body.filter(x=>x.startsWith('@img:')).length}개`:''}</summary>${s.body.map(x=>x.startsWith('@img:')?`<img class="bimg" src="fig/${x.slice(5)}" alt="가이드북 그림" loading="lazy">`:x.length<60&&/^(첫째|둘째|셋째|넷째|다섯째|첫 번째|두 번째|세 번째|네 번째|다섯 번째|마지막)/.test(x)?`<h4 class="bh">${esc(x)}</h4>`:`<p class="bp">${esc(x)}</p>`).join('')}</details>`:''}<button class="tg" data-done="${s.id}"><span class="dot ${S.read[s.id]?'on':''}"></span>${S.read[s.id]?'읽었어요':'읽음으로 표시'}</button></article>`).join('')}
+ <div class="rfoot" style="padding:8px 0">${nx?`<button class="btn pri" data-go="part-${nx.id}">다음: ${esc(nx.title)} ›</button>`:`<button class="btn pri" data-go="quiz">퀴즈로 확인하기 ›</button>`}<button class="btn sub" data-go="contents">목차로</button></div></div>`};
+const RMY=[[14.2,15.4],[30.3,20],[50.6,17.7],[68.5,15.8],[84.6,11.6]];
+const stageStat=r=>r.items.filter(it=>S.steps[it[0]]).length;
+const RI={search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>',
+doc:'<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>',
+pin:'<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+ruler:'<path d="M4 16.5L16.5 4l3.5 3.5L7.5 20z"/><path d="M8 12.5l1.8 1.8M10.5 10l1.8 1.8M13 7.5l1.8 1.8"/>',
+gov:'<path d="M3.5 9.5L12 4l8.5 5.5M5 9.5v8M9.5 9.5v8M14.5 9.5v8M19 9.5v8M3.5 20h17"/>',
+scale:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
+chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+check:'<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2l2.6 2.6 5-5.2"/>',
+chat:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 10.5h8"/>',
+pen:'<path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/>',
+clip:'<path d="M8.5 5h-2v15.5h11V5h-2"/><rect x="8.5" y="3.5" width="7" height="3" rx="1"/><path d="M9 11.5l2 2 4-4M9 16.5h6"/>',
+stamp:'<path d="M9 13.5c0-2-1.5-3-1.5-5.5a4.5 4.5 0 0 1 9 0c0 2.5-1.5 3.5-1.5 5.5"/><path d="M4.5 14h15v3.5h-15zM6 20.5h12"/>',
+swap:'<path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/>',
+hammer:'<path d="M13.5 6.5l4 4M11 4.5l4.5-1 4 4-1 4.5-4.5-4.5zM12.5 9L4 17.5 6.5 20l8.5-8.5"/>',
+fire:'<path d="M12 3c3 3.2 5.5 6 5.5 9.6A5.5 5.5 0 0 1 6.5 12.6c0-1.8.7-3.4 2-5 .4 1.6 1.2 2.6 2.3 3.1C10.2 8.3 10.7 5.6 12 3z"/>',
+bldg:'<path d="M5 20.5V4h9v16.5M14 9h5v11.5M3 20.5h18M8 7.5h3M8 11h3M8 14.5h3"/>',
+badge:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M6 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2M14.5 10h3.5M14.5 13.5h3.5"/>',
+flag:'<path d="M5.5 21V4M5.5 4.5h12l-2.5 4 2.5 4h-12"/>',
+bed:'<path d="M3 18.5v-11M3 14.5h18v4M21 14.5v-3a2.5 2.5 0 0 0-2.5-2.5H11v5.5"/><circle cx="7" cy="11" r="1.8"/>',
+monitor:'<rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16.5V20"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16.5 6.5l2.5 2.5M14.5 8.5l2 2"/>',
+cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13.5h2M14 13.5h2M8 17h2"/>',
+up:'<path d="M3.5 17.5l6-6 4 4 7-7.5"/><path d="M15 8h5.5v5.5"/>',
+shield:'<path d="M12 3.5l7.5 3v5.5c0 4.5-3.2 7.6-7.5 9-4.3-1.4-7.5-4.5-7.5-9V6.5z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.5"/>'};
+const RSTG=['search','shield','pen','hammer','key'];
+const RSUB={'1-1':'search','1-2':'doc','1-3':'pin','2-1':'ruler','2-2':'gov','2-3':'scale','2-4':'chart','2-5':'check','3-1':'chat','3-2':'pen','3-3':'clip','4-1':'stamp','4-2':'swap','4-3':'hammer','4-4':'fire','4-5':'bldg','4-6':'badge','4-7':'flag','5-1':'bed','5-2':'monitor','5-3':'key','5-4':'cal','5-5':'up'};
+const rsvg=(k,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true">${RI[k]}</svg>`;
+V.guide=()=>{const done=ROAD.reduce((a,r)=>a+stageStat(r),0);
+ return top('호스텔 창업 로드맵')+`<div class="pad"><p class="lead" style="margin-bottom:10px">매물 찾기부터 운영까지 다섯 단계예요. <b>단계를 누르면</b> 세부 내용과 체크리스트가 열려요.</p>
+ <div class="rmap">${ROAD.map(r=>{const n=stageStat(r);return `<button class="rcol" data-go="stage-${r.n}" style="--hc:${r.c}"><span class="rnode">${rsvg(RSTG[r.n-1])}</span><span class="rstep">STEP ${String(r.n).padStart(2,'0')}</span><b class="rt">${r.t}</b><span class="rs2">${r.s}</span><ol class="rsub">${r.items.map(it=>`<li class="${S.steps[it[0]]?'on':''}">${rsvg(RSUB[it[0]]||'check')}<em>${it[0]}</em><span>${it[1]}</span></li>`).join('')}</ol><span class="rft"><span>${n}/${r.items.length} 완료</span><span>자세히 →</span></span></button>`}).join('')}</div>
+ <div class="r1p"><button class="r1img" data-go="rmimg" aria-label="한 장 로드맵 크게 보기"><img src="roadmap1p.jpg" alt="처음부터 끝까지 한 장으로 보는 호스텔 창업 로드맵" loading="lazy"></button><div class="r1tx"><p class="eyebrow dk">ONE PAGE ROADMAP</p><h3>한 장으로 보는 호스텔 창업 로드맵</h3><p>매물 찾기부터 운영까지 5단계를 그림 한 장에 담았어요. 저장해 두고 진행할 때마다 꺼내 보세요.</p><div class="r1b"><button class="hb1" data-file="roadmap1p.jpg" data-name="고마운숙박왕_호스텔창업로드맵_한장.jpg">${ic('doc')}한 장 이미지 다운받기</button><button class="hb2" data-go="rmimg">크게 보기 →</button><p class="dlmsg" style="flex-basis:100%;font-size:12.5px;color:var(--mute);margin:2px 0 0"></p></div></div></div>
+ <div class="progressCard" style="margin-bottom:14px">${ring(pct(done,ROADN))}<div><b>${done} / ${ROADN}단계 완료</b><div style="font-size:13px;color:var(--mute)">끝낸 세부 단계를 체크하면 이 기기에 저장돼요.</div></div></div>
+ </div>`};
+V.stage=n=>{const k=ROAD.findIndex(r=>r.n===+n);if(k<0)return V.guide();const r=ROAD[k],nx=ROAD[k+1],pv=ROAD[k-1];
+ return top(r.n+'단계 · '+r.t)+`<div class="pad"><section class="stage"><header style="background:${r.c}"><b>${r.n}</b><h3>${r.t}<small>${r.s}</small></h3></header>
+ ${r.items.map(it=>{const on=S.steps[it[0]];return `<button class="rs ${on?'on':''}" data-step="${it[0]}" aria-pressed="${!!on}"><span class="sn" style="background:${r.c}">${it[0]}</span><span><b>${it[1]}</b><ul>${it[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></span><span class="dot ${on?'on':''}"></span></button>`}).join('')}
+ ${r.tip?`<div class="tip" style="background:color-mix(in srgb,${r.c} 12%,var(--app))"><b style="color:${r.c}">${r.tip[0]}</b>${r.tip[1].map(x=>`<div>${x.startsWith('"')||x.startsWith('+')?esc(x):'✓ '+esc(x)}</div>`).join('')}</div>`:''}</section>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${pv?`<button class="btn sub" data-go="stage-${pv.n}">‹ ${pv.n}. ${pv.t}</button>`:'<span></span>'}${nx?`<button class="btn pri" data-go="stage-${nx.n}">${nx.n}. ${nx.t} ›</button>`:'<span></span>'}</div>
+ <div style="margin-top:10px"><button class="btn sub" data-go="guide">로드맵 전체로</button></div></div>`};
+const ckList=(groups,prefix)=>groups.map(c=>{const done=c.items.filter((_,i)=>S.ck[prefix+c.id+i]).length;return `<section class="ck"><header><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3><span class="cnt">${done}/${c.items.length}</span></header>${c.items.map((it,i)=>{const on=S.ck[prefix+c.id+i];return `<button class="item ${on?'on':''}" data-ck="${prefix+c.id+i}" aria-pressed="${!!on}"><span class="dot ${on?'on':''}"></span><span><b>${esc(it[0])}</b>${it[1]?`<small>${esc(it[1])}</small>`:''}</span></button>`}).join('')}</section>`}).join('');
+const CKC=['var(--c1)','var(--c2)','var(--c4)','var(--c3)','var(--c5)'];
+V.checklist=()=>{const r=pct(ckDone(),ckTotal());return top('임장 체크리스트')+`<div class="pad"><div class="cybs"><div><a href="https://claude.ai/artifact/5cKiSkKXY2bQwRWaWF3mTz" target="_blank" rel="noopener" style="display:block;margin-bottom:10px"><img src="cyber.jpg" alt="호스텔 매물 임장 체험 — 2층 사무실 매물, 같이 둘러봐요" style="width:100%;display:block;border-radius:18px;aspect-ratio:1576/880;object-fit:cover"></a><a class="ext" style="background:var(--c2)" href="https://claude.ai/artifact/5cKiSkKXY2bQwRWaWF3mTz" target="_blank" rel="noopener">${ic('map','style="width:22px;height:22px"')}사이버 임장 1편 하러 가기</a></div><div><a href="https://claude.ai/artifact/9jHXNFN3yg9wYfbZ8fHEh4" target="_blank" rel="noopener" style="display:block;margin:16px 0 10px"><img src="cyber2.jpg" alt="사이버 임장 2편 — 4층 건물의 3층 전체, 계약해도 될까요?" style="width:100%;display:block;border-radius:18px;aspect-ratio:960/536;object-fit:cover"></a><a class="ext" style="background:var(--c2)" href="https://claude.ai/artifact/9jHXNFN3yg9wYfbZ8fHEh4" target="_blank" rel="noopener">${ic('map','style="width:22px;height:22px"')}사이버 임장 2편 하러 가기</a></div><div><a href="https://claude.ai/artifact/Tx9EResqvfjjnoYd2oCN2Y" target="_blank" rel="noopener" style="display:block;margin:16px 0 10px"><img src="cyber3.jpg" alt="사이버 임장 3편 — 주택가 필로티 건물 두 층, 계약해도 될까요?" style="width:100%;display:block;border-radius:18px;aspect-ratio:960/536;object-fit:cover"></a><a class="ext" style="background:var(--c2)" href="https://claude.ai/artifact/Tx9EResqvfjjnoYd2oCN2Y" target="_blank" rel="noopener">${ic('map','style="width:22px;height:22px"')}사이버 임장 3편 하러 가기</a></div><div><a href="https://claude.ai/artifact/G29T2YX5NjP6Joyqx8pqGU" target="_blank" rel="noopener" style="display:block;margin:16px 0 10px"><img src="cyber4.jpg" alt="사이버 임장 4편 — 방화지구 40년 상가 두 층, 함정을 찾아낼 수 있나요?" style="width:100%;display:block;border-radius:18px;aspect-ratio:960/536;object-fit:cover"></a><a class="ext" style="background:var(--c2)" href="https://claude.ai/artifact/G29T2YX5NjP6Joyqx8pqGU" target="_blank" rel="noopener">${ic('map','style="width:22px;height:22px"')}사이버 임장 4편 하러 가기</a></div></div>
+ <p style="font-size:13px;color:var(--mute);margin:-6px 0 16px;text-align:center">현장에 가기 전에, 호스텔 매물 임장을 화면으로 먼저 체험해 보세요.</p>
+ <p class="lead">"좋은 건물인가?"보다 <b>"호스텔이 가능한 건물인가?"</b>를 먼저 물어요. 단계를 눌러 하나씩 체크하세요.</p>
+ <div class="pgrid">${CK.map((c,k)=>{const n=c.items.filter((_,i)=>S.ck[c.id+i]).length;const [a,b]=c.t.split(' · ');return `<button class="pbtn" data-go="ck-${c.id}" style="--pc:${CKC[k]}"><span class="pno" style="background:${CKC[k]}">${k+1}</span><b>${esc(b||a)}</b><small>${esc(c.s)}</small><span class="bar"><i style="width:${pct(n,c.items.length)}%;background:${CKC[k]}"></i></span><em>${n}/${c.items.length} 확인</em></button>`}).join('')}</div>
+ <div class="progressCard" style="margin-top:14px">${ring(r)}<div><b>전체 ${ckDone()} / ${ckTotal()}개 확인</b><div style="font-size:13px;color:var(--mute)">1단계에서 하나라도 막히면 그 매물은 호스텔 자리가 아니에요.</div></div></div>
+ <div style="margin-top:12px"><button class="btn sub" data-reset="ck">새 매물로 체크리스트 비우기</button></div>
+ <section class="box2" style="margin-top:16px"><h3>체크리스트 이미지 받기</h3><p style="color:var(--mute);font-size:13.5px">'고마운 숙박왕의 5단계 체크리스트'를 이미지로 저장해 현장에서 보세요.</p>
+ <div class="thumbs">${[1,2,3,4,5].map(i=>`<button data-dl="${i}" aria-label="${i}단계 이미지 저장"><img src="ck/t${i}.jpg" alt="${i}단계 체크리스트"><span>${i}단계</span></button>`).join('')}</div>
+ <button class="btn pri" data-dl="all" style="margin-top:12px">${ic('doc')}5장 한 번에 다운로드 (PDF)</button><p id="dlmsg" style="font-size:12.5px;color:var(--mute);margin:8px 0 0;text-align:center">이미지를 누르면 한 장씩 저장돼요.</p></section></div>`};
+V.ck=id=>{const k=CK.findIndex(c=>c.id===id);if(k<0)return V.checklist();const c=CK[k],nx=CK[k+1];return top(c.t)+`<div class="pad">${ckList([c],'')}${nx?`<button class="btn pri" data-go="ck-${nx.id}">다음: ${esc(nx.t)} ›</button>`:''}<div style="margin-top:10px"><button class="btn sub" data-go="checklist">단계 목록으로</button></div></div>`};
+const DCC=['var(--c6)','var(--c3)','var(--c5)','var(--c1)'];
+const docList=c=>{const done=c.items.filter((_,i)=>S.ck['d'+c.id+i]).length;return `<section class="ck"><header><h3>${esc(c.t)}<small>${esc(c.s)}</small></h3><span class="cnt">${done}/${c.items.length}</span></header>${c.items.map((it,i)=>{const k='d'+c.id+i,on=S.ck[k];return `<div class="drow ${on?'on':''}"><button class="item ${on?'on':''}" data-ck="${k}" aria-pressed="${!!on}"><span class="dot ${on?'on':''}"></span><span><b>${esc(it[0])}</b>${it[1]?`<small>${esc(it[1])}</small>`:''}${it[3]?`<small class="fhint">양식: ${esc(it[3][0])} · 국가법령정보센터 '별표·서식' 탭</small>`:''}</span></button>${it[2].length||it[3]?`<div class="golinks">${it[3]?`<a class="go2 form" href="${it[3][1]}" target="_blank" rel="noopener">양식 받기 ↓</a>`:''}${it[2].map(l=>`<a class="go2" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div>`:''}</div>`}).join('')}</section>`};
+V.docs=()=>{const r=pct(docDone(),docTotal());return top('서류 준비')+`<div class="pad"><p class="lead">어느 단계의 서류를 준비할지 눌러 보세요. 발급받는 곳이 있는 서류는 옆 버튼으로 바로 갈 수 있어요.</p>
+ <div class="pgrid">${DOCS.map((c,k)=>{const n=c.items.filter((_,i)=>S.ck['d'+c.id+i]).length;return `<button class="pbtn" data-go="dc-${c.id}" style="--pc:${DCC[k]}"><span class="pno" style="background:${DCC[k]}">${k+1}</span><b>${esc(c.t)}</b><small>${esc(c.s.split(' · ')[0])}</small><span class="bar"><i style="width:${pct(n,c.items.length)}%;background:${DCC[k]}"></i></span><em>${n}/${c.items.length} 준비</em></button>`}).join('')}</div>
+ <div class="progressCard" style="margin-top:14px">${ring(r,'var(--c3)')}<div><b>전체 ${docDone()} / ${docTotal()}개 준비</b><div style="font-size:13px;color:var(--mute)">★ 표시는 직접 작성해야 하는 핵심 서류예요.</div></div></div>
+ <button class="bpban" data-go="bizplan" aria-label="사업계획서 작성 방법 보기"><svg class="bpdoc" viewBox="0 0 120 150" aria-hidden="true"><rect x="8" y="6" width="104" height="138" rx="8" fill="#fff" opacity=".1"/><rect x="22" y="22" width="60" height="9" rx="4" fill="#f5c000" opacity=".7"/><rect x="22" y="44" width="76" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="22" y="56" width="70" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="22" y="68" width="74" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="22" y="86" width="40" height="7" rx="3.5" fill="#fff" opacity=".5"/><rect x="22" y="100" width="76" height="5" rx="2.5" fill="#fff" opacity=".35"/><rect x="22" y="112" width="62" height="5" rx="2.5" fill="#fff" opacity=".35"/></svg>
+ <span class="bptag">사업계획승인 핵심 서류</span><b class="bptit">사업계획서,<br>같이 써 봐요</b><span class="bpsub">사업의 개요부터 자금계획까지, 항목별로 무엇을 쓰는지 알려 드려요.</span>
+ <span class="bpchips"><i>3개 파트</i><i>22개 항목</i><i>작성 팁</i></span><span class="bpgo">작성 방법 보기</span></button>
+ <p class="note" style="padding:12px 0 0">'양식 받기'는 국가법령정보센터의 해당 법령으로 연결돼요. '별표·서식' 탭에서 서식 번호를 찾아 HWP나 PDF로 받으세요. 발급 바로가기는 각 사이트의 첫 화면으로 연결돼요.</p></div>`};
+V.dc=id=>{const k=DOCS.findIndex(c=>c.id===id);if(k<0)return V.docs();const c=DOCS[k],nx=DOCS[k+1];return top(c.t)+`<div class="pad">${docList(c)}${nx?`<button class="btn pri" data-go="dc-${nx.id}">다음: ${esc(nx.t)} ›</button>`:''}<div style="margin-top:10px"><button class="btn sub" data-go="docs">서류 단계 목록으로</button></div></div>`};
+const BP=[
+{t:'사업의 개요',s:'어디서, 왜, 어떤 호스텔을 하려는지 보여 줘요',c:'var(--c1)',items:[
+ ['위치도',['지번 주소와 도로명 주소를 모두 적어요','가장 가까운 지하철역·버스정류장과 도보 시간','반경 500m 안의 주요 시설(관광지·전통시장·대학가)과 주변 숙박업소 수','지적도 캡처(경계선 표시)와 반경 500m 원을 그린 지도 캡처, 두 장을 첨부'],'숫자와 이미지로 입지를 보여 주는 것이 핵심이에요.'],
+ ['사업의 목적',['외국인 개별여행(FIT) 수요에 맞춘 합리적인 가격의 체류형 숙소 공급','비어 있거나 활용도 낮은 근린생활시설을 용도변경해 건물과 지역 상권에 활기','문화정보교류시설로 외국인과 내국인이 교류하는 소규모 호스텔 운영'],'호스텔만의 특징인 문화정보교류시설을 목적에 녹여 내세요.'],
+ ['사업의 전망',['한국관광공사 통계로 외국인 입국자 증가와 개별여행 비중 확대를 근거로 제시','사업지 주변(관광지·역세권·대학가)의 유동인구와 숙박 공급 부족','관광숙박시설 확충 정책, 관광진흥기금 융자 등 정책 방향과의 연결'],'내 사업지의 실제 환경을 구체적으로 채워 넣어야 설득력이 생겨요.'],
+ ['사업의 개요표',['사업명(예: ○○ 호스텔 조성사업), 대표자 성명·생년월일','소재지와 해당 층, 업종(관광숙박시설 중 호스텔업, 관광진흥법 제3조)','대지면적, 연면적, 영업면적(호스텔로 쓸 층의 면적)','객실 수, 최대 수용인원, 총 사업비, 사업 기간(인허가 신청~영업 시작)','운영 방식: 직접 운영인지 위탁인지, 위탁이면 예약·응대·청소·정산 중 어디까지인지'],'총 사업비는 뒤의 소요자금조달계획 숫자와 꼭 같아야 해요.'],
+ ['투시도 또는 현장사진',['건물 외관 정면·측면 사진 각 1장','용도변경할 층의 리모델링 전 내부 사진','(선택) 리모델링 후 조감도나 3D 렌더링','사진마다 촬영 날짜와 위치를 캡션으로'],'']]},
+{t:'사업계획 (건설계획)',s:'심사자가 가장 꼼꼼히 보는 부분이에요',c:'var(--c3)',items:[
+ ['호스텔 건설계획',['주소와 건물 규모, 신축이 아니라 기존 건물 일부의 용도변경이라는 점','변경 전 용도와 변경 후 용도를 나란히, 층별 용도·면적과 연면적 합계','공사 개요: 칸막이 철거·신설(침실·취사·화장실·세탁실·교류시설), 소방시설, 방화창, 배관, 마감','추진 절차: 용도변경 → 리모델링 → 소방 완공검사 → 표시변경 → 등록·영업신고'],'구조를 바꾸지 않는 내부 리모델링이면 공사 기간을 약 45일 정도로 잡을 수 있어요.'],
+ ['토지이용계획',['소재지, 용도지역·지구는 토지이음 내용을 그대로','대지면적, 건축면적, 연면적, 건폐율·용적률을 법정 상한과 비교','기존 배치·구조를 유지하고 건물을 늘리지 않는다는 점, 도로 접근성'],'토지이용계획확인서·지적도·건축물대장 숫자를 그대로 옮겨 적어요.'],
+ ['주요 시설계획 (층별 용도)',['층별 용도와 면적을 표로, 호스텔 층은 눈에 띄게 표시','합계가 건축물대장 연면적과 같은지 확인','"용도변경 대상은 ○층 전체이고 나머지 층은 기존 용도 유지"라는 문장을 꼭 넣기'],'호스텔은 한 층 전체를 쓴다는 원칙을 서류로 보여 주는 부분이에요.'],
+ ['객실내역 및 부대시설',['객실별 침실·취사공간·화장실·샤워실·세탁실·문화정보교류시설 면적','공용 계단·복도 면적을 더해 층 합계와 맞추기','총 객실 수와 최대 수용 인원','직통계단 연결, 완강기 설치 위치 등 피난·방재 내용'],'면적을 더했을 때 합계가 틀리지 않게 꼼꼼히 맞춰요.'],
+ ['설계의 방향 및 주안점',['설계 컨셉: 체류 편의와 사생활 보호, 교류 공간과 휴식 공간 구분','동선 계획: 출입구 → 프런트 → 침실의 단순한 동선, 취사·세탁 소음 차단','피난·소방: 직통계단 대상 여부, 완강기 위치, 방화창 적용 면, 감지기·유도등 배치'],''],
+ ['주차대수 산출내역',['관할 지자체 주차장 조례 기준 적용(예: 서울 숙박시설 134㎡당 1대)','시설면적으로 법정 대수 계산, 소수점은 올림','확보 방안: 기존 부설주차장 지정 또는 기존 대수로 충족'],'조례는 지역마다 다르니 최신 기준으로 숫자를 바꿔 넣어요.'],
+ ['주요 설비내역',['소방: 자동화재탐지설비, 완강기, 유도등·비상조명등, 소화기','급배수·위생: 상수 분기, 전기온수기, 배수 트랩으로 냄새 역류 방지','냉난방·전기: 객실별 냉난방기, 객실별 분전반, 취사공간 전용 회로','통신: 모든 객실과 공용 공간에 무선인터넷'],''],
+ ['조경계획',['내부 리모델링이라 조경 의무 대상이 아니라는 점','건물 앞 화분형 조경(플랜터) 등 최소한의 녹지 계획'],'지자체 건축조례의 조경 면제 기준을 꼭 확인하세요.'],
+ ['상·하수 처리계획',['상수: 기존 인입 설비 활용, 별도 계량기로 사용량 구분','오수(정화조): 숙박시설 인원 산정식으로 처리 인원 계산','기존 정화조가 건물 전체 인원을 감당하는지 확인, 부족하면 증설 검토','하수: 인근 공공하수관로로 배수'],''],
+ ['외국인 서비스 체계',['안내문·이용수칙·비상대피도를 한·영·중·일 4개 언어로','무인 키오스크나 스마트 도어락으로 다국어 셀프 체크인','다국어 응급 매뉴얼, 병원·소방서·대사관 연락처 게시','영어 가능한 위탁 관리 인력, 번역 앱 보조'],''],
+ ['소음·진동·비산먼지 처리계획',['공사 중: 철거 시간 제한(오전 9시~오후 6시), 방음패드·방음막','철거 잔재물은 밀폐 포대로 반출, 물을 뿌려 먼지 방지','운영 중: 밤 10시~아침 8시 정숙 시간, 취사·세탁실 방음, 관리자 비상연락처 안내'],'']]},
+{t:'소요자금조달계획 · 운영계획',s:'이 사업을 실제로 해낼 수 있는지 보여 줘요',c:'var(--c4)',items:[
+ ['총 사업비',['토지비(임차면 보증금은 따로), 리모델링 공사비, 설계·인허가비, 소방·안전시설비, 가구·비품비, 예비비','항목마다 금액, 비중, 산출 근거(면적 × ㎡당 단가 등)','예비비는 총사업비의 약 10%'],'제출할 때는 시공사 견적서나 계약서 금액으로 바꿔요.'],
+ ['자금사용계획',['착공 전: 설계비, 인허가 수수료','공사 기간: 공사비, 소방시설비','준공 전후: 가구·비품, 예비비','구간마다 집행 항목, 금액, 시기'],''],
+ ['자금 조달계획',['자기자본(예금)과 타인자본(은행 대출, 관광진흥기금 융자)으로 나누기','자기자본 증빙: 예금잔고증명서, 사업용 통장 사본','차입금 증빙: 대출약정서나 대출가능확인서, 담보 제공 시 근저당 설정 예정 내역'],'비율과 조달처는 내 실제 재무 상황에 맞게 써요.'],
+ ['종업원 조직 및 모집계획',['대표(사업주): 총괄 경영, 위탁업체 관리·감독','위탁관리업체: 예약, 고객 응대, 정산, 다국어 응대(용역 계약)','현장관리인: 청소, 린넨 교체, 시설 점검(위탁업체 소속 파트타임)','위탁업체 선정 기준: 외국인 응대 경험, 영어 소통, 비슷한 규모 운영 실적'],'사업주가 상주하지 않아도 운영 체계가 갖춰져 있음을 보여 주는 부분이에요.'],
+ ['인근 영업 현황',['비슷한 규모의 인근 게스트하우스·호스텔 2~3곳','업소명, 평균 가동률, 1박 평균 객단가','에어비앤비·부킹닷컴에서 리뷰 수와 평균 가격을 직접 조사'],''],
+ ['예정 공정표',['1개월차: 용도변경 인허가, 설계·시공사 계약','2~3개월차: 내부 리모델링 공사','3개월차: 소방 완공검사, 가구·비품 반입','4개월차: 호스텔업 등록 신청, 영업 시작'],'개요표에 쓴 사업 기간과 공정표가 서로 맞아야 해요.']]}];
+const BPCHK=['총 사업비 = 소요자금조달계획 합계','층별 면적 합계 = 건축물대장 연면적','객실·부대시설 면적 합계 = 호스텔 층 면적','사업 기간(개요표) = 예정 공정표 기간','용도지역·면적 수치 = 토지이용계획확인서·건축물대장','주차 기준 = 관할 지자체 최신 조례'];
+V.bizplan=()=>top('사업계획서 작성 방법')+`<div class="pad"><div class="sample"><b>먼저 샘플 양식을 받으세요</b><p>이 양식을 바탕으로, 아래 항목별 설명을 참고해서 내 호스텔에 맞게 작성하세요. 대괄호 [ ] 안을 내 사업지 내용으로 바꾸면 돼요.</p><button class="btn pri" data-sample="1">${ic('doc')}사업계획서 샘플 다운받기 (Word)</button><p id="smsg" style="font-size:12.5px;margin:8px 0 0;opacity:.8"></p></div>
+ 
+ <div class="flow" style="grid-template-columns:repeat(3,minmax(0,1fr))">${BP.map((b,i)=>`<div style="background:color-mix(in srgb,${b.c} 14%,var(--app))"><b style="color:${b.c}">${i+1}</b>${esc(b.t)}</div>`).join('')}</div>
+ ${BP.map((b,i)=>`<section class="stage"><header style="background:${b.c}"><b>${i+1}</b><h3>${esc(b.t)}<small>${esc(b.s)}</small></h3></header>${b.items.map(it=>`<details class="qa bp"><summary>${esc(it[0])}</summary><div class="bpb"><ul>${it[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${it[2]?`<p class="tipline"><b>작성 팁</b> ${esc(it[2])}</p>`:''}</div></details>`).join('')}</section>`).join('')}
+ <div class="box2"><h3>제출 전에 숫자 맞추기</h3><ul>${BPCHK.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="box2"><h3>함께 내는 핵심 서류</h3><p><b>평면 및 시설배치도</b>는 객실, 편의시설, 문화정보교류시설을 어디에 둘지 그린 도면이에요. PPT 같은 프로그램으로 직접 그려 제출할 수 있어요.</p></div>
+ <button class="btn sub" data-go="docs">서류 준비로 돌아가기</button></div>`;
+V.edu=()=>top('교육환경보호구역')+`<div class="pad"><p class="lead">학교 주변에는 숙박시설이 제한되는 구역이 있어요. 계약 전에 반드시 확인하세요.</p>
+ <a href="https://simui.dutyme.co.kr/" target="_blank" rel="noopener" style="display:block;margin-bottom:10px"><img src="simui.jpg" alt="고마운 숙박왕의 심의맵 — 주소로 주변 심의 이력을 지도에서 확인" style="width:100%;display:block;border-radius:18px;border:1px solid var(--line);aspect-ratio:1000/445;object-fit:cover"></a><a class="ext" href="https://simui.dutyme.co.kr/" target="_blank" rel="noopener">${ic('search','style="width:22px;height:22px"')}심의 이력 조회하기</a>
+ <p style="font-size:13px;color:var(--mute);margin:-6px 0 16px;text-align:center">고마운 숙박왕의 심의맵 · simui.dutyme.co.kr<br>매물 주소로 과거 해제·금지 심의 이력을 바로 확인해요.</p>
+ <div class="flow"><div style="background:var(--t5)"><b>절대보호구역</b>학교 출입문<br>직선 50m 이내<br><b style="color:var(--c5);margin-top:4px">불가</b></div><div style="background:var(--t4)"><b>상대보호구역</b>학교 경계선<br>직선 200m 이내<br><b style="color:var(--c4);margin-top:4px">심의 필요</b></div><div style="background:var(--t2)"><b>해당 없음</b>토지이음에<br>글자가 없으면<br><b style="color:var(--ok);margin-top:4px">통과</b></div></div>
+ <div class="box2"><h3>세 단계로 기억하기: 구역 확인 → 주변 조사 → 심의 신청</h3><ul><li><b>인근 숙박시설 확인</b> — 같은 상대보호구역 안에 이미 운영 중인 숙박시설이 있는지 지도에서 찾아봐요.</li><li><b>과거 심의 이력 확인</b> — 위의 <b>심의 이력 조회하기</b>(심의맵)에서 해제·금지 사례와 이유를 살펴봐요.</li><li><b>교육지원청에 심의 신청</b> — 금지행위 및 시설 제외 신청서를 방문 또는 정부24로 접수해요. 건물주가 아니어도 되고 수수료도 없어요. 결과는 보통 15~40일.</li></ul></div>
+ <div class="warn">심의 신청은 <b>가장 마지막</b>에, 그리고 <b>건물 계약 전에</b> 진행하는 것이 좋아요.</div>
+ 
+ <button class="btn sub" data-go="docs">심의 신청 서류 체크하기</button></div>`;
+const EXP=[
+{id:'1',n:'김건축',r:'건축사 · 소장',org:'예시건축사사무소',c:'var(--c4)',tags:['용도변경 설계','사업계획승인 대행','소방·피난 검토'],area:'서울 마포·중구·용산',yrs:'경력 15년',
+ intro:'사무실·근린생활시설을 호스텔로 바꾸는 용도변경을 주로 맡아요. 계약 전 현장 동행 검토부터 사용승인까지 함께합니다.',
+ career:['예시건축사사무소 대표 건축사 (2016~)','○○건축 설계팀 실장 (2010~2016)','건축사 자격 취득 (2012)'],
+ works:[['마포구 상가 2층 → 호스텔 용도변경','6인실 1객실 · 102㎡ · 사업계획승인~사용승인'],['중구 사무실 3층 → 호스텔','객실 4개 · 방화석고보드로 창 처리'],['용산구 근린생활시설 → 호스텔','계단 유효너비 검토 · 직통계단 1개소 유지']]},
+{id:'2',n:'이행정',r:'행정사',org:'예시행정사사무소',c:'var(--c3)',tags:['사업계획서 작성','관광숙박업 등록','교육환경 심의 신청'],area:'서울 전역',yrs:'경력 9년',
+ intro:'사업계획승인 서류와 관광숙박업 등록 서류를 대신 준비하고 제출해요. 상대보호구역 심의 신청 서류도 도와드립니다.',
+ career:['예시행정사사무소 대표 (2018~)','관광·숙박 인허가 대행 전문','행정사 자격 취득 (2017)'],
+ works:[['호스텔 사업계획승인 대행','사업계획서·시설배치도 작성 · 보완 요청 대응'],['상대보호구역 금지행위 제외 신청','주변 사례 조사 · 신청서 작성'],['관광숙박업 등록 · 영업신고','현장 실사 준비 서류 정리']]},
+{id:'3',n:'박시공',r:'인테리어 · 소방 시공',org:'예시디자인건설',c:'var(--c2)',tags:['숙박시설 인테리어','소방 공사 연계','방염 서류 관리'],area:'서울·경기',yrs:'경력 12년',
+ intro:'숙박시설 공사에 꼭 필요한 소방·방염 서류까지 챙기며 철거부터 마감까지 진행해요.',
+ career:['예시디자인건설 대표 (2014~)','소형 숙박시설 리모델링 다수 시공','실내건축공사업 등록'],
+ works:[['소형 호스텔 내부 리모델링','철거~도배 · 방염 결과통보서 일괄 정리'],['간이스프링클러 연계 공사','소방업체 협업 · 완공검사 대응'],['통창 → 슬라이딩 창 교체','환기 면적 확보 · 추락방지 난간 설치']]}];
+const avatar=(e,s=56)=>`<span class="av" style="width:${s}px;height:${s}px;background:${e.c};font-size:${s*.4}px">${e.n[0]}</span>`;
+V.experts=()=>top('전문가 추천')+`<div class="pad"><div class="gpban"><b>고마운 숙박왕의 좋은 사람들</b><span>믿을 수 있는 건축사·행정사·시공 전문가를 연결해 드려요.</span></div>
+ <p class="samp">아래는 서비스 화면을 보여 드리기 위한 <b>예시 프로필</b>이에요. 실제 인물·업체가 아니에요.</p>
+ ${EXP.map(e=>`<article class="excard">${avatar(e)}<div style="flex:1"><b>${esc(e.n)} <small>${esc(e.r)}</small></b><div class="exorg">${esc(e.org)} · ${esc(e.area)} · ${esc(e.yrs)}</div><div class="extags">${e.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div><button class="btn sub" style="min-height:42px;margin-top:10px" data-go="expert-${e.id}">포트폴리오(이력) 보기 ›</button></div></article>`).join('')}
+ <div class="box2"><h3>계약 전, 건축사에게 꼭 물어볼 8가지</h3><ul>${CK[3].items.map(x=>`<li>${esc(x[0])}</li>`).join('')}</ul></div>
+ <div class="box2"><h3>애매하면 담당 부서에 직접</h3><ul><li><b>건축과</b> 용도변경 가능 여부, 직통계단, 방화구획, 창문, 피난시설</li><li><b>관광과</b> 사업계획승인, 관광숙박업 등록, 호스텔업 등록기준</li><li><b>위생과</b> 숙박업 영업신고, 객실·위생시설 기준</li><li><b>도시계획과</b> 용도지역, 지구단위계획</li><li><b>주차 담당</b> 부설주차장 기준, 용도변경 시 주차대수 증가</li><li><b>하수 담당</b> 정화조, 하수처리, 오수</li></ul></div></div>`;
+V.expert=id=>{const e=EXP.find(x=>x.id===id);if(!e)return V.experts();return top(e.n+' '+e.r)+`<div class="pad"><p class="samp">예시 프로필 · 실제 인물·업체가 아니에요</p>
+ <div class="exhead">${avatar(e,76)}<div><b>${esc(e.n)}</b><div>${esc(e.r)}</div><div class="exorg">${esc(e.org)}</div></div></div>
+ <div class="stat"><div><b style="font-size:17px">${esc(e.yrs)}</b><span>경력</span></div><div><b style="font-size:17px">${e.works.length}건</b><span>대표 사례</span></div><div><b style="font-size:15px">${esc(e.area.split(' ')[0])}</b><span>활동 지역</span></div></div>
+ <div class="box2"><h3>소개</h3><p>${esc(e.intro)}</p><div class="extags">${e.tags.map(t=>`<i>${esc(t)}</i>`).join('')}</div></div>
+ <div class="box2"><h3>이력</h3><ul class="tl">${e.career.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <div class="box2"><h3>대표 포트폴리오</h3>${e.works.map((w,i)=>`<div class="work"><span class="wn" style="background:${e.c}">${i+1}</span><div><b>${esc(w[0])}</b><small>${esc(w[1])}</small></div></div>`).join('')}</div>
+ <button class="btn pri" disabled style="opacity:.55">상담 연결은 곧 열려요</button><div style="margin-top:10px"><button class="btn sub" data-go="experts">전문가 목록으로</button></div></div>`};
+V.more=()=>top('더보기')+`<div class="pad">${[['gloss','abc','호스텔 용어 북 100선','처음 배우는 분이 막히는 용어를 쉬운 말로','var(--c3)'],['quiz','quiz','호스텔 창업 퀴즈','랜덤 10문제로 실력 확인','var(--c4)'],['community','people','Q&A','초보 창업자가 가장 많이 묻는 질문과 답','var(--c2)'],['gallery','map','호스텔 이미지 자료','한눈에 보는 정리 이미지 · 저장 가능','var(--c1)']].map(m=>`<button class="progressCard" style="margin-bottom:10px" data-go="${m[0]}"><span class="pno" style="background:${m[4]}">${ic(m[1],'style="width:24px;height:24px"')}</span><div style="flex:1"><b>${m[2]}</b><div style="font-size:13px;color:var(--mute)">${m[3]}</div></div>${ic('next','style="width:18px;height:18px;color:var(--mute)"')}</button>`).join('')}</div>`;
+let gq='',gc=-1;
+V.gloss=()=>top('호스텔 용어 북 100선')+`<div style="padding-top:12px"><label class="search">${ic('search')}<input id="gsearch" type="search" placeholder="용어 검색 (예: 방화창, 상대보호구역)" value="${esc(gq)}" aria-label="용어 검색"></label>
+ <div class="tabs" id="gtabs"><button data-gc="-1" class="${gc<0?'on':''}">전체</button>${D.gcats.map((c,i)=>`<button data-gc="${i}" class="${gc===i?'on':''}">${esc(c)}</button>`).join('')}</div><div id="glist"></div></div>`;
+function renderGloss(){const q=gq.trim().replace(/\s/g,'');const L=D.gloss.filter(g=>(gc<0||g.c===gc)&&(!q||(g.t+g.easy+g.more).replace(/\s/g,'').includes(q)));
+ $('#glist').innerHTML=L.length?L.map(g=>{const sp=secOfPage(g.p+2);return `<div class="term" id="t${g.n}"><button data-term="${g.n}" aria-expanded="false"><span class="n">${String(g.n).padStart(3,'0')}</span><span><span class="tt">${esc(g.t)}</span><span class="ez">${esc(g.easy)}</span></span></button><div class="more"><p>${esc(g.more)}</p>${g.scene?`<p class="scene"><b>책 속 한 장면</b> ${esc(g.scene)}</p>`:''}${sp?`<div class="links">${secLink(sp.id)}</div>`:''}</div></div>`}).join(''):`<div class="empty">'${esc(gq)}'에 맞는 용어가 없어요.</div>`}
+let QZ=null;
+V.quiz=()=>{if(!QZ){const idx=[...Array(Q.length).keys()].sort(()=>Math.random()-.5).slice(0,10);QZ={idx,i:0,ok:0,pick:null,order:idx.map(()=>[0,1,2,3].sort(()=>Math.random()-.5))}}
+ if(QZ.i>=QZ.idx.length){const sc=QZ.ok;if(S.best==null||sc>S.best){S.best=sc;save('best')}
+  return top('호스텔 창업 퀴즈')+`<div class="pad"><div class="qbox score"><div class="qn">나의 점수</div><div class="big">${sc}<span style="font-size:24px">/10</span></div><p class="pen">${sc>=9?'예비 숙박왕 합격!':sc>=6?'거의 다 왔어요!':'책을 한 번 더 펼쳐 볼까요?'}</p><p style="color:var(--mute);font-size:14px">최고 기록 ${S.best}점</p></div><div class="rfoot" style="padding:16px 0"><button class="btn pri" data-quiz="again">다시 풀기 (새 문제)</button><button class="btn sub" data-go="contents">가이드북 읽으러 가기</button></div></div>`}
+ const q=Q[QZ.idx[QZ.i]],o=QZ.order[QZ.i],ans=QZ.pick!=null;
+ return top('호스텔 창업 퀴즈')+`<div class="pad"><div class="bar" style="margin:0 0 14px"><i style="width:${QZ.i*10}%"></i></div><div class="qbox"><div class="qn">문제 ${QZ.i+1} / 10</div><div class="qq">${esc(q[0])}</div>
+ ${o.map(k=>`<button class="opt ${ans&&k===q[2]?'right':''} ${ans&&k===QZ.pick&&k!==q[2]?'wrong':''}" data-opt="${k}" ${ans?'disabled':''}>${esc(q[1][k])}</button>`).join('')}
+ ${ans?`<div class="exp"><b>${QZ.pick===q[2]?'정답이에요!':'아쉬워요.'}</b> ${esc(q[3])}</div><div class="links" style="margin-bottom:12px">${secLink(q[4])}</div><button class="btn pri" data-quiz="next">${QZ.i===9?'결과 보기':'다음 문제'}</button>`:''}</div></div>`};
+V.community=()=>top('커뮤니티 · Q&A',false)+`<div class="pad"><div class="box2"><h3>호스텔 창업자 커뮤니티 준비 중</h3><p style="color:var(--mute)">창업 준비생끼리 묻고 답하는 공간을 준비하고 있어요. 그동안 초보 창업자가 가장 많이 묻는 질문부터 살펴보세요.</p></div><div class="sh"><h2>Q&A</h2></div>${qa(FAQ)}</div>`;
+V.my=()=>{const r=pct(readCount(),ORDER.length);const done=ROAD.reduce((a,x)=>a+x.items.filter(it=>S.steps[it[0]]).length,0);return top('마이페이지',false)+`<div class="pad">
+ <div class="stat"><div><b>${r}%</b><span>이론 진도</span></div><div><b>${done}/${ROADN}</b><span>로드맵</span></div><div><b>${S.best??'-'}</b><span>퀴즈 최고점</span></div></div>
+ <div class="box2"><h3>파트별 진도</h3>${D.parts.map(p=>{const n=p.sections.filter(s=>S.read[s.id]).length;return `<div style="font-size:14px;margin-top:8px">${esc(p.title)} <span style="color:var(--mute)">${n}/${p.sections.length}</span></div><div class="bar"><i style="width:${pct(n,p.sections.length)}%;background:${p.color}"></i></div>`}).join('')}</div>
+ <div class="box2"><h3>체크리스트</h3><p>임장 ${ckDone()}/${ckTotal()} · 서류 ${docDone()}/${docTotal()}</p><div class="links"><button class="lk" data-go="checklist">임장 체크리스트</button><button class="lk" data-go="docs">서류 준비</button></div></div>
+ <p class="note" style="padding:0 0 12px">기록은 이 기기의 브라우저에만 저장돼요.</p><button class="btn sub" data-reset="all">모든 기록 초기화</button></div>`};
+let sq='';
+V.search=()=>top('검색')+`<div style="padding-top:12px"><label class="search">${ic('search')}<input id="ssearch" type="search" placeholder="찾기 (예: 완강기, 렌트프리)" value="${esc(sq)}" aria-label="검색"></label><div id="slist"></div></div>`;
+function renderSearch(){const q=sq.trim();const el=$('#slist');if(q.length<2){el.innerHTML=`<div class="empty">${ic('search')}<br>두 글자 이상 입력하면 용어 북과 호스텔 이론 요약을 함께 찾아요.</div>`;return}
+ const rx=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');
+ const G=D.gloss.filter(g=>g.t.includes(q)||g.easy.includes(q)).slice(0,6);
+ const P=ORDER.filter(s=>(s.t+s.sum+(s.body||[]).filter(x=>!x.startsWith('@img:')).join(' ')).includes(q));
+ el.innerHTML=(G.length?`<div class="sh" style="padding:0 16px"><h2 style="font-size:15px">용어 북</h2></div>`+G.map(g=>`<button class="res" data-gterm="${g.n}"><b>${esc(g.t)}</b><span>${esc(g.easy)}</span></button>`).join(''):'')+
+ `<div class="sh" style="padding:12px 16px 0"><h2 style="font-size:15px">호스텔 이론 · ${P.length}개</h2></div>`+(P.length?P.map(s=>`<button class="res" data-go="read-${s.id}"><b>${esc(s.t).replace(rx,m=>`<mark>${m}</mark>`)}</b><span>${esc(s.sum).replace(rx,m=>`<mark>${m}</mark>`)}</span></button>`).join(''):`<div class="empty">찾지 못했어요.</div>`)}
+/* ---------- router ---------- */
+const NAV=[['home','home','홈'],['contents','book','콘텐츠'],['guide','sched','로드맵'],['community','people','커뮤니티'],['my','user','마이페이지']];
+const navOf=v=>({findvideo:'home',callbook:'home',call:'home',stage:'guide',rmimg:'guide',img:'home',info:'contents',expert:'home',bizplan:'home',dc:'home',ck:'home',contents:'contents',read:'contents',part:'contents',guide:'guide',community:'community',my:'my'}[v]||'home');
+const SIDE=[['공부하기',[['home','home','홈'],['contents','book','호스텔 이론'],['guide','sched','창업 로드맵'],['gloss','abc','용어 북 100선'],['exam','quiz','호스텔 문제풀기']]],
+['현장 · 서류',[['checklist','map','임장 체크리스트'],['findvideo','search','매물 찾는 방법'],['docs','doc','서류 준비'],['callbook','phone','관공서 문의'],['edu','shield','교육환경보호구역'],['experts','hat','전문가 추천'],['https://akaopen28-create.github.io/flame-check/','flame','방염 체크 카메라']]],
+['자료실',[['etc','clip','기타 자료'],['gallery','bmk','이미지로 보는 호스텔'],['https://akaopen28-create.github.io/hostel-law/','law','호스텔 법령집'],['community','people','커뮤니티 · Q&A'],['my','user','마이페이지']]]];
+const sideOf=v=>({gallery:'etc',img:'etc',findvideo:'etc',callbook:'etc',call:'etc',quiz:'exam',read:'contents',part:'contents',info:'contents',stage:'guide',rmimg:'guide',ck:'checklist',dc:'docs',bizplan:'docs',call:'callbook',expert:'experts',img:'gallery',search:''}[v]??v);
+function renderSide(v){const cur=sideOf(v);const gi=SIDE.findIndex(g=>g[1].some(x=>x[0]===cur));$('#gh').innerHTML=`<div class="ghin"><button class="glogo" data-go="home"><b>고마운 숙박왕</b><small>HOSTEL GUIDE</small></button>
+<nav class="gnav" aria-label="주 메뉴">${SIDE.map((g,i)=>`<div class="gg${gi===i?' on':''}"><button class="gt" aria-haspopup="true">${g[0]}</button><div class="gdrop"><div class="gdin"><p class="eyebrow dk">${['STUDY','FIELD & PAPERS','LIBRARY'][i]}</p><div class="gcols">${g[1].map(x=>x[0].startsWith('http')?`<a class="gi" href="${x[0]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${ic(x[1])}<span>${x[2]} ↗</span></a>`:`<button class="gi${cur===x[0]?' on':''}" data-go="${x[0]}">${ic(x[1])}<span>${x[2]}</span></button>`).join('')}</div></div></div></div>`).join('')}</nav>
+<div class="gact"><button class="gs" data-go="search" aria-label="검색 (/)">${ic('search')}</button><a class="gbook" href="https://litt.ly/thegroo/sale/nZEU6db" target="_blank" rel="noopener">전자책 구매</a></div></div>`;
+document.activeElement&&document.activeElement.blur&&document.activeElement.closest&&document.activeElement.closest('.gdrop')&&document.activeElement.blur()}
+const QX=[
+['p1-2','호스텔이 꼭 갖춰야 할 네 가지 시설이 아닌 것은?',['엘리베이터','샤워장','취사장','문화정보교류시설'],'숙박시설·샤워장·취사장·문화정보교류시설 네 가지를 갖춰야 하고, 하나라도 빠지면 허가받기 어려워요.'],
+['p1-1','호스텔업은 관광진흥법에서 어디에 속할까요?',['관광숙박업 > 호텔업 > 호스텔업','관광객이용시설업 > 호스텔업','공중위생영업 > 숙박업','청소년수련시설 > 유스호스텔'],'호스텔은 관광진흥법의 \'관광숙박업 > 호텔업 > 호스텔업\'에 속해요.'],
+['p1-4','호스텔의 화장실·샤워실·주방은 어떻게 둘 수 있을까요?',['손님들이 함께 쓰게 할 수 있다','객실마다 반드시 두어야 한다','샤워실만 공동으로 쓸 수 있다','주방은 둘 수 없다'],'객실마다 두지 않고 공동으로 쓰게 할 수 있어 공사비와 공간을 아낄 수 있어요.'],
+['p1-4','다른 업종이 쓰는 층의 화장실을 빌려 쓰는 것은?',['인정받기 어렵다','언제나 인정된다','건물주 동의만 있으면 인정된다','상업지역이면 인정된다'],'편의시설은 공동으로 쓸 수 있지만, 다른 업종이 쓰는 층의 시설을 빌려 쓰는 것은 인정받기 어려워요.'],
+['p1-5','3층과 4층을 한 호스텔로 묶었다가 허가를 받지 못한 이유는?',['4층 손님이 3층 교류시설을 자유롭게 쓸 수 없어서','주차가 부족해서','계단이 하나뿐이라서','방화창이 없어서'],'문화정보교류시설은 모든 손님이 자유롭게 드나들 수 있는 곳에 두어야 해요.'],
+['p1-6','일반숙박업(모텔)과 비교한 호스텔의 큰 차이 두 가지는?',['취사가 가능하고, 일반주거지역에서도 운영할 수 있다','취사가 안 되고, 상업지역에서만 운영한다','객실 수 제한이 없고, 주차가 면제된다','소방설비와 세금이 면제된다'],'호스텔은 취사가 가능하고 상업지역뿐 아니라 일반주거지역에서도 운영할 수 있어요.'],
+['p1-8','절차가 까다로워도 호스텔을 선호하는 이유가 아닌 것은?',['소방설비를 갖추지 않아도 돼서','관광진흥개발기금 융자를 받을 수 있어서','주거지역에도 입지할 수 있어서','에어비앤비 운영 경험을 키워 갈 수 있어서'],'세 가지 이유는 관광진흥개발기금 융자, 주거지역 입지 가능성, 확장성이에요. 소방설비는 반드시 갖춰야 해요.'],
+['p1-9','책에서 말하는 \'소형 호스텔\'이란?',['상가 건물의 한 층만 빌려 용도변경으로 시작하는 방식','건물 전체를 새로 짓는 방식','아파트 한 채로 운영하는 방식','객실을 1개만 두는 방식'],'적은 자본으로 시작하면서 내국인·외국인을 모두 합법적으로 받을 수 있는 방식이에요.'],
+['p1-7','주방이 필요 없고 상업지역에 있는 숙소라면?',['굳이 호스텔을 고를 필요는 없다','반드시 호스텔로 해야 한다','숙박업 자체가 불가능하다','유스호스텔로 등록해야 한다'],'위치와 운영 방식에 맞는 업종을 고르는 것이 현명해요.'],
+['p1-3','1객실 호스텔처럼 지역마다 해석이 다른 조건은 어떻게 할까요?',['관할 구청에 먼저 물어본다','인터넷 후기를 따른다','공사부터 하고 판단받는다','다른 지역 사례를 그대로 따른다'],'같은 조건도 지역마다 해석이 달라서 관할 구청에 먼저 확인해야 해요.'],
+['p2-1','창업 8단계 중 1단계 건물 검토와 2단계 현장 확인은 언제 해야 할까요?',['반드시 계약 전에','계약 직후에','공사가 끝난 뒤에','등록 신청과 함께'],'두 단계는 반드시 계약 전에 해야 한다는 점이 핵심이에요.'],
+['p2-3','지구단위계획구역인지 확인할 때 쓰는 사이트는?',['토지이음','홈택스','정부24 민원','세움터'],'토지이음에 주소를 넣고 \'지역지구등 지정여부\' 칸을 봐요.'],
+['p2-3','매물이 지구단위계획구역에 들어 있다면?',['숙박 제한이 있는지 세부 규칙을 따로 확인한다','무조건 호스텔이 불가능하다','무조건 가능하다','신고만 하면 된다'],'구역에 들어 있다고 바로 안 되는 것은 아니고, 숙박 제한이 있는지 따로 확인해야 해요.'],
+['p2-4','서울에서 지구단위계획의 불허용도를 확인하는 곳은?',['서울도시공간포털','국세청 홈택스','교육환경정보시스템','네이버 부동산'],'불허용도(들어오면 안 되는 용도)에 숙박시설이 있는지 봐요. 다른 지역은 지자체 홈페이지나 담당자에게 확인해요.'],
+['p2-6','상대보호구역의 범위는?',['학교 경계선에서 200m 이내(절대보호구역 제외)','학교 출입문에서 50m 이내','학교 경계선에서 500m 이내','학교 출입문에서 1km 이내'],'출입문 50m 이내는 절대보호구역, 경계선 200m 이내의 나머지는 상대보호구역이에요.'],
+['p2-9','금지행위 및 시설 제외 신청에 내는 서류가 아닌 것은?',['사업자등록증','건축물대장','토지이용계획확인서','주변약도'],'신청서·건축물대장·토지이용계획확인서·주변약도를 내요.'],
+['p2-10','교육환경 심의를 받기 전에 먼저 해 볼 일은?',['주변에 이미 운영 중인 숙박시설 찾아보기','인테리어 견적 받기','사업자등록 하기','간판 시안 만들기'],'나보다 학교에 더 가까운 곳이 허가를 받았다면 통과 가능성이 높다고 볼 수 있어요.'],
+['p2-12','교육환경보호구역 확인 순서로 맞는 것은?',['구역 확인 → 주변 조사 → 심의 신청','심의 신청 → 계약 → 구역 확인','계약 → 심의 신청 → 구역 확인','주변 조사 → 계약 → 심의 신청'],'심의 신청은 가장 마지막에, 그리고 건물 계약 전에 하는 것이 좋아요.'],
+['p2-14','용도지역을 최종 확인하는 곳은?',['토지이음','네이버 지도 지적편집도 색깔','중개사무소 안내','건물 외관'],'지도 색은 참고용이고 최종 확인은 토지이음에서 해요.'],
+['p2-15','한 필지가 상업지역과 주거지역에 걸쳐 있다면?',['구청 담당자 재량인 경우가 많아 계약 전에 직접 묻는다','무조건 면적이 넓은 쪽을 따른다','무조건 상업지역으로 본다','무조건 주거지역으로 본다'],'지번을 들고 담당 부서에 직접 물어봐야 해요.'],
+['p2-16','처음 창업한다면 어떤 매물부터 보는 게 좋을까요?',['인허가 부담이 적은 상업지역 매물','전용주거지역 단독주택','도로가 좁은 주거지역 매물','용도지역이 두 개로 나뉜 매물'],'상업지역은 확인할 조건이 적어 좋은 출발점이에요.'],
+['p2-20','일반주거지역의 건물높이 기준은?',['창문 있는 벽에서 인접대지 경계선까지 거리의 2배 이내','앞 도로 폭의 2배 이내','10층 이하','20m 이하'],'넘는다면 그 벽의 창문을 막아 창 없는 벽으로 만드는 방법을 검토해요.'],
+['p2-22','숙박시설 1,000㎡ 미만의 대지 안의 공지 기준은?',['인접대지경계선에서 1m 이상','0.5m 이상','3m 이상','5m 이상'],'건물을 경계선에서 띄우라는 규칙이고, 상업지역에는 적용되지 않아요.'],
+['p2-22','대지 안의 공지 기준은 상업지역에서 어떻게 될까요?',['적용되지 않는다','주거지역보다 엄격하다','두 배로 적용된다','주거지역과 같다'],'대지 안의 공지는 주거지역에서 추가로 확인하는 기준이에요.'],
+['p2-19','서울 중구·강남구처럼 20실 이하 호스텔의 도로 폭을 완화한 기준은?',['4m','2m','6m','12m'],'도로 폭 기준은 지자체마다 달라 완화한 곳도, 강화한 곳도 있어요.'],
+['p3-2','임장 가기 전에 세움터에서 발급받아 갈 서류는?',['건축물대장과 건축물 배치도','등기부등본과 인감증명','사업자등록증','위생교육 수료증'],'배치도로 경계선 모양을 보고, 정확한 이격거리는 현황도로 확인해요.'],
+['p3-3','현장에서 확인하는 다섯 가지 법령은?',['주차 · 계단 · 방화창 · 소방 · 채광환기','지구단위계획 · 교육환경 · 용도지역 · 도로 · 높이','전기 · 가스 · 수도 · 통신 · 난방','간판 · 조명 · 외벽 · 지붕 · 담장'],'서류 3관문을 통과한 뒤 현장에서 이 다섯 가지를 봐요.'],
+['p3-4','필요 주차대수를 계산했더니 2.1대가 나왔다면?',['3대 (무조건 올림)','2대 (버림)','2대 (반올림)','2.1대로 신고'],'소수점은 반올림이 아니라 무조건 올림이에요.'],
+['p3-5','주차장을 추가로 만들지 않고 용도변경할 수 있는 조건은?',['사용승인 후 5년이 지났고 연면적 1,000㎡ 미만','사용승인 후 1년이 지난 건물','연면적 3,000㎡ 미만','상업지역 건물'],'지역에 따라 다른 대안도 있으니 주차가 모자라도 바로 포기할 필요는 없어요.'],
+['p3-7','건축물대장의 층별 면적은 어떤 면적일까요?',['복도·계단까지 포함한 바닥면적','사람이 머무는 거실면적','객실면적의 합','전용면적'],'계단 기준은 거실면적으로 판단하니, 대장 숫자보다 작게 나올 수 있어요.'],
+['p3-8','계단이 하나뿐인 건물에서 100평을 빌리면 객실로 쓸 수 있는 면적은?',['60평 안쪽','100평 모두','30평','80평'],'거실면적 200㎡(약 60평) 기준 때문이에요. 계단 개수가 수익 구조를 좌우해요.'],
+['p3-10','지금 기준의 계단 유효너비는?',['120cm 이상','100cm 이상','90cm 이상','150cm 이상'],'오래된 건물은 100cm 정도가 많아, 어떤 기준이 적용되는지 미리 확인해요.'],
+['p3-11','나무 계단에서 방염 처리가 필요한 곳은?',['발끝이 닿는 수직면','손잡이','계단 밑 창고','벽면 액자'],'계단 확인 내용을 정리하고 계약 전에 진행 여부를 정해요.'],
+['p3-13','방화창 대신 가장 많이 쓰는 방법은?',['방화석고보드로 막아 벽으로 만든다','두꺼운 커튼을 단다','유리에 필름을 붙인다','블라인드를 단다'],'다만 이 방법을 인정하지 않는 구청도 있어 미리 물어봐야 해요.'],
+['p3-14','방화창 대상에서 빠지는 건물은?',['2층 이하이면서 높이 9m 미만','3층 이상 건물','상업지역 건물','신축 건물'],'반대로 객실 창이 하나뿐이면 막을 수 없어 방화창을 달 수밖에 없어요.'],
+['p3-15','방화지구에서 1층 창문의 방화 기준 거리는?',['3m','1.5m','5m','10m'],'방화지구는 1층 3m, 2층 이상 5m로 넓어져요.'],
+['p3-18','현장에 가면 먼저 찾아볼 소방설비는?',['수신기 · 발신기세트 · 유도등','소화기','스프링클러 배관','방화셔터'],'설비가 없거나 일부만 있다면 계약 전에 소방업체 견적을 받아요.'],
+['p3-17','간이스프링클러 대상이 되는 숙박시설 바닥면적(현행 기준)은?',['300㎡ 이상 600㎡ 미만','100㎡ 이상','1,000㎡ 이상','모든 숙박시설'],'300㎡ 미만까지 넓히는 개정안이 예고되어 있어 최신 기준을 꼭 확인해요.'],
+['p3-17','소방 기준은 어떤 단위로 적용될까요?',['사업장 단위','층 단위','객실 단위','건물주 단위'],'같은 사업자가 여러 층을 운영하면 면적을 합쳐서 봐요.'],
+['p3-1','소방과 건축처럼 전문 영역은 현장에서 어떻게 확인할까요?',['건축사나 소방업체와 함께 본다','중개사 말만 듣는다','사진만 찍어 온다','계약 후에 확인한다'],'서류에서 통과했더라도 현장이 다른 경우가 많아요.'],
+['p4-1','공사에 돈을 쓰기 전에 사업계획승인부터 받는 이유는?',['호스텔 사업이 법적으로 타당한지 공식 승인을 먼저 받으려고','세금을 감면받으려고','임대료를 깎으려고','홍보를 하려고'],'인허가의 첫 단추는 구청 관광과의 사업계획승인이에요.'],
+['p4-3','사업계획서 \'사업의 개요\'에 들어가지 않는 것은?',['수익 분배 계약서','위치도','사업의 목적','현장사진'],'위치도·사업의 목적·사업의 전망·개요표·현장사진 다섯 가지로 구성해요.'],
+['p4-4','사업계획서에서 심사자가 가장 꼼꼼히 보는 부분은?',['건설계획','표지','목차','인사말'],'용도변경 내용, 시설 배치, 소방·피난 계획, 민원 대책까지 담아요.'],
+['p4-5','소요자금조달계획을 나누는 세 부분은?',['총 사업비 · 자금 사용 계획 · 조달 계획','매출 · 비용 · 이익','임대료 · 관리비 · 보증금','인건비 · 광고비 · 세금'],'공정표와 기간이 서로 맞아야 해요.'],
+['p4-6','사업계획승인 때 관광과가 협의하는 곳이 아닌 것은?',['세무서','건축과','소방서','하수과'],'관광과가 건축과·소방서·하수과와 협의해 문제가 없으면 승인서가 나와요.'],
+['p4-7','용도변경은 누구와 함께 진행할까요?',['건축사','세무사','중개사','인테리어 업체'],'구조 검토와 전문 도면이 필요해 건축사와 함께 진행해요.'],
+['p4-8','인테리어 공사는 언제 시작할까요?',['용도변경 허가서를 받은 뒤','임대차 계약 직후','사업자등록 후','교육환경 심의 신청 전'],'허가서를 받은 뒤 철거부터 위생교육까지 10단계를 따라가요.'],
+['p4-8','사용승인이 나면 건축물대장의 용도는?',['숙박시설로 바뀐다','그대로 근린생활시설이다','주택으로 바뀐다','업무시설로 바뀐다'],'이때부터 숙박시설로 등록 절차를 밟을 수 있어요.'],
+['p4-9','관광사업 등록신청과 함께 접수하는 것은?',['숙박업 영업신고','사업자등록','교육환경 심의','용도변경 허가'],'구청 관광과에 함께 접수해요.'],
+['p4-9','등록 전에 현장 실사를 나오는 곳은?',['관광과와 위생과','세무서와 교육청','경찰서와 소방서','국토교통부'],'실사를 통과하면 등록증과 영업신고증이 나와요.'],
+['p4-10','사업자등록은 어디서 할까요?',['홈택스나 세무서','구청 관광과','교육지원청','소방서'],'관광사업 등록증과 영업신고증을 가지고 신청해요.']
+];
+const BANK=[...Q.map(x=>({s:x[4],q:x[0],o:x[1],e:x[3]})),...QX.map(x=>({s:x[0],q:x[1],o:x[2],e:x[3]}))].map((b,i)=>({...b,id:i,p:b.s.slice(0,2)}));
+const EXST=[['all','전체'],['p1','1단계 · 호스텔 이해'],['p2','2단계 · 계약 전 서류'],['p3','3단계 · 현장 확인'],['p4','4단계 · 인허가']];
+const EXN=10;
+let EXS={seen:{},solved:0,correct:0,round:0};try{Object.assign(EXS,JSON.parse(localStorage.getItem('sbk_exam')||'{}'))}catch(e){}
+const exSave=()=>{try{localStorage.setItem('sbk_exam',JSON.stringify(EXS))}catch(e){}};
+let EX=null;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function exNew(stage){const pool=BANK.filter(b=>stage==='all'||b.p===stage);let fresh=pool.filter(b=>!EXS.seen[b.id]);
+ if(fresh.length<EXN){pool.forEach(b=>delete EXS.seen[b.id]);const prev=new Set((EX&&EX.items||[]).map(x=>x.id));fresh=pool.filter(b=>!prev.has(b.id));if(fresh.length<EXN)fresh=pool}
+ const items=shuf(fresh).slice(0,EXN).map(b=>({id:b.id,ord:shuf([0,1,2,3].slice(0,b.o.length))}));
+ items.forEach(x=>EXS.seen[x.id]=1);EXS.round=(EXS.round||0)+1;exSave();
+ EX={stage,items,ans:{},round:EXS.round}}
+const CIR=['①','②','③','④'];
+const exTag=sid=>{const sec=(D.parts.flatMap(p=>p.sections).find(x=>x.id===sid)||{}).t||'';let t=sec.replace(/^(현장 체크|주거지역 기준)\s*[①-⑤]\s*/,'').replace(/^사례\s*\d+:\s*/,'').split(/[,:?]/)[0].trim();return t.length>15?t.slice(0,14)+'…':t};
+function paperHTML(){const st=EXST.find(x=>x[0]===EX.stage)[1];const done=Object.keys(EX.ans).length;const right=EX.items.filter((x,i)=>EX.ans[i]===0).length;const pt=100/EXN;const d=new Date();
+ const q=(it,i)=>{const b=BANK[it.id];const a=EX.ans[i];const mark=a==null?'':(a===0?'<i class="mk o"></i>':'<i class="mk x"></i>');
+  return `<li class="eq">${mark}<p class="eh"><b>${i+1}.</b><span class="et">${esc(exTag(b.s))}</span><span class="ep">[${pt}점]</span></p><p class="qq">${esc(b.q)}</p><div class="qo">${it.ord.map((oi,k)=>{let c='';if(a!=null){if(oi===0)c='ok';else if(a===oi)c='no'}return `<button class="${c}" data-exo="${i}-${oi}" ${a!=null?'disabled':''}><em>${CIR[k]}</em><span>${esc(b.o[oi])}</span></button>`}).join('')}</div>${a!=null?`<div class="qe"><b>${a===0?'정답':'정답 '+CIR[it.ord.indexOf(0)]}</b> ${esc(b.e)} <button class="ql" data-go="read-${b.s}">본문 보기 →</button></div>`:''}</li>`};
+ return `<div class="pt"><span>호스텔 창업 학습지</span><span>${esc(st)} · 랜덤 출제</span></div>
+ <p class="psub">호스텔 창업 가이드북(용도변경편) 연계</p><h2 class="ptitle">호스텔 창업 평가</h2><p class="pgyo">제 ${EX.round} 교시 · ${esc(st.replace(/^\d단계 · /,''))}</p>
+ <div class="pinfo"><div><b>성명</b><span></span></div><div><b>날짜</b><span>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</span></div><div><b>점수</b><span class="psc${done===EXN?' on':''}">${done===EXN?right*pt:''}</span><em>/ 100</em></div></div>
+ <p class="pnote">※ 각 문항에 알맞은 답을 하나만 고르세요. 각 ${pt}점입니다. 보기를 누르면 바로 채점돼요.</p>
+ <div class="pcols"><ol class="pq">${EX.items.map(q).join('')}</ol>
+ <div class="exans"><div class="exah">답 안 란</div><div class="exag" style="grid-template-columns:repeat(${EXN},1fr)">${EX.items.map((it,i)=>`<span>${i+1}</span>`).join('')}${EX.items.map((it,i)=>{const a=EX.ans[i];return `<span class="${a==null?'':a===0?'o':'x'}">${a==null?'':CIR[it.ord.indexOf(a)]}</span>`}).join('')}</div></div></div>
+ <div class="pft"><span>1 / 1</span><b>고마운 숙박왕</b></div>`}
+
+function exStats(){const pool=BANK.filter(b=>EX.stage==='all'||b.p===EX.stage);const seen=pool.filter(b=>EXS.seen[b.id]).length;const rate=EXS.solved?Math.round(EXS.correct/EXS.solved*100):0;
+ return `지금까지 <b>${EXS.solved}문제</b> 풀었고 정답률 <b>${rate}%</b>예요 · 이 단계 문제 ${pool.length}개 중 ${seen}개가 나왔어요`}
+V.etc=()=>top('기타 자료')+`<div class="pad"><p class="lead">현장에서 바로 써먹는 자료를 모았어요.</p><div class="etcg">
+ <button class="etc e1" data-go="findvideo"><span class="ek">▶ 영상 · 약 3분 40초</span><b>호스텔 매물 찾는 방법</b><small>네이버부동산부터 건축물대장까지, 순서대로 따라 해요.</small><span class="eg">바로가기 →</span></button>
+ <button class="etc e3" data-go="gallery"><span class="ek">이미지 6장 · 저장 가능</span><b>이미지로 보는 호스텔</b><small>호스텔 창업에 필요한 내용을 한 장씩 그림으로 정리했어요.</small><span class="eg">바로가기 →</span></button>
+ <button class="etc e2" data-go="callbook"><span class="ek">전화 대본 · 부서 9곳</span><b>관공서 문의 스크립트북</b><small>어느 부서에 무엇을 물을지, 그대로 읽는 전화 대본이에요.</small><span class="eg">바로가기 →</span></button>
+ </div></div>`;
+V.exam=arg=>{const stage=EXST.some(x=>x[0]===arg)?arg:(EX?EX.stage:'all');if(!EX||EX.stage!==stage)exNew(stage);
+ return top('호스텔 문제풀기')+`<div class="pad exam"><p class="lead">가이드북 내용으로 만든 문제가 단계별로 랜덤 출제돼요. 다 풀면 새 시험지가 계속 나와요.</p>
+ <div class="exs">${EXST.map(x=>`<button class="${x[0]===stage?'on':''}" data-exs="${x[0]}">${esc(x[1])}</button>`).join('')}</div>
+ <div class="paper" id="paper">${paperHTML()}</div><div class="exbar"><p class="exst" id="exst">${exStats()}</p><button class="hb1" data-exnew>새 시험지 받기</button></div></div>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-exo],[data-exs],[data-exnew]');if(!b||!EX)return;
+ if(b.dataset.exs!=null){location.hash='exam-'+b.dataset.exs;return}
+ if(b.dataset.exnew!=null){exNew(EX.stage);$('#paper').innerHTML=paperHTML();$('#exst').innerHTML=exStats();$('#paper').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const [i,oi]=b.dataset.exo.split('-').map(Number);if(EX.ans[i]!=null)return;EX.ans[i]=oi;EXS.solved++;if(oi===0)EXS.correct++;exSave();
+ $('#paper').innerHTML=paperHTML();$('#exst').innerHTML=exStats()});
+document.addEventListener('input',e=>{if(e.target.id!=='cbq')return;const q=e.target.value.trim().toLowerCase();let n=0;
+ document.querySelectorAll('.dm .dr').forEach(r=>{const ok=!q||q.split(/\s+/).every(w=>r.dataset.k.includes(w));r.hidden=!ok;if(ok)n++});
+ document.querySelector('.dm').classList.toggle('filtering',!!q);$('#cbn').textContent=q?`'${e.target.value.trim()}' 관련 부서 ${n}곳`:'';$('#cbe').hidden=!(q&&n===0)});
+function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
+ if(v!=='read'&&!V[v])v='home';
+ let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
+ renderSide(v);
+ const n=navOf(v);$('#nav').innerHTML=NAV.map(x=>`<button data-go="${x[0]}" class="${n===x[0]?'on':''}" aria-label="${x[2]}">${ic(x[1])}${x[2]}</button>`).join('');
+ if(v==='gloss'){renderGloss();$('#gsearch').addEventListener('input',e=>{gq=e.target.value;renderGloss()})}
+ if(v==='search'){renderSearch();const i=$('#ssearch');i.addEventListener('input',e=>{sq=e.target.value;renderSearch()});if(!sq)i.focus()}
+ if(focus){const el=document.getElementById('s-'+focus);if(el){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));return}}
+ window.scrollTo(0,0)}
+function go(r){if(('#'+r)===location.hash)render();else location.hash=r}
+document.addEventListener('click',e=>{const tr=e.target.closest('tr[data-row]');if(tr){go(tr.dataset.row);return}const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if('back' in d){history.length>1?history.back():go('home');return}
+ if(d.go){go(d.go);return}
+ if(d.copy!=null){(async()=>{try{await navigator.clipboard.writeText(d.copy);toast('대본을 복사했어요')}catch(e){toast('길게 눌러 직접 복사해 주세요')}})();return}
+ if(d.seek!=null){const v=$('.vid');if(v){v.currentTime=+d.seek;v.play().catch(()=>{});v.scrollIntoView({block:'center',behavior:'smooth'})}return}
+ if(d.file){(async()=>{const msg=b.parentElement.querySelector('.dlmsg');let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+  if(!dl){if(msg)msg.textContent='이 화면에서는 다운로드를 지원하지 않아요. 이미지를 길게 눌러 저장해 주세요.';return}
+  try{const blob=await (await fetch(d.file)).blob();await dl.save({filename:d.name,data:blob});toast('저장했어요')}
+  catch(e){if(e&&e.code==='declined')return;if(msg)msg.textContent=e&&e.code==='rate_limited'?'잠시 후 다시 눌러 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}})();return}
+ if(d.sample){(async()=>{const msg=$('#smsg');let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+  if(!dl){if(msg)msg.textContent='이 화면에서는 다운로드를 지원하지 않아요. claude.ai에서 앱을 열어 다시 시도해 주세요.';return}
+  try{const b64=(await (await fetch('bp-sample.b64.txt')).text()).trim();const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   await dl.save({filename:'고마운숙박왕_사업계획서_샘플.docx',data:u});toast('저장했어요')}
+  catch(e){if(e&&e.code==='declined')return;if(msg)msg.textContent=e&&e.code==='rate_limited'?'잠시 후 다시 눌러 주세요.':'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'}})();return}
+ if(d.dl){(async()=>{const msg=$('#dlmsg');let dl=null;try{dl=await claude.use('downloads')}catch(e){}
+  if(!dl){if(msg)msg.textContent='이 화면에서는 다운로드를 지원하지 않아요. 이미지를 길게 눌러 저장해 주세요.';return}
+  const all=d.dl==='all';const url=all?'ck/hostel-checklist-5steps.pdf':`ck/checklist-${d.dl}.jpg`;
+  try{const blob=await (await fetch(url)).blob();await dl.save({filename:all?'고마운숙박왕_5단계체크리스트.pdf':`고마운숙박왕_체크리스트_${d.dl}단계.jpg`,data:blob});toast('저장했어요')}
+  catch(e){if(e&&e.code==='declined')return;if(msg)msg.textContent=e&&e.code==='rate_limited'?'잠시 후 다시 눌러 주세요.':'저장하지 못했어요. 이미지를 길게 눌러 저장해 주세요.'}})();return}
+ if(d.done){S.read[d.done]=!S.read[d.done];save('read');if(S.read[d.done])toast('읽음! 진도가 올라갔어요');const art=b.closest('.sum');if(art){b.innerHTML=`<span class="dot ${S.read[d.done]?'on':''}"></span>${S.read[d.done]?'읽었어요':'읽음으로 표시'}`;return}render();return}
+ if(d.step){S.steps[d.step]=!S.steps[d.step];save('steps');const y=scrollY;render();scrollTo(0,y);return}
+ if(d.ck){S.ck[d.ck]=!S.ck[d.ck];save('ck');const y=scrollY;render();scrollTo(0,y);return}
+ if(d.reset){if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='한 번 더 누르면 지워져요';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent=d.reset==='ck'?'새 매물로 체크리스트 비우기':'모든 기록 초기화'}},3000);return}
+  if(d.reset==='ck'){for(const k in S.ck)if(!k.startsWith('d'))delete S.ck[k];save('ck')}else{S={read:{},ck:{},steps:{},best:null};['read','ck','steps','best'].forEach(save)}toast('초기화했어요');render();return}
+ if(d.gc!=null){gc=+d.gc;document.querySelectorAll('#gtabs button').forEach(x=>x.classList.toggle('on',x===b));renderGloss();return}
+ if(d.term){const t=b.parentElement;t.classList.toggle('open');b.setAttribute('aria-expanded',t.classList.contains('open'));return}
+ if(d.gterm){gq='';gc=-1;go('gloss');setTimeout(()=>{const t=document.getElementById('t'+d.gterm);if(t){t.classList.add('open');t.scrollIntoView({block:'center'})}},60);return}
+ if(d.opt!=null&&QZ&&QZ.pick==null){QZ.pick=+d.opt;if(QZ.pick===Q[QZ.idx[QZ.i]][2])QZ.ok++;render();return}
+ if(d.quiz==='next'){QZ.i++;QZ.pick=null;render();return}
+ if(d.quiz==='again'){QZ=null;render();return}});
+addEventListener('hashchange',()=>{if(!location.hash.startsWith('#quiz'))QZ=QZ&&QZ.i<10?QZ:null;render()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();go('search')}});
+fetch('data.json').then(r=>r.json()).then(j=>{Object.assign(D,j);D.parts.forEach(p=>p.sections.forEach(s=>{SEC[s.id]=s;ORDER.push(s)}));render()})
+ .catch(()=>{$('#view').innerHTML='<div class="empty">가이드북 데이터를 불러오지 못했어요. 새로고침해 주세요.</div>'});
+}
+</script>
+</body>
+</html>
