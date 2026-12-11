@@ -590,6 +590,28 @@ body{letter-spacing:-.005em}
 @media (max-width:999px){.plzst{aspect-ratio:4/3}.plzlog{height:200px}}
 @media (min-width:1000px){.plz{max-width:1280px!important}.plz .plzjoin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:40px}
  .plzwrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.plzlog{height:calc((100vw - 96px - 354px)*.5625 - 110px);min-height:260px;max-height:440px}}
+.ptabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}.ptabs button{padding:12px 16px;font-size:15px;font-weight:600;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}.ptabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.bd{max-width:900px}.bdnote{margin:0 0 14px;padding:10px 14px;background:light-dark(#fff8e6,#2a2414);border:1px solid light-dark(#f2dfa8,#4a3f1f);border-radius:6px;font-size:13.5px;line-height:1.55}
+.bdtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.bdcats{display:flex;gap:6px;flex-wrap:wrap}.bdcats button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px}.bdcats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.bdform .bdcats button.on{background:var(--c);border-color:var(--c);color:#fff}
+.bdgo{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 18px;border-radius:4px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}.bdgo svg{width:16px;height:16px}
+.bdghost{min-height:42px;padding:0 18px;border:1px solid var(--line-strong);border-radius:4px;font-weight:600}
+.bdlist{border-top:1px solid var(--ink)}.bdrow{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line)}
+.bdrow:hover{background:light-dark(#eaf2fd,#16233a)}.bdrow.pin{background:light-dark(#f6f6f4,#1a1a1a)}
+.bdtt{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bdtt em{font-style:normal;color:#1f4fa3;font-weight:700;font-size:13px}
+.bdmeta{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.bdt{display:inline-block;padding:2px 8px;border:1.5px solid var(--c);color:var(--c);border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap}
+.bdempty{padding:30px 0;text-align:center;color:var(--mute);font-size:14px}.bdempty.sm{padding:10px 0;text-align:left}
+.bdform input,.bdform textarea,.bdcf input,.bdcf textarea{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);resize:vertical}
+.bdl{margin:16px 0 8px;font-weight:700;font-size:14px}.bdmsg{color:#b4432c;font-size:13px;min-height:1em;margin:8px 0}.bdbtns{display:flex;gap:8px;justify-content:flex-end}
+.bdback{font-size:14px;color:var(--mute);margin-bottom:10px}.bdart{border-top:1px solid var(--ink);padding:18px 0;border-bottom:1px solid var(--line)}.bdart h3{margin:10px 0 6px;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.bdbody{margin-top:16px;font-size:15.5px;line-height:1.8;word-break:break-word}
+.bdc{position:relative;padding:12px 0;border-bottom:1px solid var(--line)}.bdc p{margin:0 0 4px;display:flex;gap:8px;align-items:baseline}.bdc small{color:var(--mute);font-size:12px}.bdc div{font-size:14.5px;line-height:1.65}
+.bdc .bdadm{position:absolute;right:0;top:12px}.bdadm{font-size:12px;color:var(--mute);text-decoration:underline}
+.bdcf{display:grid;gap:8px;margin-top:14px}.bdcf .bdgo{justify-self:end}.bdadmrow{text-align:right;margin-top:24px}
+.bdpw{display:inline-flex;gap:6px;margin-left:8px}.bdpw input{width:140px;padding:5px 8px;border:1px solid var(--line-strong);border-radius:4px;font-size:13px;background:var(--card);color:var(--ink)}.bdpw button{font-size:12.5px;padding:5px 10px;background:#b4432c;color:#fff;border-radius:4px}
+@media (max-width:640px){.bdrow{grid-template-columns:auto 1fr;}.bdrow .bdmeta{grid-column:2}}
 /* end simpler */
 </style>
 </head>
@@ -795,7 +817,7 @@ V.home=()=>{
  <button class="banner bng" data-go="experts">${ic('hat')}<div style="flex:1"><span class="pen">혼자 하지 않아도 돼요!</span><b>전문가 추천</b><small>건축사·행정사 등 호스텔 창업을 도와줄 분야별 전문가를 소개해요.</small></div><span class="go">바로가기 →</span></button>
  <button class="banner bnp" data-go="plaza">${ic('people')}<div style="flex:1"><span class="pen">지금 접속한 사람들과 실시간으로!</span><b>우리끼리 대화방</b><small>귀여운 캐릭터를 고르고 모닥불 앞에 모여, 궁금한 걸 말풍선으로 바로 물어봐요.</small></div><span class="go">입장하기 →</span></button></div></div>
  <div class="duo"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
-<div class="sec"><div class="sh"><h2>창업 내비게이터</h2></div><button class="nvcard" data-go="navi"><span class="nvi">${ic('map')}</span><span class="nvt"><b>지금 내 단계, 다음엔 뭘 해야 할까?</b><small>단계와 상황을 고르면 할 일 · 준비물 · 전화할 곳을 알려 드려요.</small></span>${ic('next')}</button></div></div>
+<div class="sec"><div class="sh"><h2>창업 내비게이터 · 게시판</h2></div><button class="nvcard" data-go="navi"><span class="nvi">${ic('map')}</span><span class="nvt"><b>지금 내 단계, 다음엔 뭘 해야 할까?</b><small>단계와 상황을 고르면 할 일 · 준비물 · 전화할 곳을 알려 드려요.</small></span>${ic('next')}</button><button class="nvcard" data-go="plaza-board"><span class="nvi">${ic('people')}</span><span class="nvt"><b>우리끼리 게시판</b><small>창업 후기 · 궁금한 점 · 알게 된 정보를 남기고 댓글로 나눠요.</small></span>${ic('next')}</button></div></div>
 <div class="sec"><div class="sh"><h2>Q&A</h2><button data-go="community">전체보기 ›</button></div>${qa(FAQ.slice(0,4))}</div>
  <p class="note">이 앱은 『호스텔 창업 가이드북 · 용도변경편』(고마운 숙박왕 지음)을 바탕으로 만들었습니다. 법령과 조례는 바뀌고 지역마다 해석이 다를 수 있으니, 내 매물에 대한 최종 확인은 관할 구청과 건축사에게 받으세요.</p>`};
 const INFO_IC=['<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 17V7h3.6a3 3 0 0 1 0 6H9.5"/>',
@@ -1179,7 +1201,7 @@ function paperHTML(){const st=EXST.find(x=>x[0]===EX.stage)[1];const done=Object
 function exStats(){const pool=BANK.filter(b=>EX.stage==='all'||b.p===EX.stage);const seen=pool.filter(b=>EXS.seen[b.id]).length;const rate=EXS.solved?Math.round(EXS.correct/EXS.solved*100):0;
  return `지금까지 <b>${EXS.solved}문제</b> 풀었고 정답률 <b>${rate}%</b>예요 · 이 단계 문제 ${pool.length}개 중 ${seen}개가 나왔어요`}
 V.navi=()=>top('호스텔 창업 내비게이터')+`<div class="pad"><p class="lead">지금 단계와 상황을 고르면, 다음에 할 일과 준비할 것을 알려 드려요.</p><div id="naviw">${naviHTML()}</div></div>`;
-V.plaza=()=>top('우리끼리 대화방')+`<div class="pad plz"><div id="plzw"></div></div>`;
+V.plaza=a=>top('우리끼리 대화방')+`<div class="pad plz"><div class="ptabs"><button data-go="plaza" class="${a==='board'?'':'on'}">실시간 대화</button><button data-go="plaza-board" class="${a==='board'?'on':''}">게시판 · 후기 · 질문</button></div>${a==='board'?'<div id="bdw0" class="bd"></div>':'<div id="plzw"></div>'}</div>`;
 V.etc=()=>top('기타 자료')+`<div class="pad"><p class="lead">현장에서 바로 써먹는 자료를 모았어요.</p><div class="etcg">
  <button class="etc e1" data-go="findvideo"><span class="ek">▶ 영상 · 약 3분 40초</span><b>호스텔 매물 찾는 방법</b><small>네이버부동산부터 건축물대장까지, 순서대로 따라 해요.</small><span class="eg">바로가기 →</span></button>
  <button class="etc e3" data-go="gallery"><span class="ek">이미지 6장 · 저장 가능</span><b>이미지로 보는 호스텔</b><small>호스텔 창업에 필요한 내용을 한 장씩 그림으로 정리했어요.</small><span class="eg">바로가기 →</span></button>
@@ -1361,12 +1383,75 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pch],[data
   else plzLeave();return}
  const st=e.target.closest('#plzst');if(st&&PLZ.me&&!e.target.closest('.pav')){const r=st.getBoundingClientRect();plzMove((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='plzin')return;e.preventDefault();const i=$('#plzmsg');if(PLZ.me){plzSay(i.value);i.value=''}});
+/* ===== 우리끼리 게시판 (후기·질문) ===== */
+const BD_CAT=[['후기','#1f9a8a'],['질문','#1f4fa3'],['정보','#c27a1a'],['잡담','#7a5af0']];
+let BD={cat:'전체',mode:'list',id:null,rows:null,err:'',busy:false,wcat:'질문'};
+const bdLive=()=>!!(SB_URL&&SB_KEY);
+const bdHead=()=>({apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'});
+const bdNotice={id:0,kind:'q',cat:'공지',nick:'고마운 숙박왕',title:'우리끼리 게시판 이용 안내',created_at:'2026-12-12T00:00:00Z',parent_id:null,
+ body:'호스텔 창업 후기, 궁금한 점, 알게 된 정보를 자유롭게 남겨 주세요.\n\n· 서로 존중하는 말로 써 주세요.\n· 전화번호·주소 같은 개인정보는 올리지 마세요.\n· 광고·도배 글은 관리자가 지울 수 있어요.\n· 법령 해석은 지역마다 다를 수 있으니, 최종 확인은 관할 구청과 건축사에게 받으세요.'};
+function bdLocal(){try{return JSON.parse(localStorage.getItem('sbk_board_local')||'[]')}catch(e){return[]}}
+async function bdLoad(){BD.err='';
+ if(!bdLive()){BD.rows=bdLocal();return}
+ try{const r=await fetch(`${SB_URL}/rest/v1/qna_posts?select=id,created_at,kind,parent_id,nick,title,body,cat&order=created_at.desc&limit=1000`,{headers:bdHead()});
+  if(!r.ok)throw 0;BD.rows=await r.json()}catch(e){BD.rows=BD.rows||[];BD.err='글을 불러오지 못했어요. 잠시 후 다시 열어 주세요.'}}
+async function bdAdd(o){
+ if(!bdLive()){const L=bdLocal();o.id=Date.now();o.created_at=new Date().toISOString();L.unshift(o);try{localStorage.setItem('sbk_board_local',JSON.stringify(L.slice(0,200)))}catch(e){}return true}
+ const r=await fetch(`${SB_URL}/rest/v1/qna_posts`,{method:'POST',headers:{...bdHead(),Prefer:'return=minimal'},body:JSON.stringify(o)});
+ if(r.ok)return true;const t=await r.text();throw new Error(/duplicate/.test(t)?'같은 내용이 방금 올라왔어요.':/too_fast/.test(t)?'조금만 기다렸다가 다시 올려 주세요 (20초).':'올리지 못했어요. 잠시 후 다시 시도해 주세요.')}
+async function bdDel(id,code){
+ if(!bdLive()){const L=bdLocal().filter(x=>x.id!==id&&x.parent_id!==id);localStorage.setItem('sbk_board_local',JSON.stringify(L));return true}
+ const r=await fetch(`${SB_URL}/rest/v1/rpc/qna_delete`,{method:'POST',headers:bdHead(),body:JSON.stringify({p_id:id,p_code:code})});return r.ok&&(await r.json())===true}
+const bdDate=s=>{const d=new Date(s),n=new Date();const m=(n-d)/6e4;if(m<1)return'방금';if(m<60)return Math.floor(m)+'분 전';if(m<1440)return Math.floor(m/60)+'시간 전';return `${d.getFullYear()%100}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`};
+const bdTag=c=>{const k=BD_CAT.find(x=>x[0]===c);return `<span class="bdt" style="--c:${k?k[1]:'#111'}">${esc(c||'질문')}</span>`};
+const bdTxt=t=>esc(t).replace(/\n/g,'<br>');
+function bdNick(){return (PLZ.saved&&PLZ.saved.nick)||''}
+function bdView(){
+ const note=bdLive()?'':`<p class="bdnote">아직 실시간 연결 전이라, 지금 쓰는 글은 <b>이 기기에만</b> 저장돼요. 연결되면 모두가 함께 보는 게시판이 돼요.</p>`;
+ if(BD.rows===null)return note+`<p class="bdempty">불러오는 중…</p>`;
+ const posts=[bdNotice,...BD.rows.filter(x=>x.kind==='q')],cm=id=>BD.rows.filter(x=>x.kind==='a'&&x.parent_id===id);
+ if(BD.mode==='write')return note+`<form class="bdform" id="bdw"><p class="bdl">말머리</p><div class="bdcats">${BD_CAT.map(c=>`<button type="button" data-bwc="${c[0]}" class="${BD.wcat===c[0]?'on':''}" style="--c:${c[1]}">${c[0]}</button>`).join('')}</div>
+  <p class="bdl">닉네임</p><input id="bwn" maxlength="12" value="${esc(bdNick())}" placeholder="예: 마포 예비사장" autocomplete="off">
+  <p class="bdl">제목</p><input id="bwt" maxlength="80" placeholder="${BD.wcat==='후기'?'예: 상가 3층 용도변경 끝낸 후기':'예: 학교 근처 매물, 심의 먼저 받아야 하나요?'}" autocomplete="off">
+  <p class="bdl">내용</p><textarea id="bwb" maxlength="2000" rows="9" placeholder="자세히 쓸수록 좋은 답이 달려요. 전화번호·주소 같은 개인정보는 빼고 써 주세요."></textarea>
+  <p class="bdmsg" id="bwm"></p><div class="bdbtns"><button type="button" data-bdmode="list" class="bdghost">취소</button><button class="bdgo">등록하기</button></div></form>`;
+ if(BD.mode==='read'){const p=posts.find(x=>x.id===BD.id);if(!p){BD.mode='list';return bdView()}const cs=cm(p.id).slice().reverse();
+  return note+`<button class="bdback" data-bdmode="list">‹ 목록으로</button><article class="bdart">${p.cat==='공지'?'<span class="bdt" style="--c:#111">공지</span>':bdTag(p.cat)}<h3>${esc(p.title)}</h3><p class="bdmeta">${esc(p.nick)} · ${bdDate(p.created_at)}</p><div class="bdbody">${bdTxt(p.body)}</div></article>
+  ${p.id?`<div class="bdcm"><p class="bdl">댓글 ${cs.length}</p>${cs.map(c=>`<div class="bdc"><p><b>${esc(c.nick)}</b><small>${bdDate(c.created_at)}</small></p><div>${bdTxt(c.body)}</div><button class="bdadm" data-bdadm="${c.id}">관리</button></div>`).join('')||'<p class="bdempty sm">첫 댓글을 남겨 주세요.</p>'}
+  <form class="bdcf" id="bdc"><input id="bcn" maxlength="12" value="${esc(bdNick())}" placeholder="닉네임" autocomplete="off"><textarea id="bcb" maxlength="1000" rows="3" placeholder="댓글을 남겨 주세요"></textarea><p class="bdmsg" id="bcm"></p><button class="bdgo">댓글 등록</button></form>
+  <p class="bdadmrow"><button class="bdadm" data-bdadm="${p.id}">관리자 삭제</button></p></div>`:''}`}
+ const L=posts.filter(p=>BD.cat==='전체'||p.cat===BD.cat||p.cat==='공지');
+ return note+(BD.err?`<p class="bdmsg">${BD.err}</p>`:'')+`<div class="bdtop"><div class="bdcats">${['전체',...BD_CAT.map(c=>c[0])].map(c=>`<button data-bdcat="${c}" class="${BD.cat===c?'on':''}">${c}</button>`).join('')}</div><button class="bdgo" data-bdmode="write">+ 글쓰기</button></div>
+ <div class="bdlist">${L.map(p=>`<button class="bdrow${p.id===0?' pin':''}" data-bdread="${p.id}">${p.cat==='공지'?'<span class="bdt" style="--c:#111">공지</span>':bdTag(p.cat)}<span class="bdtt">${esc(p.title)}${cm(p.id).length?` <em>[${cm(p.id).length}]</em>`:''}</span><span class="bdmeta">${esc(p.nick)} · ${bdDate(p.created_at)}</span></button>`).join('')}
+ ${L.length<2?`<p class="bdempty">아직 ${BD.cat==='전체'?'':BD.cat+' '}글이 없어요. 첫 글을 남겨 주세요!</p>`:''}</div>`}
+function bdPaint(){const w=$('#bdw0');if(w)w.innerHTML=bdView()}
+async function boardInit(){BD.mode=BD.mode==='write'?'list':BD.mode;bdPaint();await bdLoad();bdPaint()}
+function bdCheck(t){t=String(t||'').trim();return /https?:\/\/|www\./i.test(t)?null:t}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-bdcat],[data-bdmode],[data-bdread],[data-bwc],[data-bdadm],[data-bdx]');if(!b)return;const d=b.dataset;
+ if(d.bdcat){BD.cat=d.bdcat;bdPaint()}
+ else if(d.bdmode){BD.mode=d.bdmode;bdPaint();window.scrollTo(0,$('#bdw0').getBoundingClientRect().top+scrollY-90)}
+ else if(d.bdread!=null){BD.mode='read';BD.id=+d.bdread;bdPaint();window.scrollTo(0,$('#bdw0').getBoundingClientRect().top+scrollY-90)}
+ else if(d.bwc){BD.wcat=d.bwc;document.querySelectorAll('[data-bwc]').forEach(x=>x.classList.toggle('on',x===b))}
+ else if(d.bdadm){const box=b.parentElement;if(box.querySelector('.bdpw'))return;const f=document.createElement('span');f.className='bdpw';f.innerHTML=`<input type="password" placeholder="관리자 비밀번호"><button data-bdx="${d.bdadm}">삭제</button>`;box.appendChild(f)}
+ else if(d.bdx){const code=b.previousElementSibling.value;if(!code)return;const ok=await bdDel(+d.bdx,code);if(!ok){toast('비밀번호가 맞지 않아요');return}toast('삭제했어요');if(+d.bdx===BD.id)BD.mode='list';await bdLoad();bdPaint()}});
+document.addEventListener('submit',async e=>{const f=e.target;if(f.id!=='bdw'&&f.id!=='bdc')return;e.preventDefault();if(BD.busy)return;
+ const msg=f.querySelector('.bdmsg');const isPost=f.id==='bdw';
+ const nick=plzClean(f.querySelector(isPost?'#bwn':'#bcn').value).slice(0,12);const body=bdCheck(f.querySelector(isPost?'#bwb':'#bcb').value);const title=isPost?bdCheck(f.querySelector('#bwt').value):null;
+ if(nick.length<2){msg.textContent='닉네임을 두 글자 이상 적어 주세요.';return}
+ if(isPost&&(!title||title.length<2)){msg.textContent=title===null?'링크는 올릴 수 없어요.':'제목을 두 글자 이상 적어 주세요.';return}
+ if(body===null){msg.textContent='링크는 올릴 수 없어요.';return}if(body.length<2){msg.textContent='내용을 두 글자 이상 적어 주세요.';return}
+ BD.busy=true;msg.textContent='올리는 중…';
+ try{await bdAdd(isPost?{kind:'q',cat:BD.wcat,nick,title:plzClean(title).slice(0,80),body:body.slice(0,2000)}:{kind:'a',parent_id:BD.id,nick,body:body.slice(0,1000)});
+  PLZ.saved={...(PLZ.saved||{}),nick};try{localStorage.setItem('sbk_plaza_me',JSON.stringify(PLZ.saved))}catch(e){}
+  await bdLoad();if(isPost){BD.mode='list';BD.cat='전체'}bdPaint();toast(isPost?'글을 올렸어요':'댓글을 달았어요')}
+ catch(err){msg.textContent=err.message}finally{BD.busy=false}});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
  renderSide(v);
  const n=navOf(v);$('#nav').innerHTML=NAV.map(x=>`<button data-go="${x[0]}" class="${n===x[0]?'on':''}" aria-label="${x[2]}">${ic(x[1])}${x[2]}</button>`).join('');
- if(v==='plaza')plazaInit();else if(PLZ.me)plzLeave();
+ if(v==='plaza'&&arg!=='board')plazaInit();else if(PLZ.me)plzLeave();
+ if(v==='plaza'&&arg==='board')boardInit();
  if(v==='gloss'){renderGloss();$('#gsearch').addEventListener('input',e=>{gq=e.target.value;renderGloss()})}
  if(v==='search'){renderSearch();const i=$('#ssearch');i.addEventListener('input',e=>{sq=e.target.value;renderSearch()});if(!sq)i.focus()}
  if(focus){const el=document.getElementById('s-'+focus);if(el){requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));return}}
