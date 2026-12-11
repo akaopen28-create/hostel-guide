@@ -531,6 +531,28 @@ body{letter-spacing:-.005em}
 @media (max-width:999px){.bans .banner.bng::after{right:-10px;top:-6px;transform:none;width:150px;height:150px}}
 .etc.e3{background:#2b2b2b url(gal/g1.jpg) center 20%/cover}.etc.e3::before{background:linear-gradient(180deg,rgba(10,16,34,.45) 0%,rgba(10,16,34,.8) 45%,rgba(10,16,34,.95) 100%)}
 @media (min-width:1000px){.etcg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.duo.solo{grid-template-columns:1fr!important}
+.nvlead{margin:-6px 0 14px;font-size:14px;color:var(--mute)}
+.navi{display:grid;gap:16px;border:1px solid var(--line);border-radius:6px;padding:18px;background:var(--card)}
+.nvq{margin:0 0 8px;font-size:14.5px;font-weight:700}.nvq small{font-weight:400;color:var(--mute)}
+.nvst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:16px}
+.nvst button{text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:6px;min-height:58px}.nvst b{display:block;font-size:14px;font-weight:600}.nvst small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.nvst button:hover{border-color:#b9d2f3;background:light-dark(#f3f8ff,#16233a)}.nvst button.on{border-color:#1f4fa3;background:light-dark(#eaf2fd,#16233a);box-shadow:inset 0 0 0 1px #1f4fa3}.nvst button.on b{color:#1f4fa3}
+.nvfl{display:flex;flex-wrap:wrap;gap:6px}.nvfl button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--mute)}.nvfl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.nvreset{margin-top:14px;font-size:12.5px;color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+.nvout{border-top:1px dashed var(--line-strong);padding-top:16px}
+.nvempty{display:grid;justify-items:center;text-align:center;gap:6px;padding:28px 10px;color:var(--mute)}.nvempty svg{width:34px;height:34px;color:#1f4fa3}.nvempty b{color:var(--ink);font-size:16px}.nvempty span{font-size:13.5px}
+.nvnow{margin:0 0 12px;font-size:15px}.nvnow b{color:#1f4fa3}
+.nvtodo{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}.nvtodo button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:6px}
+.nvtodo button:hover{border-color:#b9d2f3;background:light-dark(#f3f8ff,#16233a)}.nvtodo em{flex:none;width:26px;height:26px;border-radius:50%;background:#1f4fa3;color:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700}
+.nvtodo span{flex:1}.nvtodo b{display:block;font-size:15px}.nvtodo small{display:block;font-size:13px;color:var(--mute);line-height:1.5;margin-top:2px}.nvtodo svg{width:18px;height:18px;color:var(--mute);flex:none}
+.nvh{margin:0 0 8px;font-size:12.5px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.nvwarn{margin:0 0 14px;padding:12px 14px;border-radius:6px;background:light-dark(#fff6ec,#2a2115);border:1px solid light-dark(#f2d6b3,#4a3a20)}
+.nvwarn button{display:block;width:100%;text-align:left;padding:7px 0;border-top:1px solid light-dark(#f2e2cc,#3a2f1d)}.nvwarn button:first-of-type{border-top:0}.nvwarn b{display:block;font-size:14px;color:#b4432c}.nvwarn span{display:block;font-size:13px;line-height:1.55;color:var(--ink)}
+.nvcols{display:grid;gap:14px}.nvcols ul{margin:0;padding-left:18px;font-size:14px;line-height:1.8}
+.nvask{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}.nvask svg{width:18px;height:18px;color:#1f4fa3;flex:none}.nvask b{display:block;font-size:14px}.nvask small{display:block;font-size:12.5px;color:var(--mute)}
+.nvask:hover{border-color:#b9d2f3}
+@media (min-width:1000px){.navi{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:32px;padding:26px 28px}.nvout{border-top:0;border-left:1px dashed var(--line-strong);padding:0 0 0 32px}.nvcols{grid-template-columns:1fr 1fr}}
 /* end simpler */
 </style>
 </head>
@@ -734,8 +756,9 @@ V.home=()=>{
  <div class="sheet"><div class="tiles">${tiles.map(t=>{const inner=`<span style="color:var(--${t[4]})">${ic(t[2])}</span><b>${t[0]}</b><span>${t[1].replace('\n','<br>')}</span>`;return t[6]?`<a class="tile" style="background:var(--${t[3]});text-decoration:none;color:inherit" href="${t[6]}" target="_blank" rel="noopener">${inner}</a>`:`<button class="tile" style="background:var(--${t[3]})" data-go="${t[5]}">${inner}</button>`}).join('')}</div>
  <div class="bans"><button class="banner" data-go="guide">${ic('clip')}<div style="flex:1"><span class="pen">지금 바로 시작해보세요!</span><b>호스텔 창업, 단계별 가이드</b><small>꼭 필요한 정보만 골라서, 순서대로 안내해 드려요.</small></div><span class="go">바로가기 →</span></button>
  <button class="banner bng" data-go="experts">${ic('hat')}<div style="flex:1"><span class="pen">혼자 하지 않아도 돼요!</span><b>전문가 추천</b><small>건축사·행정사 등 호스텔 창업을 도와줄 분야별 전문가를 소개해요.</small></div><span class="go">바로가기 →</span></button></div></div>
- <div class="duo"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
- <div class="sec"><div class="sh"><h2>내 공부 진도</h2></div><button class="progressCard" data-go="${nextSec?'read-'+nextSec.id:'my'}">${ring(r)}<div><b style="font-size:15.5px">${r===0?'첫 장부터 함께 시작해요':r===100?'가이드북을 모두 읽었어요!':'이어서 읽기'}</b><div style="font-size:13.5px;color:var(--mute);line-height:1.5">${nextSec?esc(nextSec.t):'퀴즈로 실력을 확인해 보세요'}</div></div></button></div></div>
+ <div class="duo solo"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
+</div>
+ <div class="sec nvsec"><div class="sh"><h2>호스텔 창업 내비게이터</h2></div><p class="nvlead">지금 단계와 상황을 고르면, 다음에 할 일과 준비할 것을 알려 드려요.</p><div id="naviw">${naviHTML()}</div></div>
 <div class="sec"><div class="sh"><h2>Q&A</h2><button data-go="community">전체보기 ›</button></div>${qa(FAQ.slice(0,4))}</div>
  <p class="note">이 앱은 『호스텔 창업 가이드북 · 용도변경편』(고마운 숙박왕 지음)을 바탕으로 만들었습니다. 법령과 조례는 바뀌고 지역마다 해석이 다를 수 있으니, 내 매물에 대한 최종 확인은 관할 구청과 건축사에게 받으세요.</p>`};
 const INFO_IC=['<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 17V7h3.6a3 3 0 0 1 0 6H9.5"/>',
@@ -1135,6 +1158,49 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-exo],[data
 document.addEventListener('input',e=>{if(e.target.id!=='cbq')return;const q=e.target.value.trim().toLowerCase();let n=0;
  document.querySelectorAll('.dm .dr').forEach(r=>{const ok=!q||q.split(/\s+/).every(w=>r.dataset.k.includes(w));r.hidden=!ok;if(ok)n++});
  document.querySelector('.dm').classList.toggle('filtering',!!q);$('#cbn').textContent=q?`'${e.target.value.trim()}' 관련 부서 ${n}곳`:'';$('#cbe').hidden=!(q&&n===0)});
+const NV_ST=[
+ ['s1','아직 매물을 찾는 중','매물 검색 · 1차 검토'],
+ ['s2','매물 후보가 있어요 (계약 전)','서류 확인 · 임장 · 사전 문의'],
+ ['s3','계약 직전이거나 막 계약했어요','특약 · 설계 계약 · 서류 준비'],
+ ['s4','인허가를 진행 중이에요','사업계획승인 · 용도변경'],
+ ['s5','공사 중이에요','인테리어 · 소방 · 사용승인'],
+ ['s6','등록하고 오픈을 준비해요','등록 · 영업신고 · 사업자등록']];
+const NV_FL=[['res','일반주거지역 매물'],['sch','근처에 학교·유치원이 있어요'],['f3','3층 이상을 써요'],['stair','계단이 하나뿐이에요'],['park','주차가 모자랄까 걱정돼요'],['win','창문이 옆 건물과 가까워요'],['nowin','창문 없는 방이 있어요'],['old','오래된 건물이에요']];
+const NV_DO={
+ s1:{todo:[['매물을 넓게 모으기','네이버부동산·당근부동산·경매까지, 한 층 전체를 쓸 수 있는 매물만 골라요.','findvideo'],['서류 3관문으로 먼저 거르기','지구단위계획 → 교육환경보호구역 → 용도지역 순서로 몇 분이면 확인돼요.','read-p2-23'],['주변 심의 이력 보기','학교 근처라면 심의맵에서 이웃 건물 이력부터 봐요.','edu']],
+  prep:['토지이음 주소 검색','네이버 지도 지적편집도','매물 지번 주소 메모'],ask:[[1,'도시계획과','숙박시설이 들어올 수 있는 땅인지']]},
+ s2:{todo:[['서류 3관문 다시 확인','토지이음에서 지구단위계획·교육환경보호구역·용도지역을 확인해요.','read-p2-23'],['현장 임장 가기','주차·계단·방화창·소방·채광환기 다섯 가지를 체크리스트로 봐요.','checklist'],['건축사와 함께 보기','용도변경 가능 여부와 공사 범위를 계약 전에 확인받아요.','experts'],['관공서에 미리 묻기','관광과부터 전화해 내 구조로 사업계획승인이 가능한지 물어봐요.','callbook'],['수익 계산하기','공사비·소방 견적·임대료를 넣고 수익이 맞는지 따져 봐요.','stage-2']],
+  prep:['건축물대장 · 배치도 (세움터)','토지이용계획확인원','줄자 · 사진 · 체크리스트'],ask:[[3,'관광과','이 구조로 사업계획승인이 가능한지'],[4,'건축과','용도변경을 막는 사항이 있는지'],[7,'소방서 예방과','어떤 소방시설이 필요한지']]},
+ s3:{todo:[['계약서 특약 넣기','"인허가를 받지 못하면 계약 해제 · 계약금 반환" 조항과 불법건축물 조항을 꼭 넣어요.','stage-3'],['건축사 설계 계약','용도변경 도면과 인허가 일정을 함께 잡아요.','experts'],['인허가 서류 준비 시작','사업계획서·평면 및 시설배치도부터 준비해요.','docs']],
+  prep:['특약 문구','렌트프리 기간 · 공사 동의 범위','건축사 견적서'],ask:[[3,'관광과','사업계획승인 신청 서류 목록']]},
+ s4:{todo:[['사업계획승인 신청','구청 관광과에 신청하고 보통 약 30일 걸려요.','read-p4-2'],['용도변경 동시 접수','관광과(사업계획승인)와 건축과(용도변경)를 함께 넣으면 한 달 이상 줄어요.','read-p4-7'],['사업계획서 쓰기','사업의 개요 · 건설계획 · 소요자금조달계획 순서로 써요.','bizplan']],
+  prep:['사업계획서 · 평면 및 시설배치도','건축물대장 · 임대차계약서','소방·피난 계획'],ask:[[3,'관광과','보완 요청 사항'],[4,'건축과','용도변경 허가 일정']]},
+ s5:{todo:[['허가서 받고 공사 시작','철거부터 위생교육까지 인테리어 10단계를 따라가요.','read-p4-8'],['방염 서류 챙기기','커튼·벽지·카펫 등 방염 성능 결과통보서와 라벨 사진을 모아 둬요.','read-p4-8'],['소방 완공검사 · 사용승인','소방시설 설치 후 완공검사, 이어서 건축 사용승인을 받아요.','stage-4']],
+  prep:['방염성능검사 결과통보서','시공 전·후 사진','소방시설 완공 서류'],ask:[[7,'소방서 예방과','완공검사 준비 서류'],[4,'건축과','사용승인 절차']]},
+ s6:{todo:[['관광사업 등록 + 영업신고','관광과에 함께 접수하고, 관광과·위생과 현장 실사를 받아요.','read-p4-9'],['위생교육 · 보험','영업 전 위생교육과 영업자 배상책임보험을 챙겨요.','call-8'],['사업자등록','등록증과 영업신고증을 들고 홈택스나 세무서에서 신청해요.','read-p4-10'],['객실 세팅 · 플랫폼 등록','침구·비품, 에어비앤비·OTA 등록과 사진 촬영을 준비해요.','stage-5']],
+  prep:['관광사업 등록증 · 영업신고증','위생교육 수료증','배상책임보험 증서'],ask:[[8,'위생과','영업신고 서류와 위생교육'],[9,'세무서','업종 코드와 과세 유형']]}};
+const NV_WARN={res:['일반주거지역이에요','도로(8m 이상 도로에 4m 이상 접함) · 건물높이 · 대지 안의 공지를 더 확인해야 해요.','read-p2-17'],
+ sch:['교육환경보호구역일 수 있어요','출입문 50m 안은 불가, 200m 안은 심의가 필요해요(보통 15~40일). 계약 전에 신청해요.','edu'],
+ f3:['3층 이상이에요','객실마다 완강기가 필요하고, 방화창 대상이 될 수 있어요.','read-p3-19'],
+ stair:['계단이 하나뿐이에요','3층 이상 층의 거실면적이 200㎡ 이상이면 직통계단 2개소가 필요해요. 객실 면적을 줄여 맞출 수 있어요.','read-p3-6'],
+ park:['주차가 걱정돼요','사용승인 5년 경과 · 연면적 1,000㎡ 미만이면 추가 확보 없이 용도변경할 수 있어요.','read-p3-5'],
+ win:['창문이 옆 건물과 가까워요','인접대지경계선에서 1.5m 이내면 방화창이나 방화석고보드 처리가 필요해요.','read-p3-12'],
+ nowin:['창문 없는 방이 있어요','일반 환풍기는 인정되지 않아요. 기계환기장치를 달거나 창고로 써요.','read-p3-23'],
+ old:['오래된 건물이에요','계단 폭(지금 기준 120cm)과 불법 증축 여부를 꼭 확인해요.','read-p3-10']};
+let NV={st:'',fl:{}};try{Object.assign(NV,JSON.parse(localStorage.getItem('sbk_navi')||'{}'))}catch(e){}
+const nvSave=()=>{try{localStorage.setItem('sbk_navi',JSON.stringify(NV))}catch(e){}};
+function naviOut(){if(!NV.st)return `<div class="nvempty">${ic('map')}<b>지금 단계를 고르면</b><span>앞으로 할 일, 준비물, 전화할 곳을 순서대로 알려 드려요.</span></div>`;
+ const g=NV_DO[NV.st],st=NV_ST.find(x=>x[0]===NV.st);const ws=Object.keys(NV.fl).filter(k=>NV.fl[k]&&NV_WARN[k]);
+ return `<p class="nvnow">지금 <b>${esc(st[1])}</b> 단계예요. 이렇게 진행해 보세요.</p>
+ <ol class="nvtodo">${g.todo.map((t,i)=>`<li><button data-go="${t[2]}"><em>${i+1}</em><span><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span>${ic('next')}</button></li>`).join('')}</ol>
+ ${ws.length?`<div class="nvwarn"><p class="nvh">내 상황에서 꼭 볼 것</p>${ws.map(k=>{const w=NV_WARN[k];return `<button data-go="${w[2]}"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></button>`}).join('')}</div>`:''}
+ <div class="nvcols"><div><p class="nvh">준비물</p><ul>${g.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><p class="nvh">전화해 볼 곳</p>${g.ask.map(a=>`<button class="nvask" data-go="call-${a[0]}">${ic('phone')}<span><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span></button>`).join('')}</div></div>`}
+function naviHTML(){return `<div class="navi"><div class="nvin"><p class="nvq">1. 지금 어디쯤이에요?</p><div class="nvst">${NV_ST.map(x=>`<button class="${NV.st===x[0]?'on':''}" data-nvst="${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>
+ <p class="nvq">2. 해당하는 상황을 골라 주세요 <small>(여러 개 가능)</small></p><div class="nvfl">${NV_FL.map(x=>`<button class="${NV.fl[x[0]]?'on':''}" data-nvfl="${x[0]}">${esc(x[1])}</button>`).join('')}</div>${NV.st?`<button class="nvreset" data-nvreset>처음부터 다시</button>`:''}</div>
+ <div class="nvout" id="nvout">${naviOut()}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nvst],[data-nvfl],[data-nvreset]');if(!b)return;
+ if(b.dataset.nvst)NV.st=b.dataset.nvst;else if(b.dataset.nvfl){NV.fl[b.dataset.nvfl]=!NV.fl[b.dataset.nvfl]}else{NV={st:'',fl:{}}}
+ nvSave();const w=$('#naviw');if(w)w.innerHTML=naviHTML()});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
