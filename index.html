@@ -643,6 +643,7 @@ a.banner{text-decoration:none}
 .navi .nvb{border-top:1px dashed var(--line-strong);padding-top:16px}
 @media (min-width:1000px){.navi{grid-template-areas:"a o" "b o";grid-template-rows:auto 1fr;align-items:start}.navi .nva{grid-area:a}.navi .nvb{grid-area:b;border-top:0;padding-top:0}.navi .nvout{grid-area:o;align-self:stretch}}
 .nvb .nvwarn{margin:14px 0 0}
+.askf{position:relative}.askgo:disabled{opacity:.6}.askdone{text-align:center;padding:30px 10px}.askdone .askav{margin:0 auto 14px}.askdone h3{margin:0 0 8px;font-size:22px;font-weight:700}.askdone p{color:var(--mute);font-size:14.5px;line-height:1.7;margin:0 0 18px}.askdone .askgo{max-width:240px;margin:0 auto}
 /* end simpler */
 </style>
 </head>
@@ -848,7 +849,7 @@ V.home=()=>{
  <div class="bans"><button class="banner" data-go="guide">${ic('clip')}<div style="flex:1"><span class="pen">지금 바로 시작해보세요!</span><b>호스텔 창업, 단계별 가이드</b><small>꼭 필요한 정보만 골라서, 순서대로 안내해 드려요.</small></div><span class="go">바로가기 →</span></button>
  <button class="banner bng" data-go="experts">${ic('hat')}<div style="flex:1"><span class="pen">혼자 하지 않아도 돼요!</span><b>전문가 추천</b><small>건축사·행정사 등 호스텔 창업을 도와줄 분야별 전문가를 소개해요.</small></div><span class="go">바로가기 →</span></button>
  ${/(^|\.)github\.io$/.test(location.hostname)?'<button class="banner bnp" data-go="plaza">':'<a class="banner bnp" href="https://akaopen28-create.github.io/hostel-guide/#plaza" target="_blank" rel="noopener">'}${ic('people')}<div style="flex:1"><span class="pen">지금 접속한 사람들과 실시간으로!</span><b>우리끼리 대화방</b><small>귀여운 캐릭터를 고르고 아늑한 호스텔 라운지에 모여, 궁금한 걸 말풍선으로 바로 물어봐요.</small></div><span class="go">입장하기 →</span>${/(^|\.)github\.io$/.test(location.hostname)?'</button>':'</a>'}
- <button class="banner bnq" data-go="ask">${ic('mail')}<div style="flex:1"><span class="pen">물어볼 곳이 없다면</span><b>고마운 숙박왕에게 물어보기</b><small>막히는 부분을 메일로 보내 주세요. 직접 읽고 답장드려요.</small></div><span class="go">문의하기 →</span></button>
+ <button class="banner bnq" data-go="ask">${ic('mail')}<div style="flex:1"><span class="pen">물어볼 곳이 없다면</span><b>고마운 숙박왕에게 물어보기</b><small>막히는 부분을 적어 보내 주세요. 직접 읽고 답장드려요.</small></div><span class="go">문의하기 →</span></button>
 </div></div>
  <div class="duo one nvwrap"><div class="sec nvhome"><div class="nvhd"><div><p class="eyebrow dk">STARTUP NAVIGATOR</p><h2>창업 내비게이터</h2><p>지금 내 단계를 누르면 <b>할 일 · 준비물 · 전화할 곳</b>을 바로 알려 드려요.</p></div></div>
  <div class="nvsteps">${NVH.map((x,i)=>`<button class="nvs${NV.st===x[0]?' on':''}" data-nvhome="${x[0]}"><span class="nvn">${i+1}</span><span class="nvic"><svg viewBox="0 0 24 24" aria-hidden="true">${RI[x[3]]||I[x[3]]}</svg></span><b>${x[1]}</b><small>${x[2]}</small>${NV.st===x[0]?'<em>지금 내 단계</em>':''}</button>`).join('')}</div></div></div>
@@ -1419,32 +1420,41 @@ const ASK_TP=['매물·입지','건축물대장·용도변경','소방·방염',
 const ASK_ST=['매물 찾는 중','계약 전 검토','계약 완료·공사 전','공사 중','인허가 신청 중','운영 중'];
 let ASK={tp:'',st:''};
 V.ask=()=>top('고마운 숙박왕에게 물어보기')+`<div class="pad ask">
- <div class="askhd"><div class="askav">${ic('mail')}</div><div><p class="eyebrow dk">ASK 고마운 숙박왕</p><h3>혼자 고민하지 말고 물어보세요</h3><p>호스텔 창업을 준비하다 막히는 부분이 있으면 메일로 편하게 물어보세요. 고마운 숙박왕이 직접 읽고 답장드려요.</p></div></div>
+ <div class="askhd"><div class="askav">${ic('mail')}</div><div><p class="eyebrow dk">ASK 고마운 숙박왕</p><h3>혼자 고민하지 말고 물어보세요</h3><p>호스텔 창업을 준비하다 막히는 부분이 있으면 여기에 적어 보내 주세요. 고마운 숙박왕이 직접 읽고 이메일로 답장드려요.</p></div></div>
  <div class="askchk"><b>보내기 전에 확인해 보세요</b><span>비슷한 내용이 이미 앱에 있을 수 있어요</span><div><button data-go="navi">창업 내비게이터</button><button data-go="gloss">호스텔 용어 북</button><button data-go="callbook">관공서 문의 스크립트</button></div></div>
  <form id="askf" class="askf" novalidate>
   <p class="bdl2">1. 궁금한 분야</p><div class="askc" data-ak="tp">${ASK_TP.map(t=>`<button type="button" data-akv="${t}">${t}</button>`).join('')}</div>
   <p class="bdl2">2. 지금 내 단계</p><div class="askc" data-ak="st">${ASK_ST.map(t=>`<button type="button" data-akv="${t}">${t}</button>`).join('')}</div>
   <div class="ask2"><label><span class="bdl2">3. 이름(닉네임)</span><input id="akn" maxlength="20" placeholder="예: 마포 예비사장" autocomplete="name"></label>
-  <label><span class="bdl2">지역 <small>(선택)</small></span><input id="akr" maxlength="30" placeholder="예: 서울 마포구"></label></div>
+  <label><span class="bdl2">답장 받을 이메일</span><input id="ake" type="email" maxlength="80" placeholder="예: myname@naver.com" autocomplete="email" inputmode="email"></label></div>
+  <label><span class="bdl2">지역 <small>(선택)</small></span><input id="akr" maxlength="30" placeholder="예: 서울 마포구"></label>
+  <input type="text" id="akhp" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
   <label><span class="bdl2">4. 궁금한 내용</span><textarea id="akq" rows="8" maxlength="3000" placeholder="상황을 자세히 적을수록 정확하게 답할 수 있어요.&#10;예) 상업지역 3층 사무소(약 25평)를 호스텔로 바꾸려고 해요. 건축물대장상 근린생활시설인데, 직통계단이 하나라 괜찮은지 궁금해요."></textarea></label>
   <p class="askmsg" id="akm"></p>
-  <button class="askgo">${ic('mail')}메일로 보내기</button>
-  <p class="asknote">버튼을 누르면 휴대폰·컴퓨터의 메일 앱이 내용이 채워진 채로 열려요. 메일 앱에서 <b>보내기</b>를 눌러야 전달돼요.<br>건축물대장·도면 사진이 있으면 메일 앱에서 첨부해 주세요. 주민번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+  <button class="askgo" id="akgo">${ic('mail')}보내기</button>
+  <p class="asknote">보내기를 누르면 고마운 숙박왕에게 바로 전달되고, 적어 주신 이메일로 답장드려요.<br>건축물대장·도면 사진은 답장 메일로 주고받을 수 있어요. 주민번호·계좌번호 같은 개인정보는 적지 마세요.</p>
  </form>
- <div class="askalt"><p>메일 앱이 열리지 않나요? 주소를 복사해서 직접 보내 주세요.</p><div><b>${ASK_MAIL}</b><button data-akcopy>주소 복사</button></div></div>
+ <div class="askalt"><p>사진을 함께 보내고 싶다면 아래 주소로 직접 메일을 보내셔도 돼요.</p><div><b>${ASK_MAIL}</b><button data-akcopy>주소 복사</button></div></div>
 </div>`;
 function askBody(){const n=$('#akn').value.trim(),r=$('#akr').value.trim(),q=$('#akq').value.trim();
- return `[고마운 숙박왕에게 물어보기]\n\n· 이름: ${n}\n· 지역: ${r||'-'}\n· 궁금한 분야: ${ASK.tp||'-'}\n· 지금 단계: ${ASK.st||'-'}\n\n· 궁금한 내용:\n${q}\n\n----\n호스텔 창업의 모든것 사이트에서 보냈어요.`}
+ return `[고마운 숙박왕에게 물어보기]\n\n· 이름: ${n}\n· 답장 받을 이메일: ${$('#ake').value.trim()}\n· 지역: ${r||'-'}\n· 궁금한 분야: ${ASK.tp||'-'}\n· 지금 단계: ${ASK.st||'-'}\n\n· 궁금한 내용:\n${q}\n\n----\n호스텔 창업의 모든것 사이트에서 보냈어요.`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-akv],[data-akcopy]');if(!b)return;
  if(b.dataset.akv){const g=b.parentElement,k=g.dataset.ak;const on=!b.classList.contains('on');g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');ASK[k]=on?b.dataset.akv:''}
  else{const done=()=>toast('메일 주소를 복사했어요');if(navigator.clipboard)navigator.clipboard.writeText(ASK_MAIL).then(done,()=>toast(ASK_MAIL));else toast(ASK_MAIL)}});
-document.addEventListener('submit',e=>{if(e.target.id!=='askf')return;e.preventDefault();const m=$('#akm');
- if($('#akn').value.trim().length<1){m.textContent='이름(닉네임)을 적어 주세요.';return}
- if($('#akq').value.trim().length<10){m.textContent='궁금한 내용을 조금 더 자세히(10자 이상) 적어 주세요.';return}
- m.textContent='';const subj=`[숙박왕 문의] ${ASK.tp||'호스텔 창업'} · ${$('#akn').value.trim()}`;
- const url=`mailto:${ASK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(askBody())}`;
- const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
- m.innerHTML='<span style="color:#1f7a4a">메일 앱이 열렸다면 그곳에서 <b>보내기</b>를 눌러 주세요.</span>'});
+document.addEventListener('submit',async e=>{if(e.target.id!=='askf')return;e.preventDefault();const m=$('#akm'),btn=$('#akgo');
+ const n=$('#akn').value.trim(),em=$('#ake').value.trim(),q=$('#akq').value.trim();
+ if(n.length<1){m.textContent='이름(닉네임)을 적어 주세요.';return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='답장 받을 이메일을 정확히 적어 주세요.';return}
+ if(q.length<10){m.textContent='궁금한 내용을 조금 더 자세히(10자 이상) 적어 주세요.';return}
+ if($('#akhp').value)return;
+ const subj=`[숙박왕 문의] ${ASK.tp||'호스텔 창업'} · ${n}`;
+ if(!SB_ON){const url=`mailto:${ASK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(askBody())}`;const a=document.createElement('a');a.href=url;a.target='_top';document.body.appendChild(a);a.click();a.remove();m.innerHTML='<span style="color:#1f7a4a">이 화면에서는 메일 앱으로 보내져요. 메일 앱에서 <b>보내기</b>를 눌러 주세요.</span>';return}
+ btn.disabled=true;m.innerHTML='<span style="color:var(--mute)">보내는 중…</span>';
+ try{const r=await fetch(`https://formsubmit.co/ajax/${ASK_MAIL}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({_subject:subj,_template:'table',_captcha:'false',이름:n,email:em,답장받을이메일:em,지역:$('#akr').value.trim()||'-',궁금한분야:ASK.tp||'-',지금단계:ASK.st||'-',궁금한내용:q})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
+  $('#askf').innerHTML=`<div class="askdone"><div class="askav">${ic('mail')}</div><h3>문의를 보냈어요!</h3><p>고마운 숙박왕이 읽고 <b>${esc(em)}</b>(으)로 답장드릴게요.<br>답장이 스팸함에 들어갈 수 있으니 함께 확인해 주세요.</p><button type="button" class="askgo" data-go="home">홈으로</button></div>`;window.scrollTo({top:$('#askf').getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}
+ catch(err){btn.disabled=false;m.innerHTML='보내지 못했어요. 잠시 후 다시 눌러 주시거나, 아래 주소로 직접 메일을 보내 주세요.'}});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
