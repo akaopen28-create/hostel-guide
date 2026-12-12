@@ -643,19 +643,6 @@ a.banner{text-decoration:none}
 .navi .nvb{border-top:1px dashed var(--line-strong);padding-top:16px}
 @media (min-width:1000px){.navi{grid-template-areas:"a o" "b o";grid-template-rows:auto 1fr;align-items:start}.navi .nva{grid-area:a}.navi .nvb{grid-area:b;border-top:0;padding-top:0}.navi .nvout{grid-area:o;align-self:stretch}}
 .nvb .nvwarn{margin:14px 0 0}
-.gb{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}.gbhd h3{margin:4px 0 4px;font-size:22px;font-weight:700;letter-spacing:-.03em}.gbhd p:not(.eyebrow){margin:0 0 14px;color:var(--mute);font-size:14.5px}
-.gbf{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.gbme{flex:none;display:grid;place-items:center;width:44px}.gbme svg{width:36px;height:auto}
-.gbf input{min-height:46px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-width:0}.gbf #gbn{width:130px;flex:none}.gbf #gbm{flex:1}
-.gbgo{flex:none;min-height:46px;padding:0 20px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
-@media (max-width:640px){.gbf{flex-wrap:wrap}.gbf #gbn{flex:1}.gbf #gbm{flex:1 1 100%;order:3}.gbgo{order:4;flex:1 1 100%}}
-.gberr{color:#b4432c;font-size:13px;min-height:1em;margin:6px 0 8px}
-.gbwall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}@media (max-width:999px){.gbwall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
-.gbn{position:relative;display:grid;align-content:start;gap:6px;padding:14px 14px 12px;background:var(--nb);border-radius:4px;box-shadow:0 3px 10px rgba(0,0,0,.08);transform:rotate(var(--r));min-height:132px;color:#2a2320}
-.gbn svg{width:30px;height:auto}.gbn p{margin:0;font-size:14.5px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;font-weight:500}.gbn small{margin-top:auto;font-size:12px;color:#7a6a5a}.gbn small b{color:#3a2a20}
-.gbadm{position:absolute;right:6px;top:4px;font-size:16px;color:#9a8a7a;padding:2px 6px}
-.gbpw{display:flex;gap:4px;margin-top:4px}.gbpw input{flex:1;min-width:0;padding:4px 6px;border:1px solid #d8c8b8;border-radius:4px;font-size:12px}.gbpw button{font-size:12px;padding:4px 8px;background:#b4432c;color:#fff;border-radius:4px}
-.gbnote{padding:20px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line-strong);border-radius:10px;margin:10px 0 0}.gbnote a{color:#1f4fa3;font-weight:700}
-.gbmore{display:block;margin:16px auto 0;padding:9px 22px;border:1px solid var(--line-strong);border-radius:999px;font-size:14px;font-weight:600}
 /* end simpler */
 </style>
 </head>
@@ -1250,7 +1237,7 @@ function paperHTML(){const st=EXST.find(x=>x[0]===EX.stage)[1];const done=Object
 function exStats(){const pool=BANK.filter(b=>EX.stage==='all'||b.p===EX.stage);const seen=pool.filter(b=>EXS.seen[b.id]).length;const rate=EXS.solved?Math.round(EXS.correct/EXS.solved*100):0;
  return `지금까지 <b>${EXS.solved}문제</b> 풀었고 정답률 <b>${rate}%</b>예요 · 이 단계 문제 ${pool.length}개 중 ${seen}개가 나왔어요`}
 V.navi=()=>top('호스텔 창업 내비게이터')+`<div class="pad"><p class="lead">지금 단계와 상황을 고르면, 다음에 할 일과 준비할 것을 알려 드려요.</p><div id="naviw">${naviHTML()}</div></div>`;
-V.plaza=()=>top('우리끼리 대화방')+`<div class="pad plz"><div id="plzw"></div><section class="gb" id="gbw"></section></div>`;
+V.plaza=()=>top('우리끼리 대화방')+`<div class="pad plz"><div id="plzw"></div></div>`;
 V.etc=()=>top('기타 자료')+`<div class="pad"><p class="lead">현장에서 바로 써먹는 자료를 모았어요.</p><div class="etcg">
  <button class="etc e1" data-go="findvideo"><span class="ek">▶ 영상 · 약 3분 40초</span><b>호스텔 매물 찾는 방법</b><small>네이버부동산부터 건축물대장까지, 순서대로 따라 해요.</small><span class="eg">바로가기 →</span></button>
  <button class="etc e3" data-go="gallery"><span class="ek">이미지 6장 · 저장 가능</span><b>이미지로 보는 호스텔</b><small>호스텔 창업에 필요한 내용을 한 장씩 그림으로 정리했어요.</small><span class="eg">바로가기 →</span></button>
@@ -1458,43 +1445,12 @@ document.addEventListener('submit',e=>{if(e.target.id!=='askf')return;e.preventD
  const url=`mailto:${ASK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(askBody())}`;
  const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
  m.innerHTML='<span style="color:#1f7a4a">메일 앱이 열렸다면 그곳에서 <b>보내기</b>를 눌러 주세요.</span>'});
-/* ===== 방명록 (대화방 아래 인사 남기기) ===== */
-let GB={rows:null,err:'',show:12,busy:false,ch:'traveler'};
-const gbLive=()=>!!(SB_URL&&SB_KEY&&SB_ON);
-const gbH=(x={})=>({apikey:SB_KEY,'Content-Type':'application/json',...x});
-const gbDate=s=>{const d=new Date(s),m=(Date.now()-d)/6e4;if(m<1)return'방금';if(m<60)return Math.floor(m)+'분 전';if(m<1440)return Math.floor(m/60)+'시간 전';return `${d.getMonth()+1}.${d.getDate()}`};
-const GB_COL=['#fff6c4','#e3f1ff','#ffe3e8','#e3f7ea','#efe7ff','#ffeedd'];
-async function gbLoad(){GB.err='';try{const r=await fetch(`${SB_URL}/rest/v1/guestbook?select=id,created_at,nick,msg,ch&order=created_at.desc&limit=100`,{headers:gbH()});if(!r.ok)throw r.status;GB.rows=await r.json()}catch(e){GB.rows=GB.rows||[];GB.err=e===404?'방명록을 준비하고 있어요. 곧 열릴 거예요!':'인사를 불러오지 못했어요. 잠시 후 다시 열어 주세요.'}}
-function gbView(){const nick=(PLZ.saved&&PLZ.saved.nick)||'',ch=(PLZ.saved&&PLZ.saved.char)||GB.ch;
- const hd=`<div class="gbhd"><p class="eyebrow dk">GUEST BOOK</p><h3>인사 남기고 가기</h3><p>다녀간 흔적을 짧게 남겨 주세요. 응원 한마디도 좋아요.</p></div>`;
- if(!gbLive())return hd+`<p class="gbnote">인사 남기기는 <a href="https://akaopen28-create.github.io/hostel-guide/#plaza" target="_blank" rel="noopener">고마운 숙박왕 사이트</a>에서 할 수 있어요.</p>`;
- const form=`<form class="gbf" id="gbf"><span class="gbme">${plzAv(ch,40)}</span><input id="gbn" maxlength="12" value="${esc(nick)}" placeholder="닉네임" autocomplete="off"><input id="gbm" maxlength="80" placeholder="예: 대전에서 준비 중이에요. 다들 화이팅!" autocomplete="off"><button class="gbgo">남기기</button></form><p class="gberr" id="gberr"></p>`;
- if(GB.rows===null)return hd+form+'<p class="gbnote">불러오는 중…</p>';
- const L=GB.rows.slice(0,GB.show);
- return hd+form+(GB.err?`<p class="gbnote">${GB.err}</p>`:'')+`<div class="gbwall">${L.map((r,i)=>`<div class="gbn" style="--nb:${GB_COL[r.id%GB_COL.length]};--r:${((r.id*37)%7-3)*0.6}deg">${plzAv(r.ch,34)}<p>${esc(r.msg)}</p><small><b>${esc(r.nick)}</b> · ${gbDate(r.created_at)}</small><button class="gbadm" data-gbadm="${r.id}" aria-label="관리">⋯</button></div>`).join('')}</div>
- ${!GB.err&&!GB.rows.length?'<p class="gbnote">아직 남긴 인사가 없어요. 첫 인사를 남겨 주세요!</p>':''}${GB.rows.length>GB.show?'<button class="gbmore" data-gbmore>인사 더 보기</button>':''}`}
-function gbPaint(){const w=$('#gbw');if(w)w.innerHTML=gbView()}
-async function gbInit(){GB.show=12;gbPaint();if(!gbLive())return;await gbLoad();gbPaint()}
-document.addEventListener('submit',async e=>{if(e.target.id!=='gbf')return;e.preventDefault();if(GB.busy)return;const er=$('#gberr');
- const nick=plzClean($('#gbn').value).slice(0,12),raw=String($('#gbm').value).trim();
- if(nick.length<2){er.textContent='닉네임을 두 글자 이상 적어 주세요.';return}
- if(/https?:\/\/|www\./i.test(raw)){er.textContent='링크는 남길 수 없어요.';return}
- const msg=plzClean(raw).slice(0,80);if(msg.length<2){er.textContent='인사를 두 글자 이상 적어 주세요.';return}
- const ch=(PLZ.saved&&PLZ.saved.char)||GB.ch;GB.busy=true;er.textContent='';
- try{const r=await fetch(`${SB_URL}/rest/v1/guestbook`,{method:'POST',headers:gbH({Prefer:'return=minimal'}),body:JSON.stringify({nick,msg,ch})});
-  if(!r.ok){const t=await r.text();throw new Error(/too_fast/.test(t)?'30초 뒤에 다시 남겨 주세요.':/duplicate/.test(t)?'같은 인사가 방금 올라왔어요.':r.status===404?'방명록을 준비하고 있어요.':'남기지 못했어요. 잠시 후 다시 시도해 주세요.')}
-  PLZ.saved={...(PLZ.saved||{}),nick};try{localStorage.setItem('sbk_plaza_me',JSON.stringify(PLZ.saved))}catch(_){}
-  toast('인사를 남겼어요!');await gbLoad();gbPaint()}catch(err){er.textContent=err.message}finally{GB.busy=false}});
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-gbmore],[data-gbadm],[data-gbdel]');if(!b)return;const d=b.dataset;
- if(d.gbmore!=null){GB.show+=12;gbPaint()}
- else if(d.gbadm){const n=b.parentElement;if(n.querySelector('.gbpw'))return;n.insertAdjacentHTML('beforeend',`<span class="gbpw"><input type="password" placeholder="관리자 비밀번호"><button data-gbdel="${d.gbadm}">삭제</button></span>`)}
- else if(d.gbdel){const code=b.previousElementSibling.value;if(!code)return;try{const r=await fetch(`${SB_URL}/rest/v1/rpc/gb_delete`,{method:'POST',headers:gbH(),body:JSON.stringify({p_id:+d.gbdel,p_code:code})});if(!(r.ok&&(await r.json())===true)){toast('비밀번호가 맞지 않아요');return}toast('삭제했어요');await gbLoad();gbPaint()}catch(err){toast('삭제하지 못했어요')}}});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
  renderSide(v);
  const n=navOf(v);$('#nav').innerHTML=NAV.map(x=>`<button data-go="${x[0]}" class="${n===x[0]?'on':''}" aria-label="${x[2]}">${ic(x[1])}${x[2]}</button>`).join('');
- if(v==='plaza'){plazaInit();gbInit()}else if(PLZ.me)plzLeave();
+ if(v==='plaza')plazaInit();else if(PLZ.me)plzLeave();
  if(v==='stats')statsInit();
  if(v==='gloss'){renderGloss();$('#gsearch').addEventListener('input',e=>{gq=e.target.value;renderGloss()})}
  if(v==='search'){renderSearch();const i=$('#ssearch');i.addEventListener('input',e=>{sq=e.target.value;renderSearch()});if(!sq)i.focus()}
