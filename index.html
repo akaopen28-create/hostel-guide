@@ -626,7 +626,7 @@ a.banner{text-decoration:none}
 .askalt{margin-top:22px;padding:16px;border-top:1px solid var(--line)}.askalt p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}.askalt div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.askalt b{font-size:17px}
 .askalt button{padding:7px 14px;border:1px solid var(--line-strong);border-radius:4px;font-size:13px;font-weight:600}
 .duo.one{grid-template-columns:1fr!important}
-.nvh{margin-top:64px!important;padding:32px 32px 28px!important;background:light-dark(#f4f8fe,#121b2b);border:1px solid light-dark(#dfe8f6,#22314a);border-radius:16px}.nvhd h2,.nvs b{color:var(--ink)!important}@media (max-width:999px){.nvh{padding:22px 14px 16px!important;margin:40px 16px 0!important}}.nvhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.nvhome{margin-top:64px!important;padding:32px 32px 28px!important;background:light-dark(#f4f8fe,#121b2b);border:1px solid light-dark(#dfe8f6,#22314a);border-radius:16px}.nvhd h2,.nvs b{color:var(--ink)!important}@media (max-width:999px){.nvhome{padding:22px 14px 16px!important;margin:40px 16px 0!important}}.nvhd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .nvhd h2{margin:4px 0 6px!important;font-size:26px!important}.nvhd p:not(.eyebrow){margin:0;color:var(--mute);font-size:15px}.nvhd p b{color:var(--ink)}
 .nvgo{min-height:44px;padding:0 18px;border-radius:999px;background:#1f4fa3;color:#fff;font-weight:700;font-size:14px}
 .nvsteps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
@@ -639,6 +639,9 @@ a.banner{text-decoration:none}
 .nvs.on{border-color:#1f4fa3;box-shadow:inset 0 0 0 1px #1f4fa3}.nvs.on .nvic{background:#1f4fa3}.nvs.on .nvic svg{stroke:#fff}
 .nvs em{font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:#1f4fa3;border-radius:999px;padding:2px 8px;margin-top:4px}
 @media (max-width:999px){.nvsteps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nvsteps::before{display:none}.nvs{padding:14px 4px}.nvs b{font-size:14px}.nvs small{font-size:11.5px}.nvhd h2{font-size:21px!important}}
+.navi .nva{order:1}.navi .nvout{order:2}.navi .nvb{order:3}
+.navi .nvb{border-top:1px dashed var(--line-strong);padding-top:16px}
+@media (min-width:1000px){.navi{grid-template-areas:"a o" "b o";grid-template-rows:auto 1fr;align-items:start}.navi .nva{grid-area:a}.navi .nvb{grid-area:b;border-top:0;padding-top:0}.navi .nvout{grid-area:o;align-self:stretch}}
 /* end simpler */
 </style>
 </head>
@@ -846,7 +849,7 @@ V.home=()=>{
  ${/(^|\.)github\.io$/.test(location.hostname)?'<button class="banner bnp" data-go="plaza">':'<a class="banner bnp" href="https://akaopen28-create.github.io/hostel-guide/#plaza" target="_blank" rel="noopener">'}${ic('people')}<div style="flex:1"><span class="pen">지금 접속한 사람들과 실시간으로!</span><b>우리끼리 대화방</b><small>귀여운 캐릭터를 고르고 아늑한 호스텔 라운지에 모여, 궁금한 걸 말풍선으로 바로 물어봐요.</small></div><span class="go">입장하기 →</span>${/(^|\.)github\.io$/.test(location.hostname)?'</button>':'</a>'}
  <button class="banner bnq" data-go="ask">${ic('mail')}<div style="flex:1"><span class="pen">물어볼 곳이 없다면</span><b>고마운 숙박왕에게 물어보기</b><small>막히는 부분을 메일로 보내 주세요. 직접 읽고 답장드려요.</small></div><span class="go">문의하기 →</span></button>
 </div></div>
- <div class="duo one nvwrap"><div class="sec nvh"><div class="nvhd"><div><p class="eyebrow dk">STARTUP NAVIGATOR</p><h2>창업 내비게이터</h2><p>지금 내 단계를 누르면 <b>할 일 · 준비물 · 전화할 곳</b>을 바로 알려 드려요.</p></div>${NV.st?`<button class="nvgo" data-go="navi">내 단계 이어서 보기 →</button>`:''}</div>
+ <div class="duo one nvwrap"><div class="sec nvhome"><div class="nvhd"><div><p class="eyebrow dk">STARTUP NAVIGATOR</p><h2>창업 내비게이터</h2><p>지금 내 단계를 누르면 <b>할 일 · 준비물 · 전화할 곳</b>을 바로 알려 드려요.</p></div>${NV.st?`<button class="nvgo" data-go="navi">내 단계 이어서 보기 →</button>`:''}</div>
  <div class="nvsteps">${NVH.map((x,i)=>`<button class="nvs${NV.st===x[0]?' on':''}" data-nvhome="${x[0]}"><span class="nvn">${i+1}</span><span class="nvic"><svg viewBox="0 0 24 24" aria-hidden="true">${RI[x[3]]||I[x[3]]}</svg></span><b>${x[1]}</b><small>${x[2]}</small>${NV.st===x[0]?'<em>지금 내 단계</em>':''}</button>`).join('')}</div></div></div>
  <div class="duo one"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
 </div>
@@ -1288,12 +1291,13 @@ function naviOut(){if(!NV.st)return `<div class="nvempty">${ic('map')}<b>지금 
  <ol class="nvtodo">${g.todo.map((t,i)=>`<li><button data-go="${t[2]}"><em>${i+1}</em><span><b>${esc(t[0])}</b><small>${esc(t[1])}</small></span>${ic('next')}</button></li>`).join('')}</ol>
  ${ws.length?`<div class="nvwarn"><p class="nvh">내 상황에서 꼭 볼 것</p>${ws.map(k=>{const w=NV_WARN[k];return `<button data-go="${w[2]}"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></button>`}).join('')}</div>`:''}
  <div class="nvcols"><div><p class="nvh">준비물</p><ul>${g.prep.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><p class="nvh">전화해 볼 곳</p>${g.ask.map(a=>`<button class="nvask" data-go="call-${a[0]}">${ic('phone')}<span><b>${esc(a[1])}</b><small>${esc(a[2])}</small></span></button>`).join('')}</div></div>`}
-function naviHTML(){return `<div class="navi"><div class="nvin"><p class="nvq">1. 지금 어디쯤이에요?</p><div class="nvst">${NV_ST.map(x=>`<button class="${NV.st===x[0]?'on':''}" data-nvst="${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div>
- <p class="nvq">2. 해당하는 상황을 골라 주세요 <small>(여러 개 가능)</small></p><div class="nvfl">${NV_FL.map(x=>`<button class="${NV.fl[x[0]]?'on':''}" data-nvfl="${x[0]}">${esc(x[1])}</button>`).join('')}</div>${NV.st?`<button class="nvreset" data-nvreset>처음부터 다시</button>`:''}</div>
- <div class="nvout" id="nvout">${naviOut()}</div></div>`}
+function naviHTML(){return `<div class="navi"><div class="nvin nva"><p class="nvq">1. 지금 어디쯤이에요?</p><div class="nvst">${NV_ST.map(x=>`<button class="${NV.st===x[0]?'on':''}" data-nvst="${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></button>`).join('')}</div></div>
+ <div class="nvout" id="nvout">${naviOut()}</div>
+ <div class="nvin nvb"><p class="nvq">2. 해당하는 상황을 골라 주세요 <small>(여러 개 가능 · 고르면 ${matchMedia('(min-width:1000px)').matches?'오른쪽':'위'} 안내에 주의할 점이 더해져요)</small></p><div class="nvfl">${NV_FL.map(x=>`<button class="${NV.fl[x[0]]?'on':''}" data-nvfl="${x[0]}">${esc(x[1])}</button>`).join('')}</div>${NV.st?`<button class="nvreset" data-nvreset>처음부터 다시</button>`:''}</div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nvst],[data-nvfl],[data-nvreset]');if(!b)return;
  if(b.dataset.nvst)NV.st=b.dataset.nvst;else if(b.dataset.nvfl){NV.fl[b.dataset.nvfl]=!NV.fl[b.dataset.nvfl]}else{NV={st:'',fl:{}}}
- nvSave();const w=$('#naviw');if(w)w.innerHTML=naviHTML()});
+ nvSave();const w=$('#naviw');if(w)w.innerHTML=naviHTML();
+ if(b.dataset.nvst&&!matchMedia('(min-width:1000px)').matches){const o=$('#nvout');if(o)setTimeout(()=>window.scrollTo({top:o.getBoundingClientRect().top+scrollY-70,behavior:'smooth'}),30)}});
 const NVH=[['s1','매물 찾기','검색 · 1차 검토','search'],['s2','계약 전 검토','서류 · 임장 · 문의','doc'],['s3','계약','특약 · 설계 계약','pen'],['s4','인허가','사업계획 · 용도변경','stamp'],['s5','공사','인테리어 · 소방','hammer'],['s6','등록 · 오픈','영업신고 · 사업자','key']];
 document.addEventListener('click',e=>{const b=e.target.closest('[data-nvhome]');if(!b)return;NV.st=b.dataset.nvhome;nvSave();location.hash='#navi'});
 /* ===== 우리끼리 대화방 ===== */
