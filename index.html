@@ -578,9 +578,9 @@ body{letter-spacing:-.005em}
 .pjc button:hover{border-color:#b9d2f3}.pjc button svg{width:54px;height:auto}.pjc button.on{border-color:#1f4fa3;background:light-dark(#eaf2fd,#16233a);box-shadow:inset 0 0 0 1px #1f4fa3;font-weight:700}
 #pnick{width:100%;min-height:46px;padding:0 14px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}
 .pgo{margin-top:14px;min-height:50px;padding:0 24px;border-radius:4px;background:var(--ink)!important;color:var(--bg)!important;font-weight:700}.pmsg{color:#b4432c;font-size:13px;min-height:1em}
-.pjr{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:1000/790;background:#f5efe6;border:1px solid var(--line)}.pjr svg{position:absolute;inset:0;width:100%;height:100%}
+.pjr{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:790/755;background:#f5efe6;border:1px solid var(--line)}.pjr svg{position:absolute;inset:0;width:100%;height:100%}
 .plzwrap{display:grid;gap:14px}
-.plzst{position:relative;aspect-ratio:1000/790;background:#f5efe6;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;user-select:none;touch-action:manipulation}
+.plzst{position:relative;aspect-ratio:790/755;background:#f5efe6;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer;user-select:none;touch-action:manipulation}
 .plzbg{position:absolute;inset:0;width:100%;height:100%}.plzbg,svg.av{stroke:none}.plzbg text{stroke:none}
 .pav{position:absolute;transform:translate(-50%,-92%);transition:left .9s ease,top .9s ease;display:grid;justify-items:center;pointer-events:none}
 .pav svg{width:clamp(44px,5.6vw,68px);height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12))}
@@ -599,7 +599,7 @@ body{letter-spacing:-.005em}
 .plzhelp{margin:0;font-size:12.5px;color:var(--mute)}.plzhelp button{margin-left:6px;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
 @media (max-width:999px){.plzlog{height:200px}}
 @media (min-width:1000px){.plz{max-width:1280px!important}.plz .plzjoin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center;gap:40px}
- .plzwrap{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.plzlog{height:calc((100vw - 96px - 354px)*.79 - 110px);min-height:300px;max-height:620px}}
+ .plzwrap{grid-template-columns:minmax(0,1fr) 320px;align-items:start}.plzlog{height:calc((100vw - 96px - 354px)*.956 - 110px);min-height:300px;max-height:760px}}
 a.banner{text-decoration:none}
 /* end simpler */
 </style>
@@ -1282,7 +1282,7 @@ const plzAv=(c,sz=56)=>{const k=PLZ_CH.find(x=>x[0]===c)||PLZ_CH[0],K=k[0],bc=k[
   body=`<path d="M41 60q9-2 8-10" fill="none" stroke="${F}" stroke-width="5" stroke-linecap="round"/><path d="M47 52q2-2 2-4" stroke="#fff6ec" stroke-width="4" stroke-linecap="round"/>`}
  const head=K==='student'?`<circle cx="32" cy="31" r="19" fill="${F}"/>`:`<circle cx="32" cy="31" r="19" fill="${F}"${K==='traveler'||K==='host'?' stroke="#ecdccf"':''}/>`;
  return `<svg class="av" viewBox="0 0 64 72" width="${sz}" height="${sz*72/64}" aria-hidden="true"><ellipse cx="32" cy="69" rx="14" ry="3" fill="rgba(0,0,0,.2)"/><path d="M19 68c0-10 5-17 13-17s13 7 13 17z" fill="${K==='student'?F:bc}"/><circle cx="18.5" cy="60" r="3.6" fill="${K==='student'?F:bc}"/><circle cx="45.5" cy="60" r="3.6" fill="${K==='student'?F:bc}"/>${body}${back}${head}${face}${front}</svg>`};
-const PLZ_BG=`<svg viewBox="0 0 1000 790" preserveAspectRatio="xMidYMid meet" class="plzbg" aria-hidden="true"><defs>
+const PLZ_BG=`<svg viewBox="105 35 790 755" preserveAspectRatio="xMidYMid meet" class="plzbg" aria-hidden="true"><defs>
 <filter id="rsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#6b4a2f" flood-opacity=".22"/></filter>
 <clipPath id="rfl"><polygon points="500.0,350.0 870.0,535.0 500.0,720.0 130.0,535.0"/></clipPath>
 <linearGradient id="rwl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3d983"/><stop offset="1" stop-color="#f8e39c"/></linearGradient>
@@ -1318,13 +1318,13 @@ function plzAddLog(m){PLZ.log.push(m);if(PLZ.log.length>80)PLZ.log.shift();const
  lg.appendChild(d);lg.scrollTop=lg.scrollHeight;if(!m.sys)plzBubble(m.id,m.text)}
 function plzSay(text){text=plzClean(text);if(!text)return;const now=Date.now();if(now-PLZ.last<2000){plzAddLog({sys:1,text:'조금만 천천히 보내 주세요 (2초 간격)'});return}PLZ.last=now;
  const m={id:PLZ.me.id,nick:PLZ.me.nick,char:PLZ.me.char,text};plzAddLog(m);if(PLZ.ch)PLZ.ch.send({type:'broadcast',event:'chat',payload:m});else if(PLZ.demo)plzBotReply(text)}
-const PLZ_FL={cx:50,cy:67.7,hx:37,hy:23.4};
+const PLZ_FL={cx:50,cy:66.2,hx:46.8,hy:24.5};
 function plzFloor(x,y){const dx=(x-PLZ_FL.cx)/PLZ_FL.hx,dy=(y-PLZ_FL.cy)/PLZ_FL.hy,d=Math.abs(dx)+Math.abs(dy),k=d>.9?.9/d:1;return[PLZ_FL.cx+dx*k*PLZ_FL.hx,PLZ_FL.cy+dy*k*PLZ_FL.hy]}
 function plzMove(x,y){[x,y]=plzFloor(x,y);PLZ.me.x=x;PLZ.me.y=y;plzRenderPeople();
  if(PLZ.ch){PLZ.ch.send({type:'broadcast',event:'move',payload:{id:PLZ.me.id,x,y}});clearTimeout(PLZ._tk);PLZ._tk=setTimeout(()=>PLZ.ch&&PLZ.ch.track({nick:PLZ.me.nick,char:PLZ.me.char,x:PLZ.me.x,y:PLZ.me.y}),800)}}
 function plzBotReply(t){const g=PLZ.peers.bot1;if(!g)return;setTimeout(()=>{const r=/주차/.test(t)?'주차는 호스텔 이론 3파트에 정리돼 있어요. 사용승인 5년·1,000㎡ 미만 예외도 꼭 보세요!':/학교|교육/.test(t)?'학교 근처라면 교육환경보호구역 메뉴에서 심의 이력부터 확인해 보세요.':/어디서|처음|시작/.test(t)?'처음이라면 홈의 창업 내비게이터에서 지금 단계를 골라 보세요!':'좋은 질문이에요! 실시간 연결이 열리면 다른 분들이 답해 줄 거예요.';
  plzAddLog({id:'bot1',nick:g.nick,char:g.char,text:r})},900)}
-function plzStartDemo(){PLZ.demo=true;PLZ.peers={bot1:{nick:'숙박왕',char:'boss',x:58,y:62,bot:1}};plzRenderPeople();
+function plzStartDemo(){PLZ.demo=true;PLZ.peers={bot1:{nick:'숙박왕',char:'boss',x:60,y:60,bot:1}};plzRenderPeople();
  plzAddLog({sys:1,text:SB_ON?'연결이 잠시 원활하지 않아 혼자 둘러보기 모드로 열었어요.':'이 화면에서는 실시간 연결이 안 돼서 혼자 둘러보기 모드예요. 여럿이 대화하려면 홈의 「우리끼리 대화방」 배너를 눌러 고마운 숙박왕 사이트로 들어와 주세요.'});setTimeout(()=>plzAddLog({id:'bot1',nick:'숙박왕',char:'boss',text:'어서 오세요! 바닥을 눌러 방 안을 걸어 보고, 아래 칸에 궁금한 걸 적어 보세요.'}),600)}
 function plzLoadSB(){return new Promise((res,rej)=>{if(window.supabase)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
 async function plzConnect(){if(!SB_URL||!SB_KEY||!SB_ON){plzStartDemo();return}
@@ -1343,7 +1343,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pch],[data
  if(b){if(b.dataset.pch){document.querySelectorAll('[data-pch]').forEach(x=>x.classList.toggle('on',x===b));PLZ.saved={...(PLZ.saved||{}),char:b.dataset.pch}}
   else if(b.dataset.pjoin!=null){const nick=plzClean($('#pnick').value).slice(0,12);if(nick.length<2){$('#pmsg').textContent='닉네임을 두 글자 이상 적어 주세요.';return}
    const ch=(document.querySelector('[data-pch].on')||{}).dataset?.pch||'traveler';PLZ.saved={nick,char:ch};try{localStorage.setItem('sbk_plaza_me',JSON.stringify(PLZ.saved))}catch(e){}
-   PLZ.me={id:'u'+Math.random().toString(36).slice(2,10),nick,char:ch,x:38+Math.random()*24,y:74+Math.random()*10};$('#plzw').innerHTML=plazaView();plzRenderPeople();plzConnect()}
+   PLZ.me={id:'u'+Math.random().toString(36).slice(2,10),nick,char:ch,x:36+Math.random()*28,y:73+Math.random()*10};$('#plzw').innerHTML=plazaView();plzRenderPeople();plzConnect()}
   else plzLeave();return}
  const st=e.target.closest('#plzst');if(st&&PLZ.me&&!e.target.closest('.pav')){const r=st.getBoundingClientRect();plzMove((e.clientX-r.left)/r.width*100,(e.clientY-r.top)/r.height*100)}});
 document.addEventListener('submit',e=>{if(e.target.id!=='plzin')return;e.preventDefault();const i=$('#plzmsg');if(PLZ.me){plzSay(i.value);i.value=''}});
