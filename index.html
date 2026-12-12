@@ -1406,14 +1406,14 @@ const vsToday=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 V.stats=()=>top('방문자 수')+'<div class="pad vs" id="vsw"><p class="vsm">불러오는 중…</p></div>';
 async function statsInit(){const w=$('#vsw');if(!w)return;
  if(!SB_ON){w.innerHTML='<p class="vsm">방문자 수는 고마운 숙박왕 사이트(akaopen28-create.github.io/hostel-guide/#stats)에서 볼 수 있어요.</p>';return}
- try{const [a,b]=await Promise.all([VS_RPC('visit_stats'),VS_RPC('visit_total')]);if(!a.ok||!b.ok)throw 0;
+ try{const [a,b]=await Promise.all([VS_RPC('visit_stats'),VS_RPC('visit_total')]);if(!a.ok||!b.ok)throw (a.ok?b:a).status;
   const rows=await a.json(),total=await b.json(),m={};rows.forEach(r=>m[r.day]=+r.n);
   const days=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()+9*3600e3-i*864e5).toISOString().slice(0,10);days.push([d,m[d]||0])}
   const td=days[29][1],yd=days[28][1],wk=days.slice(23).reduce((s,x)=>s+x[1],0),mo=days.reduce((s,x)=>s+x[1],0),mx=Math.max(1,...days.map(x=>x[1]));
   w.innerHTML=`<div class="vsk">${[['오늘',td],['어제',yd],['최근 7일',wk],['최근 30일',mo],['누적',total]].map(k=>`<div><small>${k[0]}</small><b>${(+k[1]).toLocaleString()}</b><span>명</span></div>`).join('')}</div>
   <h3 class="vsh">최근 30일</h3><div class="vsc">${days.map(([d,n])=>`<div class="vsb" title="${d} · ${n}명"><i style="height:${n/mx*100}%"></i><em>${n||''}</em><small>${+d.slice(8)}</small></div>`).join('')}</div>
   <p class="vsm">같은 기기·브라우저는 하루에 한 번만 세요. 한국 시간 자정 기준이에요.</p>`}
- catch(e){w.innerHTML='<p class="vsm">방문자 수를 불러오지 못했어요. Supabase에서 visits-setup.sql을 실행했는지 확인해 주세요.</p>'}}
+ catch(e){const c=typeof e==='number'?e:0;w.innerHTML=`<p class="vsm">방문자 수를 불러오지 못했어요 (코드 ${c||'연결 실패'}).<br>${c===404?'Supabase에 방문자 표가 없거나 사이트에서 보이지 않아요. visits-fix.sql을 실행해 주세요.':c===401||c===403?'사이트가 방문자 표를 읽을 권한이 없어요. visits-fix.sql을 실행해 주세요.':'잠시 후 새로고침해 주세요.'}</p>`}}
 /* ===== 고마운 숙박왕에게 물어보기 (메일 문의) ===== */
 const ASK_MAIL='aka.open28@gmail.com';
 const ASK_TP=['매물·입지','건축물대장·용도변경','소방·방염','교육환경보호구역','주차·정화조','서류·인허가','운영·기타'];
