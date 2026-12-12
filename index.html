@@ -606,6 +606,25 @@ a.banner{text-decoration:none}
 .vsb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}.vsb i{width:100%;background:#1f4fa3;border-radius:3px 3px 0 0;min-height:1px}.vsb:last-child i{background:#f2b705}
 .vsb em{position:absolute;top:-18px;font-style:normal;font-size:11px;color:var(--mute)}.vsb small{position:absolute;bottom:-20px;font-size:10.5px;color:var(--mute)}
 .vsm{margin-top:34px;color:var(--mute);font-size:13.5px}@media (max-width:640px){.vsk{grid-template-columns:repeat(2,1fr)}.vsb em{display:none}}
+.bans .banner.bnq{background:radial-gradient(120% 140% at 100% 0%,#2fb38f 0%,#17775f 55%,#0b4436 100%)!important}
+.bans .banner.bnq::before{background:linear-gradient(90deg,rgba(4,30,24,.72) 0%,rgba(4,30,24,.3) 60%,rgba(4,30,24,.05) 100%)!important}
+.bans .banner.bnq .pen::before{content:none!important}
+.bans .banner.bnq::after{content:"";position:absolute;right:180px;top:50%;transform:translateY(-50%);width:150px;height:130px;opacity:.2;z-index:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.2' stroke-linejoin='round'%3E%3Crect x='3' y='5.5' width='18' height='13' rx='2'/%3E%3Cpath d='M3.5 7l8.5 6 8.5-6'/%3E%3C/svg%3E")}
+@media (max-width:999px){.bans .banner.bnq::after{right:-6px;top:-4px;transform:none}}
+.ask{max-width:860px}.askhd{display:flex;gap:18px;align-items:flex-start;padding:22px;border:1px solid var(--line);border-radius:10px;background:light-dark(#f3faf7,#13221d)}
+.askav{flex:none;width:58px;height:58px;border-radius:50%;background:#17775f;display:grid;place-items:center}.askav svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linejoin:round}
+.askhd h3{margin:4px 0 6px;font-size:21px;font-weight:700;letter-spacing:-.02em}.askhd p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.6}
+.askchk{margin:14px 0 6px;padding:14px 16px;border:1px dashed var(--line-strong);border-radius:8px;display:grid;gap:4px}.askchk b{font-size:14.5px}.askchk span{font-size:13px;color:var(--mute)}
+.askchk div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.askchk div button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}.askchk div button:hover{background:light-dark(#eaf2fd,#16233a)}
+.bdl2{display:block;margin:20px 0 8px;font-weight:700;font-size:14.5px}.bdl2 small{font-weight:500;color:var(--mute)}
+.askc{display:flex;flex-wrap:wrap;gap:6px}.askc button{padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px}.askc button.on{background:#17775f;border-color:#17775f;color:#fff;font-weight:700}
+.ask2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:640px){.ask2{grid-template-columns:1fr}}
+.askf input,.askf textarea{width:100%;padding:12px 14px;border:1px solid var(--line-strong);border-radius:6px;font:inherit;font-size:16px;background:var(--card);color:var(--ink);resize:vertical;line-height:1.6}
+.askmsg{color:#b4432c;font-size:13.5px;min-height:1em;margin:10px 0 0}
+.askgo{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-top:10px;border-radius:6px;background:#17775f;color:#fff;font-weight:700;font-size:16px}.askgo svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.asknote{margin:12px 0 0;font-size:13px;color:var(--mute);line-height:1.65}
+.askalt{margin-top:22px;padding:16px;border-top:1px solid var(--line)}.askalt p{margin:0 0 8px;font-size:13.5px;color:var(--mute)}.askalt div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.askalt b{font-size:17px}
+.askalt button{padding:7px 14px;border:1px solid var(--line-strong);border-radius:4px;font-size:13px;font-weight:600}
 /* end simpler */
 </style>
 </head>
@@ -632,6 +651,7 @@ const save=k=>st.set({ck:'ck2',steps:'road'}[k]||k,S[k]);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)}
 /* ---------- icons ---------- */
 const I={
+mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
 house:'<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M8 20v-5h3v5"/><path d="M13 14h4v3h-4z"/>',
 book:'<path d="M3 5c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v14c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 5.8v14"/>',
 map:'<path d="M4 7l5-2 6 2 5-2v12l-5 2-6-2-5 2z"/><path d="M9 5v12M15 7v12"/><circle cx="12" cy="9" r="2.6"/><path d="M12 11.6v3"/>',
@@ -809,6 +829,7 @@ V.home=()=>{
  <div class="sheet"><div class="tiles">${tiles.map(t=>{const inner=`<span style="color:var(--${t[4]})">${ic(t[2])}</span><b>${t[0]}</b><span>${t[1].replace('\n','<br>')}</span>`;return t[6]?`<a class="tile" style="background:var(--${t[3]});text-decoration:none;color:inherit" href="${t[6]}" target="_blank" rel="noopener">${inner}</a>`:`<button class="tile" style="background:var(--${t[3]})" data-go="${t[5]}">${inner}</button>`}).join('')}</div>
  <div class="bans"><button class="banner" data-go="guide">${ic('clip')}<div style="flex:1"><span class="pen">지금 바로 시작해보세요!</span><b>호스텔 창업, 단계별 가이드</b><small>꼭 필요한 정보만 골라서, 순서대로 안내해 드려요.</small></div><span class="go">바로가기 →</span></button>
  <button class="banner bng" data-go="experts">${ic('hat')}<div style="flex:1"><span class="pen">혼자 하지 않아도 돼요!</span><b>전문가 추천</b><small>건축사·행정사 등 호스텔 창업을 도와줄 분야별 전문가를 소개해요.</small></div><span class="go">바로가기 →</span></button>
+ <button class="banner bnq" data-go="ask">${ic('mail')}<div style="flex:1"><span class="pen">물어볼 곳이 없다면</span><b>고마운 숙박왕에게 물어보기</b><small>막히는 부분을 메일로 보내 주세요. 직접 읽고 답장드려요.</small></div><span class="go">문의하기 →</span></button>
  ${/(^|\.)github\.io$/.test(location.hostname)?'<button class="banner bnp" data-go="plaza">':'<a class="banner bnp" href="https://akaopen28-create.github.io/hostel-guide/#plaza" target="_blank" rel="noopener">'}${ic('people')}<div style="flex:1"><span class="pen">지금 접속한 사람들과 실시간으로!</span><b>우리끼리 대화방</b><small>귀여운 캐릭터를 고르고 아늑한 호스텔 라운지에 모여, 궁금한 걸 말풍선으로 바로 물어봐요.</small></div><span class="go">입장하기 →</span>${/(^|\.)github\.io$/.test(location.hostname)?'</button>':'</a>'}</div></div>
  <div class="duo"><div class="sec"><div class="sh"><h2>업데이트 소식</h2></div><div class="upd">${UPD.slice(0,1).map((u,i)=>`<button class="ur" data-go="${u[3]}"><span class="ud">${u[0]}</span><span class="ut"><b>${esc(u[1])}${i===0?'<i>NEW</i>':''}</b><small>${esc(u[2])}</small></span>${ic('next')}</button>`).join('')}</div></div>
 <div class="sec"><div class="sh"><h2>창업 내비게이터</h2></div><button class="nvcard" data-go="navi"><span class="nvi">${ic('map')}</span><span class="nvt"><b>지금 내 단계, 다음엔 뭘 해야 할까?</b><small>단계와 상황을 고르면 할 일 · 준비물 · 전화할 곳을 알려 드려요.</small></span>${ic('next')}</button></div></div>
@@ -954,7 +975,7 @@ gov:'<path d="M3.5 9.5L12 4l8.5 5.5M5 9.5v8M9.5 9.5v8M14.5 9.5v8M19 9.5v8M3.5 20
 scale:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>',
 chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
 check:'<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2l2.6 2.6 5-5.2"/>',
-chat:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 10.5h8"/>',
+chat:'<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 10.5h8"/>',mail:'<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>',
 pen:'<path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13 7l4 4"/>',
 clip:'<path d="M8.5 5h-2v15.5h11V5h-2"/><rect x="8.5" y="3.5" width="7" height="3" rx="1"/><path d="M9 11.5l2 2 4-4M9 16.5h6"/>',
 stamp:'<path d="M9 13.5c0-2-1.5-3-1.5-5.5a4.5 4.5 0 0 1 9 0c0 2.5-1.5 3.5-1.5 5.5"/><path d="M4.5 14h15v3.5h-15zM6 20.5h12"/>',
@@ -1108,7 +1129,7 @@ const NAV=[['home','home','홈'],['contents','book','콘텐츠'],['guide','sched
 const navOf=v=>({findvideo:'home',callbook:'home',call:'home',stage:'guide',rmimg:'guide',img:'home',info:'contents',expert:'home',bizplan:'home',dc:'home',ck:'home',contents:'contents',read:'contents',part:'contents',guide:'guide',community:'community',my:'my'}[v]||'home');
 const SIDE=[['공부하기',[['home','home','홈'],['contents','book','호스텔 이론'],['guide','sched','창업 로드맵'],['gloss','abc','용어 북 100선'],['exam','quiz','호스텔 문제풀기']]],
 ['현장 · 서류',[['checklist','map','임장 체크리스트'],['findvideo','search','매물 찾는 방법'],['docs','doc','서류 준비'],['callbook','phone','관공서 문의'],['edu','shield','교육환경보호구역'],['experts','hat','전문가 추천'],['https://akaopen28-create.github.io/flame-check/','flame','방염 체크 카메라']]],
-['자료실',[[/(^|\.)github\.io$/.test(location.hostname)?'plaza':'https://akaopen28-create.github.io/hostel-guide/#plaza','people','우리끼리 대화방'],['etc','clip','기타 자료'],['gallery','bmk','이미지로 보는 호스텔'],['https://akaopen28-create.github.io/hostel-law/','law','호스텔 법령집'],['community','people','커뮤니티 · Q&A'],['my','user','마이페이지']]]];
+['자료실',[['ask','mail','숙박왕에게 물어보기'],[/(^|\.)github\.io$/.test(location.hostname)?'plaza':'https://akaopen28-create.github.io/hostel-guide/#plaza','people','우리끼리 대화방'],['etc','clip','기타 자료'],['gallery','bmk','이미지로 보는 호스텔'],['https://akaopen28-create.github.io/hostel-law/','law','호스텔 법령집'],['community','people','커뮤니티 · Q&A'],['my','user','마이페이지']]]];
 const sideOf=v=>({gallery:'etc',img:'etc',findvideo:'etc',callbook:'etc',call:'etc',quiz:'exam',read:'contents',part:'contents',info:'contents',stage:'guide',rmimg:'guide',ck:'checklist',dc:'docs',bizplan:'docs',call:'callbook',expert:'experts',img:'gallery',search:''}[v]??v);
 function renderSide(v){const cur=sideOf(v);const gi=SIDE.findIndex(g=>g[1].some(x=>x[0]===cur));$('#gh').innerHTML=`<div class="ghin"><button class="glogo" data-go="home"><b>고마운 숙박왕</b><small>HOSTEL GUIDE</small></button>
 <nav class="gnav" aria-label="주 메뉴">${SIDE.map((g,i)=>`<div class="gg${gi===i?' on':''}"><button class="gt" aria-haspopup="true">${g[0]}</button><div class="gdrop"><div class="gdin"><p class="eyebrow dk">${['STUDY','FIELD & PAPERS','LIBRARY'][i]}</p><div class="gcols">${g[1].map(x=>x[0].startsWith('http')?`<a class="gi" href="${x[0]}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">${ic(x[1])}<span>${x[2]} ↗</span></a>`:`<button class="gi${cur===x[0]?' on':''}" data-go="${x[0]}">${ic(x[1])}<span>${x[2]}</span></button>`).join('')}</div></div></div></div>`).join('')}</nav>
@@ -1367,6 +1388,38 @@ async function statsInit(){const w=$('#vsw');if(!w)return;
   <h3 class="vsh">최근 30일</h3><div class="vsc">${days.map(([d,n])=>`<div class="vsb" title="${d} · ${n}명"><i style="height:${n/mx*100}%"></i><em>${n||''}</em><small>${+d.slice(8)}</small></div>`).join('')}</div>
   <p class="vsm">같은 기기·브라우저는 하루에 한 번만 세요. 한국 시간 자정 기준이에요.</p>`}
  catch(e){w.innerHTML='<p class="vsm">방문자 수를 불러오지 못했어요. Supabase에서 visits-setup.sql을 실행했는지 확인해 주세요.</p>'}}
+/* ===== 고마운 숙박왕에게 물어보기 (메일 문의) ===== */
+const ASK_MAIL='aka.open28@naver.com';
+const ASK_TP=['매물·입지','건축물대장·용도변경','소방·방염','교육환경보호구역','주차·정화조','서류·인허가','운영·기타'];
+const ASK_ST=['매물 찾는 중','계약 전 검토','계약 완료·공사 전','공사 중','인허가 신청 중','운영 중'];
+let ASK={tp:'',st:''};
+V.ask=()=>top('고마운 숙박왕에게 물어보기')+`<div class="pad ask">
+ <div class="askhd"><div class="askav">${ic('mail')}</div><div><p class="eyebrow dk">ASK 고마운 숙박왕</p><h3>혼자 고민하지 말고 물어보세요</h3><p>호스텔 창업을 준비하다 막히는 부분이 있으면 메일로 편하게 물어보세요. 고마운 숙박왕이 직접 읽고 답장드려요.</p></div></div>
+ <div class="askchk"><b>보내기 전에 확인해 보세요</b><span>비슷한 내용이 이미 앱에 있을 수 있어요</span><div><button data-go="navi">창업 내비게이터</button><button data-go="gloss">호스텔 용어 북</button><button data-go="callbook">관공서 문의 스크립트</button></div></div>
+ <form id="askf" class="askf" novalidate>
+  <p class="bdl2">1. 궁금한 분야</p><div class="askc" data-ak="tp">${ASK_TP.map(t=>`<button type="button" data-akv="${t}">${t}</button>`).join('')}</div>
+  <p class="bdl2">2. 지금 내 단계</p><div class="askc" data-ak="st">${ASK_ST.map(t=>`<button type="button" data-akv="${t}">${t}</button>`).join('')}</div>
+  <div class="ask2"><label><span class="bdl2">3. 이름(닉네임)</span><input id="akn" maxlength="20" placeholder="예: 마포 예비사장" autocomplete="name"></label>
+  <label><span class="bdl2">지역 <small>(선택)</small></span><input id="akr" maxlength="30" placeholder="예: 서울 마포구"></label></div>
+  <label><span class="bdl2">4. 궁금한 내용</span><textarea id="akq" rows="8" maxlength="3000" placeholder="상황을 자세히 적을수록 정확하게 답할 수 있어요.&#10;예) 상업지역 3층 사무소(약 25평)를 호스텔로 바꾸려고 해요. 건축물대장상 근린생활시설인데, 직통계단이 하나라 괜찮은지 궁금해요."></textarea></label>
+  <p class="askmsg" id="akm"></p>
+  <button class="askgo">${ic('mail')}메일로 보내기</button>
+  <p class="asknote">버튼을 누르면 휴대폰·컴퓨터의 메일 앱이 내용이 채워진 채로 열려요. 메일 앱에서 <b>보내기</b>를 눌러야 전달돼요.<br>건축물대장·도면 사진이 있으면 메일 앱에서 첨부해 주세요. 주민번호·계좌번호 같은 개인정보는 적지 마세요.</p>
+ </form>
+ <div class="askalt"><p>메일 앱이 열리지 않나요? 주소를 복사해서 직접 보내 주세요.</p><div><b>${ASK_MAIL}</b><button data-akcopy>주소 복사</button></div></div>
+</div>`;
+function askBody(){const n=$('#akn').value.trim(),r=$('#akr').value.trim(),q=$('#akq').value.trim();
+ return `[고마운 숙박왕에게 물어보기]\n\n· 이름: ${n}\n· 지역: ${r||'-'}\n· 궁금한 분야: ${ASK.tp||'-'}\n· 지금 단계: ${ASK.st||'-'}\n\n· 궁금한 내용:\n${q}\n\n----\n호스텔 창업의 모든것 사이트에서 보냈어요.`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-akv],[data-akcopy]');if(!b)return;
+ if(b.dataset.akv){const g=b.parentElement,k=g.dataset.ak;const on=!b.classList.contains('on');g.querySelectorAll('button').forEach(x=>x.classList.remove('on'));if(on)b.classList.add('on');ASK[k]=on?b.dataset.akv:''}
+ else{const done=()=>toast('메일 주소를 복사했어요');if(navigator.clipboard)navigator.clipboard.writeText(ASK_MAIL).then(done,()=>toast(ASK_MAIL));else toast(ASK_MAIL)}});
+document.addEventListener('submit',e=>{if(e.target.id!=='askf')return;e.preventDefault();const m=$('#akm');
+ if($('#akn').value.trim().length<1){m.textContent='이름(닉네임)을 적어 주세요.';return}
+ if($('#akq').value.trim().length<10){m.textContent='궁금한 내용을 조금 더 자세히(10자 이상) 적어 주세요.';return}
+ m.textContent='';const subj=`[숙박왕 문의] ${ASK.tp||'호스텔 창업'} · ${$('#akn').value.trim()}`;
+ const url=`mailto:${ASK_MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(askBody())}`;
+ const a=document.createElement('a');a.href=url;a.target='_top';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+ m.innerHTML='<span style="color:#1f7a4a">메일 앱이 열렸다면 그곳에서 <b>보내기</b>를 눌러 주세요.</span>'});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
