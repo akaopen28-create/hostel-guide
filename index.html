@@ -664,6 +664,7 @@ a.banner{text-decoration:none}
 .tknote{padding:20px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line-strong);border-radius:10px;margin:10px 0 0}.tknote a{color:#1f4fa3;font-weight:700}
 .tkmore{display:block;margin:16px auto 0;padding:9px 22px;border:1px solid var(--line-strong);border-radius:999px;font-size:14px;font-weight:600}
 @media (max-width:640px){.tkfh input{flex:1}.tkcats{width:100%}}
+.vslock{max-width:360px;margin:20px auto;text-align:center;display:grid;gap:10px}.vslock .askav{margin:0 auto;background:#f2efe8;font-size:26px}.vslock h3{margin:4px 0 0;font-size:20px;font-weight:700}.vslock p{margin:0;color:var(--mute);font-size:14px}.vslock input[type=password]{min-height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:16px;background:var(--card);color:var(--ink)}.vsrem{font-size:13px;color:var(--mute);display:flex;gap:6px;justify-content:center;align-items:center}.vserr{color:#b4432c!important;margin:0!important}.vsout{margin-left:6px;text-decoration:underline;font-size:12.5px;color:var(--mute)}
 /* end simpler */
 </style>
 </head>
@@ -1424,16 +1425,24 @@ const VS_RPC=(fn)=>fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{a
 const vsToday=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 (function(){if(!SB_ON||!SB_URL||!SB_KEY)return;try{if(localStorage.getItem('sbk_visit')===vsToday())return;localStorage.setItem('sbk_visit',vsToday())}catch(e){}VS_RPC('visit_hit').catch(()=>{})})();
 V.stats=()=>top('방문자 수')+'<div class="pad vs" id="vsw"><p class="vsm">불러오는 중…</p></div>';
-async function statsInit(){const w=$('#vsw');if(!w)return;
- if(!SB_ON){w.innerHTML='<p class="vsm">방문자 수는 고마운 숙박왕 사이트(akaopen28-create.github.io/hostel-guide/#stats)에서 볼 수 있어요.</p>';return}
- try{const [a,b]=await Promise.all([VS_RPC('visit_stats'),VS_RPC('visit_total')]);if(!a.ok||!b.ok)throw (a.ok?b:a).status;
-  const rows=await a.json(),total=await b.json(),m={};rows.forEach(r=>m[r.day]=+r.n);
+function vsLock(msg){const w=$('#vsw');if(!w)return;w.innerHTML=`<form class="vslock" id="vsf"><div class="askav vsic">🔒</div><h3>관리자 전용</h3><p>방문자 수는 고마운 숙박왕만 볼 수 있어요.</p><input type="password" id="vsp" placeholder="관리자 비밀번호" autocomplete="current-password"><label class="vsrem"><input type="checkbox" id="vsr" checked> 이 기기에서 기억하기</label><button class="askgo">확인</button><p class="vsm vserr">${msg||''}</p></form>`}
+async function vsShow(code,remember){const w=$('#vsw');
+ try{const r=await fetch(`${SB_URL}/rest/v1/rpc/visit_report`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});if(!r.ok)throw r.status;const j=await r.json();
+  if(!j.ok){try{localStorage.removeItem('sbk_admin')}catch(_){}vsLock(code?'비밀번호가 맞지 않아요.':'');return}
+  try{remember?localStorage.setItem('sbk_admin',code):localStorage.removeItem('sbk_admin')}catch(_){}
+  const m={};(j.rows||[]).forEach(x=>m[x.day]=+x.n);const total=+j.total;
   const days=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()+9*3600e3-i*864e5).toISOString().slice(0,10);days.push([d,m[d]||0])}
   const td=days[29][1],yd=days[28][1],wk=days.slice(23).reduce((s,x)=>s+x[1],0),mo=days.reduce((s,x)=>s+x[1],0),mx=Math.max(1,...days.map(x=>x[1]));
   w.innerHTML=`<div class="vsk">${[['오늘',td],['어제',yd],['최근 7일',wk],['최근 30일',mo],['누적',total]].map(k=>`<div><small>${k[0]}</small><b>${(+k[1]).toLocaleString()}</b><span>명</span></div>`).join('')}</div>
   <h3 class="vsh">최근 30일</h3><div class="vsc">${days.map(([d,n])=>`<div class="vsb" title="${d} · ${n}명"><i style="height:${n/mx*100}%"></i><em>${n||''}</em><small>${+d.slice(8)}</small></div>`).join('')}</div>
-  <p class="vsm">같은 기기·브라우저는 하루에 한 번만 세요. 한국 시간 자정 기준이에요.</p>`}
- catch(e){const c=typeof e==='number'?e:0;w.innerHTML=`<p class="vsm">방문자 수를 불러오지 못했어요 (코드 ${c||'연결 실패'}).<br>${c===404?'Supabase에 방문자 표가 없거나 사이트에서 보이지 않아요. visits-fix.sql을 실행해 주세요.':c===401||c===403?'사이트가 방문자 표를 읽을 권한이 없어요. visits-fix.sql을 실행해 주세요.':'잠시 후 새로고침해 주세요.'}</p>`}}
+  <p class="vsm">같은 기기·브라우저는 하루에 한 번만 세요. 한국 시간 자정 기준이에요. <button class="vsout" data-vsout>이 기기에서 잠그기</button></p>`}
+ catch(e){w.innerHTML=`<p class="vsm">방문자 수를 불러오지 못했어요 (코드 ${typeof e==='number'?e:'연결 실패'}). 잠시 후 새로고침해 주세요.</p>`}}
+async function statsInit(){const w=$('#vsw');if(!w)return;
+ if(!SB_ON){w.innerHTML='<p class="vsm">방문자 수는 고마운 숙박왕 사이트에서만 볼 수 있어요.</p>';return}
+ let c='';try{c=localStorage.getItem('sbk_admin')||''}catch(_){}
+ if(c){await vsShow(c,true)}else vsLock()}
+document.addEventListener('submit',e=>{if(e.target.id!=='vsf')return;e.preventDefault();const c=$('#vsp').value;if(!c)return;vsShow(c,$('#vsr').checked)});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-vsout]'))return;try{localStorage.removeItem('sbk_admin')}catch(_){}vsLock('잠갔어요.')});
 /* ===== 고마운 숙박왕에게 물어보기 (메일 문의) ===== */
 const ASK_MAIL='aka.open28@gmail.com';
 const ASK_TP=['매물·입지','건축물대장·용도변경','소방·방염','교육환경보호구역','주차·정화조','서류·인허가','운영·기타'];
