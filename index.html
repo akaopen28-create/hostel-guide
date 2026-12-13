@@ -644,6 +644,26 @@ a.banner{text-decoration:none}
 @media (min-width:1000px){.navi{grid-template-areas:"a o" "b o";grid-template-rows:auto 1fr;align-items:start}.navi .nva{grid-area:a}.navi .nvb{grid-area:b;border-top:0;padding-top:0}.navi .nvout{grid-area:o;align-self:stretch}}
 .nvb .nvwarn{margin:14px 0 0}
 .askf{position:relative}.askgo:disabled{opacity:.6}.askdone{text-align:center;padding:30px 10px}.askdone .askav{margin:0 auto 14px}.askdone h3{margin:0 0 8px;font-size:22px;font-weight:700}.askdone p{color:var(--mute);font-size:14.5px;line-height:1.7;margin:0 0 18px}.askdone .askgo{max-width:240px;margin:0 auto}
+.ptabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}.ptabs button{padding:12px 16px;font-size:15px;font-weight:600;color:var(--mute);border-bottom:2.5px solid transparent;margin-bottom:-1px}.ptabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.tk{max-width:760px;margin:0 auto}
+.tkf{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}.tkfh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tkfh svg{width:36px;height:auto;flex:none}
+.tkfh input{width:130px;min-height:40px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.tkcats,.tkfil{display:flex;gap:6px;flex-wrap:wrap}.tkcats button{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px}.tkcats button.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}
+.tkf textarea{display:block;width:100%;margin-top:10px;padding:12px;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:16px;line-height:1.6;background:var(--bg);color:var(--ink);resize:vertical}
+.tkfb{display:flex;align-items:center;gap:10px;margin-top:10px}.tkpick{padding:8px 12px;border:1px dashed var(--line-strong);border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer}.tkpick small{font-weight:400;color:var(--mute)}
+.tkprev{position:relative;display:inline-flex}.tkprev img{width:48px;height:48px;object-fit:cover;border-radius:6px}.tkprev button{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#111;color:#fff;font-size:13px;line-height:1}
+.tkcnt{margin-left:auto;font-size:12px;color:var(--mute)}.tkgo{min-height:42px;padding:0 20px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700}
+.tkerr{color:#b4432c;font-size:13px;min-height:1em;margin:6px 0 0}
+.tkfil{margin:22px 0 12px}.tkfil button{padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-size:13.5px}.tkfil button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tklist{display:grid;gap:12px}.tkp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.tkph{display:flex;align-items:center;gap:10px}.tkph svg{width:34px;height:auto;flex:none}.tkph div{display:grid;flex:1}.tkph b{font-size:14.5px}.tkph small{font-size:12px;color:var(--mute)}
+.tkt{padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--c);border:1.5px solid var(--c);white-space:nowrap}
+.tkp>p{margin:10px 0 0;font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}.tkimg{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:10px;margin-top:10px}
+.tkpf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap}.tklike{padding:5px 14px;border:1.5px solid #e5484d;color:#e5484d;border-radius:999px;font-size:13px;font-weight:700}.tklike.on{background:#e5484d;color:#fff}
+.tkadm{display:flex;gap:6px;align-items:center}.tkadm button{font-size:12px;color:var(--mute);text-decoration:underline}.tkadm input{width:120px;padding:4px 8px;border:1px solid var(--line-strong);border-radius:4px;font-size:12.5px;background:var(--bg);color:var(--ink)}.tkadm .tkdel{text-decoration:none;background:#b4432c;color:#fff;padding:4px 10px;border-radius:4px}
+.tknote{padding:20px;text-align:center;color:var(--mute);font-size:14px;border:1px dashed var(--line-strong);border-radius:10px;margin:10px 0 0}.tknote a{color:#1f4fa3;font-weight:700}
+.tkmore{display:block;margin:16px auto 0;padding:9px 22px;border:1px solid var(--line-strong);border-radius:999px;font-size:14px;font-weight:600}
+@media (max-width:640px){.tkfh input{flex:1}.tkcats{width:100%}}
 /* end simpler */
 </style>
 </head>
@@ -1238,7 +1258,7 @@ function paperHTML(){const st=EXST.find(x=>x[0]===EX.stage)[1];const done=Object
 function exStats(){const pool=BANK.filter(b=>EX.stage==='all'||b.p===EX.stage);const seen=pool.filter(b=>EXS.seen[b.id]).length;const rate=EXS.solved?Math.round(EXS.correct/EXS.solved*100):0;
  return `지금까지 <b>${EXS.solved}문제</b> 풀었고 정답률 <b>${rate}%</b>예요 · 이 단계 문제 ${pool.length}개 중 ${seen}개가 나왔어요`}
 V.navi=()=>top('호스텔 창업 내비게이터')+`<div class="pad"><p class="lead">지금 단계와 상황을 고르면, 다음에 할 일과 준비할 것을 알려 드려요.</p><div id="naviw">${naviHTML()}</div></div>`;
-V.plaza=()=>top('우리끼리 대화방')+`<div class="pad plz"><div id="plzw"></div></div>`;
+V.plaza=a=>top('우리끼리 대화방')+`<div class="pad plz"><div class="ptabs"><button data-go="plaza" class="${a==='wall'?'':'on'}">💬 실시간 대화</button><button data-go="plaza-wall" class="${a==='wall'?'on':''}">📝 끄적끄적 담벼락</button></div>${a==='wall'?'<section class="tk" id="tkw"></section>':'<div id="plzw"></div>'}</div>`;
 V.etc=()=>top('기타 자료')+`<div class="pad"><p class="lead">현장에서 바로 써먹는 자료를 모았어요.</p><div class="etcg">
  <button class="etc e1" data-go="findvideo"><span class="ek">▶ 영상 · 약 3분 40초</span><b>호스텔 매물 찾는 방법</b><small>네이버부동산부터 건축물대장까지, 순서대로 따라 해요.</small><span class="eg">바로가기 →</span></button>
  <button class="etc e3" data-go="gallery"><span class="ek">이미지 6장 · 저장 가능</span><b>이미지로 보는 호스텔</b><small>호스텔 창업에 필요한 내용을 한 장씩 그림으로 정리했어요.</small><span class="eg">바로가기 →</span></button>
@@ -1455,12 +1475,59 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='askf')return;e.pr
   const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;
   $('#askf').innerHTML=`<div class="askdone"><div class="askav">${ic('mail')}</div><h3>문의를 보냈어요!</h3><p>고마운 숙박왕이 읽고 <b>${esc(em)}</b>(으)로 답장드릴게요.<br>답장이 스팸함에 들어갈 수 있으니 함께 확인해 주세요.</p><button type="button" class="askgo" data-go="home">홈으로</button></div>`;window.scrollTo({top:$('#askf').getBoundingClientRect().top+scrollY-90,behavior:'smooth'})}
  catch(err){btn.disabled=false;m.innerHTML='보내지 못했어요. 잠시 후 다시 눌러 주시거나, 아래 주소로 직접 메일을 보내 주세요.'}});
+/* ===== 끄적끄적 담벼락 (우리끼리 대화방) ===== */
+const TK_CAT=[['하고 싶은 말','#1f4fa3'],['자랑','#c2452a'],['끄적끄적','#1f9a8a'],['질문','#7a5af0']];
+let TK={rows:null,err:'',cat:'전체',show:10,wcat:'끄적끄적',photo:null,busy:false};
+const tkLive=()=>!!(SB_URL&&SB_KEY&&SB_ON);
+const tkH=(x={})=>({apikey:SB_KEY,'Content-Type':'application/json',...x});
+const tkLiked=()=>{try{return JSON.parse(localStorage.getItem('sbk_talk_like')||'[]')}catch(e){return[]}};
+const tkDate=s=>{const d=new Date(s),m=(Date.now()-d)/6e4;if(m<1)return'방금';if(m<60)return Math.floor(m)+'분 전';if(m<1440)return Math.floor(m/60)+'시간 전';return `${d.getMonth()+1}.${d.getDate()}`};
+const tkClean=t=>{t=String(t).replace(/https?:\/\/\S+|www\.\S+/gi,'');PLZ_BAD.forEach(w=>{t=t.split(w).join('*'.repeat(w.length))});return t.trim()};
+const tkTag=c=>{const k=TK_CAT.find(x=>x[0]===c)||TK_CAT[2];return `<span class="tkt" style="--c:${k[1]}">${k[0]}</span>`};
+async function tkLoad(){TK.err='';try{const r=await fetch(`${SB_URL}/rest/v1/talk_posts?select=id,created_at,cat,nick,ch,body,photo,likes&order=created_at.desc&limit=100`,{headers:tkH()});if(!r.ok)throw r.status;TK.rows=await r.json()}
+ catch(e){TK.rows=TK.rows||[];TK.err=typeof e==='number'?`담벼락을 불러오지 못했어요 (코드 ${e}). ${e===404?'Supabase에서 talk-setup.sql을 실행했는지 확인해 주세요.':e===401||e===403?'사이트가 담벼락을 읽을 권한이 없어요. talk-setup.sql을 다시 실행해 주세요.':''}`:'담벼락에 연결하지 못했어요. 잠시 후 새로고침해 주세요.'}}
+function tkView(){const sv=PLZ.saved||{},ch=sv.char||'traveler';
+ if(!tkLive())return `<p class="tknote">끄적끄적 담벼락은 <a href="https://akaopen28-create.github.io/hostel-guide/#plaza-wall" target="_blank" rel="noopener">고마운 숙박왕 사이트</a>에서 쓰고 볼 수 있어요.</p>`;
+ const form=`<form class="tkf" id="tkf"><div class="tkfh">${plzAv(ch,40)}<input id="tkn" maxlength="12" value="${esc(sv.nick||'')}" placeholder="닉네임" autocomplete="off"><div class="tkcats">${TK_CAT.map(c=>`<button type="button" data-tkwc="${c[0]}" class="${TK.wcat===c[0]?'on':''}" style="--c:${c[1]}">${c[0]}</button>`).join('')}</div></div>
+ <textarea id="tkb" rows="3" maxlength="500" placeholder="오늘 하고 싶은 말, 자랑하고 싶은 일, 아무 생각이나 끄적여 보세요."></textarea>
+ <div class="tkfb"><label class="tkpick">📷 사진 <small>(선택)</small><input type="file" id="tkfile" accept="image/*" hidden></label><span class="tkprev" id="tkprev">${TK.photo?`<img src="${TK.photo}" alt=""><button type="button" data-tkrm aria-label="사진 빼기">×</button>`:''}</span><span class="tkcnt" id="tkcnt">0/500</span><button class="tkgo">남기기</button></div><p class="tkerr" id="tkerr"></p></form>`;
+ if(TK.rows===null)return form+'<p class="tknote">불러오는 중…</p>';
+ const L=TK.rows.filter(r=>TK.cat==='전체'||r.cat===TK.cat),lk=tkLiked();
+ return form+`<div class="tkfil">${['전체',...TK_CAT.map(c=>c[0])].map(c=>`<button data-tkcat="${c}" class="${TK.cat===c?'on':''}">${c}</button>`).join('')}</div>${TK.err?`<p class="tknote">${TK.err}</p>`:''}
+ <div class="tklist">${L.slice(0,TK.show).map(r=>`<article class="tkp"><div class="tkph">${plzAv(r.ch,38)}<div><b>${esc(r.nick)}</b><small>${tkDate(r.created_at)}</small></div>${tkTag(r.cat)}</div><p>${esc(r.body).replace(/\n/g,'<br>')}</p>${r.photo?`<img class="tkimg" src="${r.photo}" alt="" loading="lazy">`:''}<div class="tkpf"><button class="tklike${lk.includes(r.id)?' on':''}" data-tklike="${r.id}">♥ <span>${r.likes}</span></button><span class="tkadm"><button data-tkadm="${r.id}">관리</button></span></div></article>`).join('')}</div>
+ ${!TK.err&&!L.length?`<p class="tknote">아직 ${TK.cat==='전체'?'':TK.cat+' '}글이 없어요. 첫 글을 남겨 주세요!</p>`:''}${L.length>TK.show?'<button class="tkmore" data-tkmore>더 보기</button>':''}`}
+function tkPaint(){const w=$('#tkw');if(!w)return;const keep=$('#tkb')?$('#tkb').value:'';w.innerHTML=tkView();if(keep&&$('#tkb')){$('#tkb').value=keep;tkCount()}}
+function tkCount(){const b=$('#tkb'),c=$('#tkcnt');if(b&&c)c.textContent=b.value.length+'/500'}
+async function tkInit(){TK.show=10;TK.photo=null;tkPaint();if(!tkLive())return;await tkLoad();tkPaint()}
+function tkImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,1080/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>380000&&q>.35){q-=.1;d=c.toDataURL('image/jpeg',q)}res(d)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+document.addEventListener('input',e=>{if(e.target.id==='tkb')tkCount()});
+document.addEventListener('change',async e=>{if(e.target.id!=='tkfile')return;const f=e.target.files[0];e.target.value='';if(!f)return;try{TK.photo=await tkImg(f);const p=$('#tkprev');if(p)p.innerHTML=`<img src="${TK.photo}" alt=""><button type="button" data-tkrm aria-label="사진 빼기">×</button>`}catch(err){toast('이 사진은 열 수 없어요')}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tkwc],[data-tkcat],[data-tkmore],[data-tkrm],[data-tklike],[data-tkadm],[data-tkdel]');if(!b)return;const d=b.dataset;
+ if(d.tkwc){TK.wcat=d.tkwc;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
+ else if(d.tkcat){TK.cat=d.tkcat;TK.show=10;tkPaint()}
+ else if(d.tkmore!=null){TK.show+=10;tkPaint()}
+ else if(d.tkrm!=null){TK.photo=null;$('#tkprev').innerHTML=''}
+ else if(d.tklike){const id=+d.tklike,L=tkLiked();if(L.includes(id)){toast('이미 좋아요를 눌렀어요');return}
+  try{const r=await fetch(`${SB_URL}/rest/v1/rpc/talk_like`,{method:'POST',headers:tkH(),body:JSON.stringify({p_id:id})});if(!r.ok)throw 0;const n=await r.json();L.push(id);try{localStorage.setItem('sbk_talk_like',JSON.stringify(L))}catch(_){}b.classList.add('on');b.querySelector('span').textContent=n;const row=TK.rows.find(x=>x.id===id);if(row)row.likes=n}catch(err){toast('잠시 후 다시 눌러 주세요')}}
+ else if(d.tkadm){const box=b.parentElement;if(box.querySelector('input'))return;box.insertAdjacentHTML('beforeend',`<input type="password" placeholder="관리자 비밀번호"><button class="tkdel" data-tkdel="${d.tkadm}">삭제</button>`)}
+ else if(d.tkdel){const code=b.previousElementSibling.value;if(!code)return;try{const r=await fetch(`${SB_URL}/rest/v1/rpc/talk_delete`,{method:'POST',headers:tkH(),body:JSON.stringify({p_id:+d.tkdel,p_code:code})});if(!(r.ok&&(await r.json())===true)){toast('비밀번호가 맞지 않아요');return}toast('삭제했어요');await tkLoad();tkPaint()}catch(err){toast('삭제하지 못했어요')}}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='tkf')return;e.preventDefault();if(TK.busy)return;const er=$('#tkerr');
+ const nick=plzClean($('#tkn').value).slice(0,12),raw=$('#tkb').value;
+ if(nick.length<2){er.textContent='닉네임을 두 글자 이상 적어 주세요.';return}
+ if(/https?:\/\/|www\./i.test(raw)){er.textContent='링크는 올릴 수 없어요.';return}
+ const body=tkClean(raw).slice(0,500);if(body.length<2){er.textContent='글을 두 글자 이상 적어 주세요.';return}
+ const ch=(PLZ.saved&&PLZ.saved.char)||'traveler';TK.busy=true;er.textContent='올리는 중…';
+ try{const r=await fetch(`${SB_URL}/rest/v1/talk_posts`,{method:'POST',headers:tkH({Prefer:'return=minimal'}),body:JSON.stringify({cat:TK.wcat,nick,ch,body,photo:TK.photo})});
+  if(!r.ok){const t=await r.text();throw new Error(/too_fast/.test(t)?'30초 뒤에 다시 남겨 주세요.':r.status===404?'담벼락이 아직 준비되지 않았어요 (코드 404).':`올리지 못했어요 (코드 ${r.status}). 잠시 후 다시 시도해 주세요.`)}
+  PLZ.saved={...(PLZ.saved||{}),nick};try{localStorage.setItem('sbk_plaza_me',JSON.stringify(PLZ.saved))}catch(_){}
+  TK.photo=null;$('#tkb').value='';toast('글을 남겼어요!');TK.cat='전체';await tkLoad();tkPaint()}catch(err){er.textContent=err.message}finally{TK.busy=false}});
 function render(){const h=(location.hash||'#home').slice(1);let [v,...rest]=h.split('-');const arg=rest.join('-');
  if(v!=='read'&&!V[v])v='home';
  let focus=null;if(v==='read'){const pt=partOf(arg);focus=arg;$('#view').innerHTML=`<div class="view">${V.part(pt?pt.id:'',arg)}</div>`}else $('#view').innerHTML=`<div class="view">${V[v](arg)}</div>`;
  renderSide(v);
  const n=navOf(v);$('#nav').innerHTML=NAV.map(x=>`<button data-go="${x[0]}" class="${n===x[0]?'on':''}" aria-label="${x[2]}">${ic(x[1])}${x[2]}</button>`).join('');
- if(v==='plaza')plazaInit();else if(PLZ.me)plzLeave();
+ if(v==='plaza'&&arg!=='wall')plazaInit();else if(PLZ.me)plzLeave();
+ if(v==='plaza'&&arg==='wall')tkInit();
  if(v==='stats')statsInit();
  if(v==='gloss'){renderGloss();$('#gsearch').addEventListener('input',e=>{gq=e.target.value;renderGloss()})}
  if(v==='search'){renderSearch();const i=$('#ssearch');i.addEventListener('input',e=>{sq=e.target.value;renderSearch()});if(!sq)i.focus()}
