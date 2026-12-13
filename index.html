@@ -16,7 +16,7 @@ if(!window.claude){window.claude={use:async n=>n==='downloads'?{save:async({file
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-H96RZ08C8R"></script>
 <script>/* 구글 애널리틱스: 메뉴 이동(#guide 등)마다 페이지뷰를 보냄 */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H96RZ08C8R',{send_page_view:false});
-window.gaPV=function(v,arg){var path='/hostel-guide/'+(v==='home'?'':v+(arg?'/'+arg:''));if(window.__gaLast===path)return;window.__gaLast=path;gtag('event','page_view',{page_location:location.origin+path,page_path:path,page_title:document.title})};</script>
+window.gaPV=function(v,arg){if(!window.__gaLast&&v==='home'){window.__gaLast='/hostel-guide/';return}var path='/hostel-guide/'+(v==='home'?'':v+(arg?'/'+arg:''));if(window.__gaLast===path)return;window.__gaLast=path;gtag('event','page_view',{page_location:location.origin+path,page_path:path,page_title:document.title})};</script>
 <title>고마운 숙박왕 호스텔 창업의 모든것</title>
 <meta name="description" content="호스텔 창업 이론부터 임장, 서류, 인허가까지 초보자를 위한 단계별 가이드">
 <meta property="og:type" content="website">
