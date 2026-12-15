@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>출근길 10분, 귀로 듣는 호스텔 창업</title>
+  <style>
+    :root {
+      --bg: #FAF7F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EDE3;
+      --text: #1B2A4A;
+      --text-muted: #5C677D;
+      --accent: #E67E22;
+      --accent-hover: #D35400;
+      --border: rgba(27, 42, 74, 0.08);
+      --shadow: 0 10px 30px rgba(27, 42, 74, 0.08);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121722;
+        --surface: #1B2232;
+        --surface-soft: #252E42;
+        --text: #F4F6FA;
+        --text-muted: #9AA6BD;
+        --accent: #F39C12;
+        --accent-hover: #E67E22;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 18px calc(40px + env(safe-area-inset-bottom));
+    }
+    .player-card {
+      background: var(--surface);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .cover-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1B2A4A;
+      overflow: hidden;
+    }
+    .cover-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .body {
+      padding: 22px 20px 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(230, 126, 34, 0.14);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .seek-wrap {
+      margin-bottom: 18px;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--surface);
+      box-shadow: 0 2px 8px rgba(230, 126, 34, 0.4);
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 8px;
+    }
+    .btn-sec {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+    .btn-sec:active { transform: scale(0.96); }
+    .btn-play {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(230, 126, 34, 0.35);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn-play:hover { background: var(--accent-hover); }
+    .btn-play:active { transform: scale(0.95); }
+    .speed-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .speed-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--text);
+      color: var(--surface);
+      border-color: var(--text);
+    }
+    .notes-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+    .notes-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .num {
+      flex: 0 0 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .steps strong {
+      color: var(--text);
+    }
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    @media (min-width: 640px) {
+      .wrap { padding-top: 32px; }
+      .body { padding: 26px 28px 28px; }
+      h1 { font-size: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="player-card">
+      <div class="cover-box">
+        <img src="cover.jpg" alt="출근길 10분, 귀로 듣는 호스텔 창업" />
+      </div>
+      <div class="body">
+        <div class="badge">🎧 고마운 숙박왕 오디오 가이드 · CH 01</div>
+        <h1>호스텔 창업, 전체 과정은 어떻게 진행될까?</h1>
+        <p class="subtitle">지우 &amp; 숙박왕의 1일 1학습 라디오 · 가이드북 p.30~33 핵심 정리</p>
+
+        <audio id="audio" src="ch01.mp3" preload="metadata"></audio>
+
+        <div class="seek-wrap">
+          <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="재생 위치" />
+          <div class="time-row">
+            <span id="cur">00:00</span>
+            <span id="dur">07:10</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-sec" id="back15" type="button">↺ 15초</button>
+          <button class="btn-play" id="playBtn" type="button" aria-label="재생/일시정지">
+            <svg id="playIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+            <svg id="pauseIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+          </button>
+          <button class="btn-sec" id="fwd15" type="button">15초 ↻</button>
+        </div>
+
+        <div class="speed-row">
+          <button class="speed-btn active" data-rate="1">1.0x</button>
+          <button class="speed-btn" data-rate="1.2">1.2x</button>
+          <button class="speed-btn" data-rate="1.5">1.5x</button>
+          <button class="speed-btn" data-rate="2">2.0x</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes-card">
+      <div class="notes-title">📌 함께 들을 핵심 8단계</div>
+      <ol class="steps">
+        <li><span class="num">1</span><div><strong>호스텔 가능 여부 (계약 전 필수)</strong> — 지구단위계획·교육환경보호구역·용도지역 확인</div></li>
+        <li><span class="num">2</span><div><strong>현장 확인 (계약 전 필수)</strong> — 건축물대장 일치 여부, 위반건축물, 소방·피난 기준</div></li>
+        <li><span class="num">3</span><div><strong>사업계획승인 신청</strong> — 관할 지자체 관광과에 11가지 서류 제출</div></li>
+        <li><span class="num">4</span><div><strong>사업계획승인 완료</strong> — 최종 영업 허가 전 첫 관문 통과</div></li>
+        <li><span class="num">5</span><div><strong>용도변경 진행</strong> — 건축과 허가 후 소방·방화·인테리어 공사</div></li>
+        <li><span class="num">6</span><div><strong>용도변경 사용승인</strong> — 방화자재 납품확인서·소방 완공검사증명서 제출</div></li>
+        <li><span class="num">7</span><div><strong>관광숙박업 등록 및 영업신고</strong> — 시설·서류 최종 점검 후 등록</div></li>
+        <li><span class="num">8</span><div><strong>사업자등록증 발급</strong> — 세무서 또는 홈택스 발급으로 행정 준비 완료</div></li>
+      </ol>
+    </div>
+
+    <div class="footer-note">고마운 숙박왕 · 출근길 10분, 귀로 듣는 호스텔 창업</div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const seek = document.getElementById('seek');
+    const cur = document.getElementById('cur');
+    const dur = document.getElementById('dur');
+    const back15 = document.getElementById('back15');
+    const fwd15 = document.getElementById('fwd15');
+    const speedBtns = document.querySelectorAll('.speed-btn');
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function syncBtn() {
+      const playing = !audio.paused && !audio.ended;
+      playIcon.style.display = playing ? 'none' : 'block';
+      pauseIcon.style.display = playing ? 'block' : 'none';
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+      dur.textContent = fmt(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        seek.value = (audio.currentTime / audio.duration) * 100;
+      }
+      cur.textContent = fmt(audio.currentTime);
+    });
+
+    audio.addEventListener('play', syncBtn);
+    audio.addEventListener('pause', syncBtn);
+    audio.addEventListener('ended', syncBtn);
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    });
+
+    back15.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 15);
+    });
+
+    fwd15.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 15);
+    });
+
+    seek.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (seek.value / 100) * audio.duration;
+      }
+    });
+
+    speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate);
+        audio.playbackRate = rate;
+        speedBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
