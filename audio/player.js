@@ -1,5 +1,6 @@
 {
-  const EPS = window.EPISODES || [];
+  const dayNo = e => parseInt((e.id.match(/\d+/) || [0])[0], 10);
+  const EPS = (window.EPISODES || []).slice().sort((a, b) => dayNo(b) - dayNo(a)); // 최신 DAY가 맨 위
   const base = new URL('./', document.currentScript.src).href; // .../audio/
   const $ = id => document.getElementById(id);
   const audio = $('audio'), seek = $('seek'), cur = $('cur'), dur = $('dur');
@@ -17,7 +18,6 @@
 
   let idx = EPS.findIndex(e => e.id === document.body.dataset.ep);
   if (idx < 0) idx = EPS.findIndex(e => e.id === location.hash.slice(1));
-  if (idx < 0) idx = EPS.findIndex(e => e.id === store.get('last'));
   if (idx < 0) idx = 0;
   let rate = parseFloat(store.get('rate')) || 1;
   let lastSave = 0;
@@ -117,7 +117,7 @@
     const ep = EPS[idx];
     store.set('done:' + ep.id, '1');
     store.set('pos:' + ep.id, 0);
-    if (idx < EPS.length - 1) load(idx + 1, true);
+    if (idx > 0) load(idx - 1, true); // 다음 DAY(바로 위 회차)로 이어 듣기
     else { syncBtn(); renderList(); }
   });
 
@@ -152,8 +152,8 @@
   if ('mediaSession' in navigator) {
     const ms = navigator.mediaSession;
     const h = (a, f) => { try { ms.setActionHandler(a, f); } catch (e) {} };
-    h('previoustrack', () => { if (idx > 0) load(idx - 1, true); });
-    h('nexttrack', () => { if (idx < EPS.length - 1) load(idx + 1, true); });
+    h('previoustrack', () => { if (idx < EPS.length - 1) load(idx + 1, true); });
+    h('nexttrack', () => { if (idx > 0) load(idx - 1, true); });
     h('seekbackward', () => skip(-15));
     h('seekforward', () => skip(15));
   }
