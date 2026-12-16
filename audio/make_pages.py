@@ -8,9 +8,20 @@ js = (here / 'episodes.js').read_text(encoding='utf-8')
 eps = re.findall(r"id: '([^']+)', label: '([^']+)'.*?title: '([^']+)'", js, re.S)
 U = 'https://akaopen28-create.github.io/hostel-guide/audio/'
 TITLE = '출근길 10분, 귀로 듣는 호스텔 창업'
+# 회차 목록 없이 그 회차만 나오는 단독 페이지로 만들 회차 (전체 목록 audio/ 에는 그대로 나옴)
+SOLO = {'day04'}
 
-def page(pre, ep_id, desc, url):
+LIST_HTML = '''    <div class="list-card">
+      <div class="list-head"><h2>🎧 전체 회차</h2><span id="epCount"></span></div>
+      <ul class="ep-list" id="epList"></ul>
+      <p class="list-tip">최신 DAY가 맨 위에 있어요. 회차를 누르면 바로 재생되고, 한 회차가 끝나면 다음 DAY로 이어져요. 듣던 위치는 기억해 둬요.</p>
+    </div>
+
+'''
+
+def page(pre, ep_id, desc, url, solo=False):
     ep_attr = f' data-ep="{ep_id}"' if ep_id else ''
+    LIST = '' if solo else LIST_HTML
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -64,13 +75,7 @@ def page(pre, ep_id, desc, url):
       </div>
     </div>
 
-    <div class="list-card">
-      <div class="list-head"><h2>🎧 전체 회차</h2><span id="epCount"></span></div>
-      <ul class="ep-list" id="epList"></ul>
-      <p class="list-tip">최신 DAY가 맨 위에 있어요. 회차를 누르면 바로 재생되고, 한 회차가 끝나면 다음 DAY로 이어져요. 듣던 위치는 기억해 둬요.</p>
-    </div>
-
-    <div class="notes-card">
+{LIST}    <div class="notes-card">
       <div class="notes-title" id="notesTitle">📌 핵심 정리</div>
       <ol class="steps" id="steps"></ol>
     </div>
@@ -88,5 +93,5 @@ for i, label, title in eps:
     d = here / i
     d.mkdir(exist_ok=True)
     desc = f'지우 &amp; 숙박왕의 1일 1학습 라디오 {label} — {html.escape(title, quote=True)}'
-    (d / 'index.html').write_text(page('../', i, desc, f'{U}{i}/'), encoding='utf-8')
+    (d / 'index.html').write_text(page('../', i, desc, f'{U}{i}/', i in SOLO), encoding='utf-8')
     print('ok', i, (d / f'{i}.mp3').exists())

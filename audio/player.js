@@ -1,6 +1,8 @@
 {
   const dayNo = e => parseInt((e.id.match(/\d+/) || [0])[0], 10);
-  const EPS = (window.EPISODES || []).slice().sort((a, b) => dayNo(b) - dayNo(a)); // 최신 DAY가 맨 위
+  const SOLO = !document.getElementById('epList'); // 목록 없는 단독 페이지: 그 회차만 재생
+  let EPS = (window.EPISODES || []).slice().sort((a, b) => dayNo(b) - dayNo(a)); // 최신 DAY가 맨 위
+  if (SOLO) EPS = EPS.filter(e => e.id === document.body.dataset.ep);
   const base = new URL('./', document.currentScript.src).href; // .../audio/
   const $ = id => document.getElementById(id);
   const audio = $('audio'), seek = $('seek'), cur = $('cur'), dur = $('dur');
@@ -52,6 +54,7 @@
 
   function renderList() {
     const ul = $('epList');
+    if (!ul) return;
     ul.replaceChildren(...EPS.map((ep, i) => {
       const li = el('li');
       const b = el('button', 'ep-item' + (i === idx ? ' on' : ''));
@@ -78,7 +81,7 @@
     store.set('last', ep.id);
     renderInfo();
     renderList();
-    if (document.body.dataset.ep !== undefined) {
+    if (document.body.dataset.ep !== undefined && !SOLO) {
       try { history.replaceState(null, '', base + ep.id + '/'); } catch (e) {}
     }
     if ('mediaSession' in navigator) {
@@ -140,7 +143,7 @@
   }
   speedBtns.forEach(btn => btn.addEventListener('click', () => setRate(parseFloat(btn.dataset.rate))));
 
-  $('epList').addEventListener('click', e => {
+  if (!SOLO) $('epList').addEventListener('click', e => {
     const b = e.target.closest('.ep-item');
     if (!b) return;
     const i = +b.dataset.i;
