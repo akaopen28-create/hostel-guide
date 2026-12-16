@@ -2,7 +2,7 @@
   const dayNo = e => parseInt((e.id.match(/\d+/) || [0])[0], 10);
   const SOLO = !document.getElementById('epList'); // 목록 없는 단독 페이지: 그 회차만 재생
   let EPS = (window.EPISODES || []).slice().sort((a, b) => dayNo(b) - dayNo(a)); // 최신 DAY가 맨 위
-  if (SOLO) EPS = EPS.filter(e => e.id === document.body.dataset.ep);
+  EPS = SOLO ? EPS.filter(e => e.id === document.body.dataset.ep) : EPS.filter(e => !e.hidden);
   const base = new URL('./', document.currentScript.src).href; // .../audio/
   const $ = id => document.getElementById(id);
   const audio = $('audio'), seek = $('seek'), cur = $('cur'), dur = $('dur');
