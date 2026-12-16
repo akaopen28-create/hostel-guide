@@ -1,7 +1,9 @@
 # 회차 페이지(index.html) 생성기: python3 audio/make_pages.py
 # episodes.js 의 id·label·title 을 읽어 audio/index.html(전체 목록)과 audio/<id>/index.html 을 만듭니다.
-import re, pathlib, html
+import re, pathlib, html, hashlib
 here = pathlib.Path(__file__).parent
+# 파일이 바뀔 때마다 주소 뒤 ?v= 값이 바뀌어 휴대폰 캐시에 남은 옛 파일 대신 새 파일을 불러옴
+V = hashlib.md5(b''.join((here / f).read_bytes() for f in ('episodes.js', 'player.js', 'player.css'))).hexdigest()[:8]
 js = (here / 'episodes.js').read_text(encoding='utf-8')
 eps = re.findall(r"id: '([^']+)', label: '([^']+)'.*?title: '([^']+)'", js, re.S)
 U = 'https://akaopen28-create.github.io/hostel-guide/audio/'
@@ -28,7 +30,7 @@ def page(pre, ep_id, desc, url):
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="{pre}player.css">
+  <link rel="stylesheet" href="{pre}player.css?v={V}">
 </head>
 <body{ep_attr}>
   <div class="wrap" id="top">
@@ -75,8 +77,8 @@ def page(pre, ep_id, desc, url):
 
     <div class="footer-note">고마운 숙박왕 · {TITLE}</div>
   </div>
-  <script src="{pre}episodes.js"></script>
-  <script src="{pre}player.js"></script>
+  <script src="{pre}episodes.js?v={V}"></script>
+  <script src="{pre}player.js?v={V}"></script>
 </body>
 </html>
 '''
