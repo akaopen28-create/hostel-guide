@@ -56,7 +56,7 @@ window.EPISODES = [
   },
   {
     id: 'day05', label: 'DAY 05', dur: '06:54',
-    title: '호스텔 1일 1학습 DAY 05',
+    title: '호스텔 창업 전체 8단계',
     pages: '',
     notesTitle: '',
     notes: []
