@@ -35,8 +35,9 @@
     const ep = EPS[idx];
     $('badge').textContent = '🎧 고마운 숙박왕 오디오 가이드 · ' + ep.label;
     $('epTitle').textContent = ep.title;
-    $('subtitle').textContent = '지우 & 숙박왕의 1일 1학습 라디오 · ' + ep.pages;
+    $('subtitle').textContent = '지우 & 숙박왕의 1일 1학습 라디오' + (ep.pages ? ' · ' + ep.pages : '');
     $('notesTitle').textContent = '📌 ' + ep.notesTitle;
+    $('steps').closest('.notes-card').hidden = !ep.notes.length; // 핵심 정리가 없으면 칸 숨김
     const ol = $('steps');
     ol.replaceChildren(...ep.notes.map(([b, t], i) => {
       const li = el('li');

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>출근길 10분, 귀로 듣는 호스텔 창업</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <meta name="description" content="지우 &amp; 숙박왕의 1일 1학습 라디오 DAY 05 — 호스텔 1일 1학습 DAY 05">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="고마운 숙박왕">
+  <meta property="og:title" content="출근길 10분, 귀로 듣는 호스텔 창업">
+  <meta property="og:description" content="지우 &amp; 숙박왕의 1일 1학습 라디오 DAY 05 — 호스텔 1일 1학습 DAY 05">
+  <meta property="og:url" content="https://akaopen28-create.github.io/hostel-guide/audio/day05/">
+  <meta property="og:image" content="https://akaopen28-create.github.io/hostel-guide/audio/cover.jpg">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../player.css?v=d755107f">
+</head>
+<body data-ep="day05">
+  <div class="wrap" id="top">
+    <div class="player-card">
+      <div class="cover-box">
+        <img src="../cover.jpg" alt="출근길 10분, 귀로 듣는 호스텔 창업" />
+      </div>
+      <div class="body">
+        <div class="badge" id="badge">🎧 고마운 숙박왕 오디오 가이드</div>
+        <h1 id="epTitle">출근길 10분, 귀로 듣는 호스텔 창업</h1>
+        <p class="subtitle" id="subtitle">지우 &amp; 숙박왕의 1일 1학습 라디오</p>
+        <audio id="audio" preload="metadata"></audio>
+        <div class="seek-wrap">
+          <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="재생 위치" />
+          <div class="time-row"><span id="cur">00:00</span><span id="dur">00:00</span></div>
+        </div>
+        <div class="controls">
+          <button class="btn-sec" id="back15" type="button">↺ 15초</button>
+          <button class="btn-play" id="playBtn" type="button" aria-label="재생/일시정지">
+            <svg id="playIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="pauseIcon" width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button class="btn-sec" id="fwd15" type="button">15초 ↻</button>
+        </div>
+        <div class="speed-row">
+          <button class="speed-btn active" data-rate="1">1.0x</button>
+          <button class="speed-btn" data-rate="1.2">1.2x</button>
+          <button class="speed-btn" data-rate="1.5">1.5x</button>
+          <button class="speed-btn" data-rate="2">2.0x</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-card">
+      <div class="list-head"><h2>🎧 전체 회차</h2><span id="epCount"></span></div>
+      <ul class="ep-list" id="epList"></ul>
+      <p class="list-tip">최신 DAY가 맨 위에 있어요. 회차를 누르면 바로 재생되고, 한 회차가 끝나면 다음 DAY로 이어져요. 듣던 위치는 기억해 둬요.</p>
+    </div>
+
+    <div class="notes-card">
+      <div class="notes-title" id="notesTitle">📌 핵심 정리</div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+
+    <div class="footer-note">고마운 숙박왕 · 출근길 10분, 귀로 듣는 호스텔 창업</div>
+  </div>
+  <script src="../episodes.js?v=d755107f"></script>
+  <script src="../player.js?v=d755107f"></script>
+</body>
+</html>
