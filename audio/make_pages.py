@@ -9,7 +9,7 @@ eps = re.findall(r"id: '([^']+)', label: '([^']+)'.*?title: '([^']+)'", js, re.S
 U = 'https://akaopen28-create.github.io/hostel-guide/audio/'
 TITLE = '출근길 10분, 귀로 듣는 호스텔 창업'
 # 회차 목록 없이 그 회차만 나오는 단독 페이지로 만들 회차 (전체 목록 audio/ 에는 그대로 나옴)
-SOLO = {'day03', 'ch02-05', 'ch01'}
+SOLO = {'day03', 'ch02-05', 'ch01', 'ch06-12'}
 
 LIST_HTML = '''    <div class="list-card">
       <div class="list-head"><h2>🎧 전체 회차</h2><span id="epCount"></span></div>

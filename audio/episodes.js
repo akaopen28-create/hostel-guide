@@ -60,5 +60,12 @@ window.EPISODES = [
     pages: '',
     notesTitle: '',
     notes: []
+  },
+  {
+    id: 'ch06-12', label: 'CH 06~12', dur: '06:15', hidden: true, // 단독 페이지로만
+    title: '교육환경보호구역',
+    pages: '',
+    notesTitle: '',
+    notes: []
   }
 ];
