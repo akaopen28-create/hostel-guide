@@ -67,5 +67,12 @@ window.EPISODES = [
     pages: '',
     notesTitle: '',
     notes: []
+  },
+  {
+    id: 'ch01-types', label: 'CH 01', dur: '06:55', hidden: true, // 가이드북 CH 01 숙박업 종류 — 단독 페이지로만
+    title: '숙박업 종류',
+    pages: '',
+    notesTitle: '',
+    notes: []
   }
 ];
