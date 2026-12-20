@@ -77,7 +77,7 @@
   function load(i, autoplay) {
     idx = i;
     const ep = EPS[idx];
-    audio.src = base + ep.id + '/' + ep.id + '.mp3';
+    audio.src = base + ep.id + '/' + ep.id + '.mp3' + (ep.v ? '?v=' + ep.v : '');
     audio.playbackRate = rate;
     store.set('last', ep.id);
     renderInfo();
