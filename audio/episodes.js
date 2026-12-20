@@ -74,5 +74,12 @@ window.EPISODES = [
     pages: '',
     notesTitle: '',
     notes: []
+  },
+  {
+    id: 'day06', label: 'DAY 06', dur: '06:36',
+    title: '호스텔 1일 1학습 DAY 06',
+    pages: '',
+    notesTitle: '',
+    notes: []
   }
 ];
