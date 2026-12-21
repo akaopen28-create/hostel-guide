@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사이버 임장 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 옆에서 같이 걷는 선배 — 짧고 쉬운 말, 판단은 분명하게
+   IDEA: 휴대폰 카메라로 현장을 비추는 화면 — 뷰파인더 위에 확인 지점이 떠오름 (임장 체험 1편과 같은 시리즈)
+   PICTURE: 가상 매물 현장 이미지 11장, 노란 번호 표시
+   COLOUR and TYPE: 뷰파인더 먹색 #141310, 안전 노랑 #f6c200, 판정 파랑·빨강 / Black Han Sans + Noto Sans KR
+   LAYOUT: 그림(왼쪽, 크게) + 설명 카드(오른쪽), 모바일은 그림 위·카드 아래 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1e8,#0f0e0c);--card:light-dark(#fffdf6,#1c1a16);--tx:light-dark(#1d1b16,#f3efe3);--mute:light-dark(#5e594c,#b5ae9c);--line:light-dark(#e3dcc6,#3a3528);--y:#f6c200;--vf:#141310;--red:light-dark(#d23a22,#ff7a62);--blue:light-dark(#1f5fd1,#86adff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+header{background:var(--vf);color:#fff8d6;padding:14px max(4vw,14px);display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(22px,3vw,30px)}
+header .sub{font-size:14px;opacity:.8;flex:1 1 240px}
+.prog{display:flex;gap:5px;flex-wrap:wrap}
+.pd{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:#33302a;color:#fff8d6}
+.pd.done{background:var(--y);color:#141310}.pd.cur{outline:2px solid #fff;outline-offset:2px}
+.main{max-width:1320px;margin:0 auto;padding:clamp(12px,2.5vw,28px) max(3vw,12px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,2.5vw,28px);align-items:start}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.vf{position:relative;background:var(--vf);border-radius:18px;overflow:hidden;aspect-ratio:1;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.vf .art,.intro-card .art{position:absolute;inset:0;width:100%;height:100%}
+.vf .art svg,.intro-card .art svg{width:100%;height:100%;display:block}
+.vf .corner{position:absolute;width:34px;height:34px;border:3px solid rgba(255,255,255,.85);pointer-events:none}
+.c1{top:14px;left:14px;border-right:0!important;border-bottom:0!important}.c2{top:14px;right:14px;border-left:0!important;border-bottom:0!important}.c3{bottom:14px;left:14px;border-right:0!important;border-top:0!important}.c4{bottom:14px;right:14px;border-left:0!important;border-top:0!important}
+.rec{position:absolute;top:18px;left:58px;font-size:13px;font-weight:700;color:#fff;background:rgba(0,0,0,.5);padding:2px 10px;border-radius:99px}
+.rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4b3a;margin-right:6px;vertical-align:1px}
+.hs{all:unset;position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.hs span{width:32px;height:32px;border-radius:50%;background:var(--y);color:#141310;font-weight:900;font-size:15px;display:grid;place-items:center;border:3px solid #141310;box-shadow:0 0 0 6px rgba(246,194,0,.35);animation:pulse 1.8s infinite}
+.hs.seen span{background:#141310;color:var(--y);border-color:var(--y);animation:none}
+.hs.sel span{box-shadow:0 0 0 8px rgba(255,255,255,.6)}
+.hs:focus-visible span,.btn:focus-visible,.opt:focus-visible,.pd:focus-visible,.lk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(246,194,0,.12)}}
+@media(prefers-reduced-motion:reduce){.hs span{animation:none}}
+.bubble{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(20,19,16,.9);color:#fff8d6;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;display:none}
+.bubble.show{display:block}.bubble.up{bottom:auto;top:56px}
+.bubble b{color:var(--y)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,26px)}
+.step{font-size:13px;font-weight:700;color:var(--mute)}
+.card h2{font-size:clamp(26px,3vw,32px);margin:4px 0 8px}
+.say{margin:0 0 14px}
+.hint{font-size:13px;color:var(--mute);margin:0 0 8px}
+.lks{display:grid;gap:8px}
+.lk{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;min-height:46px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-weight:700;font-size:15px}
+.lk .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--y);color:#141310;display:grid;place-items:center;font-size:13px;font-weight:900}
+.lk.seen .n{background:#141310;color:var(--y)}.lk.sel{border-color:var(--tx)}
+.det{margin:2px 0 6px;padding:12px 14px;border-radius:12px;background:light-dark(#f4efdf,#26231c);font-size:15px}
+.det p{margin:0 0 6px}.det .why{color:var(--mute);margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;margin-inline-end:6px;white-space:nowrap;vertical-align:1px}
+.tag.ok{background:light-dark(#e3ecff,#1b2a4a);color:var(--blue)}
+.tag.warn{background:light-dark(#fff1c2,#3d3210);color:light-dark(#7a5a00,#ffd864)}
+.tag.stop{background:light-dark(#ffe1db,#4a1d15);color:var(--red)}
+.quiz{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line)}
+.quiz .q{font-weight:700;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{all:unset;box-sizing:border-box;min-height:46px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px;line-height:1.45}
+.opt.right{border-color:var(--blue);background:light-dark(#eef3ff,#16233d)}
+.opt.wrong{border-color:var(--red);background:light-dark(#fff0ec,#3a1a14)}
+.fb{margin:10px 0 0;font-size:15px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{all:unset;box-sizing:border-box;min-height:46px;padding:0 18px;display:inline-flex;align-items:center;border-radius:12px;font-weight:700;cursor:pointer;background:#141310;color:var(--y)}
+.btn.ghost{background:transparent;color:var(--tx);border:2px solid var(--line)}
+.btn[aria-disabled=true]{opacity:.4;cursor:not-allowed}
+.report{max-width:1320px;margin:0 auto 28px;padding:0 max(3vw,12px);display:none}.report.show{display:block}
+.verdict{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+@media(max-width:760px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.vbox{border-radius:14px;padding:14px 16px;border:2px solid var(--line)}
+.vbox h3{font-size:20px;margin-bottom:8px}.vbox ul{margin:0;padding-left:18px;font-size:15px}
+.vbox.stop{border-color:var(--red)}.vbox.stop h3{color:var(--red)}
+.vbox.warn{border-color:var(--y)}.vbox.ok{border-color:var(--blue)}.vbox.ok h3{color:var(--blue)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.chk{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk input{width:22px;height:22px;margin:1px 0 0;accent-color:#141310}
+.small{font-size:13px;color:var(--mute)}
+footer{max-width:1320px;margin:0 auto;padding:10px max(3vw,12px) 32px}
+footer .brand{font-family:"Black Han Sans",sans-serif;font-size:20px}
+.intro-card{position:relative;height:100svh;min-height:540px;display:grid;place-items:center;padding:16px;overflow:hidden;background:#141310}
+.intro-card .art{opacity:.5}
+.intro-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,19,16,.2),rgba(20,19,16,.88))}
+.intro-card .cover{position:relative;z-index:1;max-width:660px;text-align:center;color:#fff8d6}
+.intro-card .kicker{display:inline-block;background:var(--y);color:#141310;font-weight:900;font-size:14px;padding:4px 12px;border-radius:99px}
+.intro-card h2{font-size:clamp(32px,6vw,54px);margin:14px 0 12px;color:#fff}
+.intro-card p{margin:0 auto 14px;max-width:48ch;font-size:clamp(15px,2vw,17px)}
+.memo{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;text-align:left;background:rgba(255,248,214,.1);border:1px solid rgba(255,248,214,.35);border-radius:12px;padding:10px 16px;margin:0 0 18px;font-size:14px}
+.memo b{color:var(--y);font-weight:700}
+.intro-card .meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.intro-card .meta span{padding:6px 12px;border-radius:99px;border:1px solid rgba(255,248,214,.5);font-size:14px;font-weight:700}
+.intro-card .btn{background:var(--y);color:#141310;font-size:18px;min-height:54px;padding:0 28px}
+body.on-intro footer,body.on-intro header{display:none}
+.intro-card .brand{position:absolute;z-index:1;bottom:18px;left:0;right:0;text-align:center;font-family:"Black Han Sans",sans-serif;font-size:20px;color:var(--y)}
+.sheet{background:var(--card);border:3px solid #141310;border-radius:18px;overflow:hidden;margin:0 0 22px}
+.sheet-h{background:#141310;color:#fff8d6;padding:16px 20px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:flex-end;justify-content:space-between}
+.sheet-h h3{font-size:clamp(24px,3vw,32px);color:var(--y)}
+.sheet-h p{margin:4px 0 0;font-size:14px;opacity:.85}
+.tally{display:flex;gap:6px;flex-wrap:wrap}
+.tally span{font-size:13px;font-weight:900;padding:4px 10px;border-radius:99px}
+.tally .t-stop{background:#ff7a62;color:#141310}.tally .t-warn{background:var(--y);color:#141310}.tally .t-ok{background:#86adff;color:#141310}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line)}
+.tile{background:var(--card);display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:12px;align-items:start}
+.tile img{width:76px;height:76px;object-fit:cover;border-radius:10px;display:block}
+.tile .tn{font-size:12px;font-weight:700;color:var(--mute)}
+.tile b{display:block;font-size:15px;line-height:1.35;margin:2px 0 4px}
+.tile p{margin:0;font-size:14px;line-height:1.5}
+.tile.stop{box-shadow:inset 5px 0 0 var(--red)}.tile.warn{box-shadow:inset 5px 0 0 var(--y)}.tile.ok{box-shadow:inset 5px 0 0 var(--blue)}
+.tile.next{display:block;background:light-dark(#fff1c2,#3d3210)}.tile.next ol{margin:4px 0 0;padding-left:18px;font-size:14px;line-height:1.55}
+.sheet-f{padding:14px 20px;border-top:3px solid #141310;font-size:15px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:center}
+.sheet-f b{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:19px}
+.sheet-f .brand2{font-family:"Black Han Sans",sans-serif;font-size:18px;color:light-dark(#7a5a00,#ffd864)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="on-intro">
+
+
+<header>
+ <h1>사이버 임장 5</h1>
+ <div class="sub">두 지역에 걸친 땅, 두 호실로 쪼개진 2층. 서류 속 함정을 찾아요</div>
+ <nav class="prog" id="prog" aria-label="임장 장면"></nav>
+</header>
+
+<section class="intro-card" id="intro">
+ <div class="art" id="introArt"></div>
+ <div class="cover">
+  <span class="kicker">사이버 임장 5편 · 가상 매물</span>
+  <h2>역세권 2층 150㎡,<br>정말 한 층일까요?</h2>
+  <p>이번엔 건물보다 서류에 함정이 많아요. 땅은 두 용도지역에 걸쳐 있고, 2층은 생각보다 복잡해요. 한 층만 쓰는 소형 호스텔이 꼭 확인할 것들을 걸어 보며 찾아봐요.</p>
+  <div class="memo"><b>용도지역</b><span>서울 · 일반상업지역(약 80%) + 제2종일반주거지역(약 20%)</span><b>건물</b><span>지상 5층 근린생활시설 · 연면적 780㎡ · 2012년 사용승인</span><b>볼 층</b><span>2층 "150㎡ 사무실" (중개사 설명)</span><b>주차</b><span>옥외 자주식 3대</span><b>교육환경</b><span>해당 없음 · 지구단위계획 통과</span></div>
+  <div class="meta"><span>장면 10개</span><span>판단 문제 10개</span><span>약 11분</span></div>
+  <button class="btn" id="startBtn">임장 시작</button>
+ </div>
+ <div class="brand">고마운 숙박왕</div>
+</section>
+
+<div class="main" id="main" hidden>
+ <div>
+  <div class="vf" id="vf">
+   <div class="art" id="art"></div>
+   <i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i>
+   <div class="rec" id="rec">현장</div>
+   <div id="hsLayer"></div>
+   <div class="bubble" id="bubble"></div>
+  </div>
+ </div>
+ <article class="card" id="card" aria-live="polite"></article>
+</div>
+
+<section class="report" id="report"><div class="card" id="reportBox"></div></section>
+
+<footer>
+ <p class="small">이 임장은 『호스텔 창업 가이드북 · 용도변경편』의 「계약 전, 서류로 확인하기」와 「현장에서 확인하기」를 바탕으로 만든 가상 매물이에요. 현장 이미지는 고마운 숙박왕이 준비한 예시 이미지예요. 법령과 조례는 바뀔 수 있으니 실제 판단은 관할 구청·소방서 사전 상담과 건축사 확인을 거쳐 주세요.</p>
+ <div class="brand">고마운 숙박왕</div>
+</footer>
+
+<script>
+{
+const SHOT=["골목에서 본 5층 근생 건물 정면 (1층 상가, 2층 창)","휴대폰 지도 앱의 지적편집도: 땅 위로 분홍색(상업)과 노란색(주거)이 걸친 화면","1층 입구의 층별 안내판 (201호·202호가 따로 적힘)","2층 공용 복도와 다른 가게와 함께 쓰는 공용 화장실 문","201호 내부: 비어 있는 작은 사무실","201호와 202호 사이 경계벽 (벽 너머 다른 가게)","뒤쪽 창을 열고 줄자로 잰 뒷집 담까지의 간격","201호 구석의 싱크대·급수 배관 자리","천장의 감지기와 소화기","건물 옆 작은 주차장 (주차 3칸)","책상 위에 펼친 집합건축물대장 전유부 두 장"];
+const PH=n=>()=>`<div style="position:absolute;inset:0;display:grid;place-items:center;padding:60px 40px;text-align:center;color:#fff8d6;background:repeating-linear-gradient(135deg,#1c1a16 0 18px,#22201b 18px 36px)"><div><div style="font-family:Black Han Sans,sans-serif;font-size:clamp(28px,4vw,40px);color:#f6c200">사진 ${n}</div><div style="margin-top:8px;font-size:16px;opacity:.85">${SHOT[n-1]}</div></div></div><img src="img/c${String(n).padStart(2,'0')}.jpg" alt="" onerror="this.remove()" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">`;
+const ART=[1,2,3,4,6,7,8,9,10,11].map(PH);
+/* ---------- 5탄: 두 용도지역에 걸친 땅 + 두 호실로 쪼개진 2층 ---------- */
+const S=[
+{name:"골목 앞 5층 상가",say:"지하철역에서 5분 거리, 5층짜리 근린생활시설 건물이에요. 오늘 볼 곳은 2층이에요. 중개사님이 '2층 사무실 150㎡'라고 소개했어요.",hs:[
+{x:55,y:57,l:"오늘 볼 2층",f:"2층 창이 앞쪽에 쭉 나 있어요.",why:"2층이라 완강기와 직통계단 2개소 조항은 해당하지 않아요(3층 이상 기준). 대신 이번 매물은 서류 쪽에 함정이 많아요. 집에서 본 토지이음 화면부터 다시 떠올려 봐요.",s:"ok"},
+{x:45,y:79,l:"1층 상가 입구",f:"1층은 다른 가게들이 영업 중이에요.",why:"한 층만 쓰는 소형 호스텔은 다른 업종과 한 건물을 써요. 그래서 화장실, 샤워실, 취사장, 문화정보교류시설을 모두 내 층 안에 갖춰야 해요. 뒤에서 자세히 봐요.",s:"ok"}],
+q:["2층 매물이라 빠지는 기준은?",[["완강기와 직통계단 2개소 조항",1,"맞아요. 둘 다 3층 이상이 기준이에요."],["방염",0,"방염은 층과 상관없이 숙박시설이면 필요해요."],["문화정보교류시설",0,"호스텔업이면 층과 상관없이 꼭 있어야 해요."]]]},
+{name:"지적편집도의 두 색",say:"건물 앞에서 지도 앱의 지적편집도를 다시 켜 봤어요. 이 땅 위로 두 가지 색이 걸쳐 있어요. 대부분은 일반상업지역(분홍색)인데, 뒤쪽 일부가 제2종일반주거지역이에요.",hs:[
+{x:43,y:52,l:"상업지역 (약 80%)",f:"땅의 대부분은 일반상업지역이에요.",why:"상업지역으로 보면 일반주거지역의 세 가지 추가 기준(도로조건·대지 안의 공지·건물높이)을 따지지 않아도 돼요. 초보에게 유리한 땅이에요.",s:"ok"},
+{x:57,y:62,l:"일반주거지역 (약 20%)",f:"뒤쪽 일부가 일반주거지역이에요.",why:"두 지역에 걸친 땅은 보통 더 넓은 쪽을 기준으로 판단하지만, 현장에서는 담당자 재량이 많아요. 일반주거지역이 20%만 걸쳐도 일반주거지역으로 보는 경우가 흔해요. 그러면 도로조건(8m 도로에 4m 접함)·대지 안의 공지·건물높이 세 가지를 모두 통과해야 해요.",s:"warn"}],
+q:["두 용도지역에 걸친 이 땅, 어떻게 판단할까요?",[["면적이 큰 상업지역 기준이니 그대로 계약한다",0,"면적이 큰 쪽이 기준이라는 말만 믿었다가 낭패를 보는 일이 많아요."],["지번 주소를 가지고 계약 전에 구청 담당자에게 어느 기준을 적용하는지 확인한다",1,"맞아요. 같은 땅도 담당자 해석에 따라 적용 기준이 달라져요."],["작은 쪽인 일반주거지역은 무시해도 된다",0,"20%만 걸쳐도 일반주거로 보는 경우가 흔해요."]]]},
+{name:"층별 안내판",say:"1층 입구의 층별 안내판을 봤어요. 2층이 한 줄이 아니라 두 줄이에요. '201호 ○○부동산', '202호 네일숍'.",hs:[
+{x:67,y:63,l:"201호",f:"중개사님이 보여 주려는 곳은 201호예요.",why:"중개 사이트의 '2층 150㎡'는 사실 한 층 전체가 아닐 수 있어요. 디스코 부동산이나 건축물대장에서 2층이 호수별로 나뉘었는지 확인해요.",s:"warn"},
+{x:67,y:73,l:"202호",f:"같은 층에 다른 가게(202호)가 있어요.",why:"한 층의 일부만 나뉜 구분상가로는 호스텔을 할 수 없어요. 호스텔은 한 층 전체를 독립적으로 써야 해요. 202호까지 함께 쓸 수 없다면 이 매물은 어려워요.",s:"stop"}],
+q:["2층이 201호와 202호로 나뉘어 있고, 201호만 임대로 나왔다면?",[["201호만으로 호스텔을 등록한다",0,"구분상가로는 호스텔을 할 수 없어요."],["한 층 전체를 독립적으로 쓸 수 있는지, 202호까지 함께 임차할 수 있는지부터 확인한다",1,"맞아요. 한 층 전체가 기본이에요."],["202호 가게와 출입문만 따로 쓰면 된다",0,"같은 층을 다른 업종과 나눠 쓰는 구조는 어려워요."]]]},
+{name:"공용 복도와 화장실",say:"2층에 올라오니 201호와 202호 사이에 공용 복도가 있고, 복도 끝에 두 가게가 함께 쓰는 화장실이 있어요.",hs:[
+{x:85,y:50,l:"공용 화장실",f:"다른 가게와 함께 쓰는 화장실이에요.",why:"편의시설을 공동으로 이용할 수 있다는 건 호스텔 손님끼리 함께 쓰는 호스텔 자체 시설이라는 뜻이에요. 다른 업종이 쓰는 화장실을 빌려 쓰는 방식은 호스텔 시설로 인정받기 어려워요.",s:"stop"},
+{x:55,y:72,l:"공용 복도",f:"두 호실이 같은 복도를 써요.",why:"한 층만 쓰는 소형 호스텔이라면 화장실, 샤워실, 취사장, 문화정보교류시설을 모두 그 층 안, 호스텔 공간 안에 두는 걸 기본으로 계획해요.",s:"warn"}],
+q:["이 공용 화장실을 호스텔 손님 화장실로 쓸 수 있을까요?",[["같은 층이니 쓸 수 있다",0,"다른 업종과 함께 쓰는 화장실은 호스텔 시설로 인정받기 어려워요."],["인정받기 어렵다. 호스텔 공간 안에 화장실·샤워실을 따로 만든다",1,"맞아요. 배관 위치도 함께 봐 둬요."],["화장실은 호스텔 등록기준에 없다",0,"화장실·샤워장·취사장 같은 편의시설은 등록기준이에요."]]]},
+{name:"호실 사이 경계벽",say:"201호 안쪽 벽 너머에서 202호 네일숍 소리가 들려요. 이 벽 하나로 두 호실이 나뉘어 있어요.",hs:[
+{x:50,y:40,l:"경계벽",f:"벽 너머는 다른 소유자의 202호예요.",why:"한 층 전체를 쓰려면 202호까지 임차해야 해요. 두 호실의 소유자가 다르면 두 사람 모두와 계약하고, 용도변경과 공사에 대해 각각 동의를 받아야 해요.",s:"warn"},
+{x:50,y:78,l:"벽 아래 바닥",f:"벽을 터서 한 공간으로 만들 수 있을까?",why:"구조벽인지, 철거해도 되는지는 건축사에게 먼저 확인해요. 벽을 그대로 두더라도 한 층 전체를 호스텔 한 사업장으로 묶는 평면을 건축사와 함께 그려요.",s:"warn"}],
+q:["201호와 202호 소유자가 다르다면?",[["201호 소유자와만 계약하면 된다",0,"202호까지 써야 한 층 전체가 돼요."],["두 소유자 모두와 계약하고, 용도변경·공사 동의를 각각 받는다",1,"맞아요. 한 사람이라도 거절하면 계획이 멈춰요."],["202호는 나중에 생각한다",0,"계약 전에 정해야 해요."]]]},
+{name:"뒤쪽 창과 담장",say:"뒤쪽 창을 열었더니 뒷집 담장이 보여요. 줄자로 재 보니 건물에서 담장(인접대지경계선)까지 약 1.3m예요.",hs:[
+{x:62,y:62,l:"줄자 1.3m",f:"인접대지경계선까지 약 1.3m예요.",why:"상업지역으로 보면 대지 안의 공지는 따지지 않아요. 하지만 구청이 일반주거로 보면 인접대지경계선에서 1m 이상(서울 조례) 띄워야 해요. 1.3m라 어느 쪽이든 충족하지만, 정확한 거리는 건축물 현황도로 확인해요.",s:"ok"},
+{x:18,y:38,l:"뒤쪽 창",f:"이 창, 방화창이 필요할까?",why:"경계선까지 1.5m 이내라 방화창 대상인지 따져야 해요. 이 건물은 5층(3층 이상)이라 대상 건물이에요. 객실에 꼭 필요한 창이면 방화창, 아니면 막는 방법을 검토하되, 방화석고보드 인정 여부는 구청마다 달라요.",s:"warn"}],
+q:["경계선까지 1.3m, 5층 건물의 2층 창이라면?",[["2층이라 방화창과 무관하다",0,"방화창 대상은 건물 기준(3층 이상 또는 9m 이상)이에요. 이 건물은 5층이에요."],["1.5m 이내라 방화창을 달거나, 구청이 인정하는 방법으로 막는다",1,"맞아요. 대지 안의 공지(1m)는 통과, 방화창(1.5m)은 대상이에요. 두 기준을 헷갈리지 마세요."],["대지 안의 공지 1m를 넘으니 아무 문제 없다",0,"공지 기준과 방화창 기준은 따로예요."]]]},
+{name:"싱크대 자리",say:"201호 구석에 예전 사무실이 쓰던 작은 싱크대와 급수 배관이 있어요. 여기에 공용 주방을 두고 싶어요.",hs:[
+{x:52,y:68,l:"싱크대·급수 배관",f:"물을 쓸 수 있는 자리예요.",why:"호스텔은 취사장을 두고 손님이 직접 요리할 수 있어요. 기존 배관 가까이에 주방과 샤워실을 모으면 공사비를 아낄 수 있어요.",s:"ok"},
+{x:22,y:30,l:"일반숙박업이라면?",f:"모텔 같은 일반숙박업으로 하면 안 될까?",why:"일반숙박업은 상업지역에서만 영업할 수 있고, 객실 안에서 취사를 할 수 없어요. 구청이 이 땅을 상업지역으로 보면 선택지가 되지만, 일반주거로 보면 안 돼요. 공용 주방을 두고 싶다면 호스텔이 맞아요.",s:"warn"}],
+q:["이 매물에서 일반숙박업을 검토할 때 맞는 말은?",[["구청이 상업지역으로 볼 때만 가능하고, 객실 취사는 할 수 없다",1,"맞아요. 용도지역 판단이 먼저고, 주방을 두려면 호스텔이 맞아요."],["땅의 80%가 상업지역이니 무조건 가능하다",0,"일반주거 20% 때문에 구청이 주거지역으로 볼 수도 있어요."],["일반숙박업은 주거지역에서도 할 수 있다",0,"일반숙박업은 상업지역에서만 할 수 있어요. 주거지역에서도 되는 건 호스텔이에요."]]]},
+{name:"천장과 소화기",say:"천장에 감지기가 있고 벽 아래 소화기가 놓여 있어요. 2층 한 층 150㎡만 숙박시설로 써요.",hs:[
+{x:42,y:18,l:"천장 감지기",f:"자동화재탐지설비 감지기가 있어요.",why:"숙박시설은 모든 층에 자동화재탐지설비가 기본이에요. 객실로 칸을 나누면 방마다 감지기를 추가해요. 기존 설비를 쓸 수 있는지 소방업체에 확인해요.",s:"ok"},
+{x:73,y:86,l:"소화기",f:"간이스프링클러는 필요할까?",why:"지금 기준은 숙박시설 바닥면적 300㎡ 이상 600㎡ 미만이면 간이스프링클러예요. 150㎡라 현재 의무는 아니에요. 다만 소방청이 300㎡ 미만 숙박시설에도 간이스프링클러를 의무화하는 시행령 개정안을 입법예고(2026년 9월)했으니, 공사 시점의 최신 기준을 꼭 확인해요.",s:"warn"}],
+q:["2층 150㎡ 호스텔의 간이스프링클러, 지금 판단으로 맞는 것은?",[["현재 기준으로는 의무가 아니지만, 개정안이 입법예고되어 있어 공사 전 최신 기준을 확인한다",1,"맞아요. 기준이 바뀌면 공사비가 달라져요."],["150㎡라 앞으로도 영원히 필요 없다",0,"300㎡ 미만도 의무화하는 개정안이 입법예고되어 있어요."],["숙박시설은 면적과 상관없이 지금 당장 의무다",0,"현재는 300㎡ 이상부터예요."]]]},
+{name:"옆 주차장",say:"건물 옆에 작은 주차장이 있어요. 대장에는 주차 3대, 사용승인 2012년, 연면적 780㎡로 적혀 있어요.",hs:[
+{x:50,y:68,l:"주차 3칸",f:"대장의 3대와 현장 3칸이 맞아요.",why:"서류와 현장의 주차 공간이 같은지가 첫 번째 확인이에요.",s:"ok"},
+{x:78,y:28,l:"사용승인 2012 · 780㎡",f:"주차 예외 조건에 해당해요.",why:"사용승인 후 5년이 지났고 연면적 1,000㎡ 미만인 건물은 용도를 바꿀 때 주차장을 추가로 만들지 않아도 돼요. 이 건물은 둘 다 충족해요.",s:"ok"}],
+q:["이 건물이 주차 추가 확보 예외인 이유는?",[["사용승인 5년 경과 + 연면적 1,000㎡ 미만",1,"맞아요. 두 조건을 모두 충족해요."],["상업지역이라서",0,"용도지역과는 관계없어요."],["2층만 쓰니까",0,"사용승인일과 연면적으로 판단해요."]]]},
+{name:"집합건축물대장 두 장",say:"집에 와서 대장을 다시 떼 봤어요. 일반건축물대장이 아니라 집합건축물대장이고, 2층 전유부가 201호와 202호 두 장으로 나와요. 소유자 이름도 달라요.",hs:[
+{x:30,y:62,l:"201호 전유부",f:"201호, 90㎡, 소유자 김○○.",why:"집합건축물대장은 호수별로 소유가 나뉜 건물이에요. 한 층이 여러 장으로 나오면 구분상가일 가능성이 높아요.",s:"warn"},
+{x:75,y:62,l:"202호 전유부",f:"202호, 60㎡, 소유자 이○○.",why:"한 층 전체를 쓰려면 두 소유자 모두와 계약하고, 계약서마다 인허가가 안 나면 해제하고 계약금을 돌려받는 특약을 넣어요. 202호 임차인(네일숍)이 언제 나가는지도 확인해요.",s:"stop"}],
+q:["이 매물을 진행하려면 가장 먼저 할 일은?",[["201호만 먼저 계약하고 202호는 천천히 알아본다",0,"202호를 못 얻으면 201호 계약만 남아요."],["구청에 용도지역 적용 기준을 묻고, 202호 소유자·임차인까지 확인한 뒤 두 소유자와 함께 계약한다",1,"맞아요. 서류 함정을 다 푼 뒤에 계약해요."],["201호만 먼저 계약하고 202호는 나중에 협의한다",0,"202호를 못 얻으면 한 층 전체를 쓸 수 없어 호스텔을 할 수 없어요."]]]}
+];
+const SUM=[["ok","2층이라 완강기·직통계단 조항 제외. 편의시설은 내 층 안에"],["warn","상업 80% + 일반주거 20%. 어느 기준인지 구청 확인"],["stop","2층이 201·202호로 나뉨. 구분상가로는 호스텔 불가"],["stop","공용 화장실은 호스텔 시설로 인정 어려움"],["warn","두 소유자 모두와 계약·동의 필요"],["warn","공지 1.3m는 통과, 방화창(1.5m)은 대상"],["ok","배관 근처에 주방·샤워. 일반숙박업은 상업지역 판정 때만"],["warn","150㎡라 현재 간이SP 의무 아님. 개정안 입법예고"],["ok","사용승인 2012·780㎡라 주차 예외"],["stop","집합건축물대장 두 장, 소유자 둘. 동시 계약·특약"]];
+
+const TAG={ok:"좋음",warn:"확인 필요",stop:"멈춤"};
+const $=i=>document.getElementById(i);
+const st={cur:0,seen:{},ans:{},sel:null,started:false};
+try{Object.assign(st,JSON.parse(localStorage.getItem("cyber5b")||"{}"))}catch(e){}
+st.sel=null;
+const save=()=>{try{localStorage.setItem("cyber5b",JSON.stringify({cur:st.cur,seen:st.seen,ans:st.ans,started:st.started}))}catch(e){}};
+const key=(c,h)=>c+"-"+h;
+const seenAll=c=>S[c].hs.every((h,i)=>st.seen[key(c,i)]);
+function prog(){$("prog").innerHTML=S.map((s,i)=>`<button class="pd ${st.ans[i]!=null?'done':''} ${st.started&&i===st.cur?'cur':''}" data-i="${i}" aria-label="${i+1}. ${s.name}">${i+1}</button>`).join("");
+ $("prog").querySelectorAll(".pd").forEach(b=>b.onclick=()=>{begin();go(+b.dataset.i)})}
+function go(i){st.cur=i;st.sel=null;save();draw();window.scrollTo({top:0,behavior:"smooth"})}
+function pick(hi){st.sel=hi;st.seen[key(st.cur,hi)]=1;save();draw()}
+function draw(){
+ const s=S[st.cur],a=st.ans[st.cur];
+ $("art").innerHTML=ART[st.cur]();$("rec").textContent=`장면 ${st.cur+1} · ${s.name}`;
+ $("hsLayer").innerHTML=s.hs.map((h,hi)=>`<button class="hs ${st.seen[key(st.cur,hi)]?'seen':''} ${st.sel===hi?'sel':''}" style="left:${h.x}%;top:${h.y}%" data-h="${hi}" aria-label="${h.l}"><span>${hi+1}</span></button>`).join("");
+ $("hsLayer").querySelectorAll(".hs").forEach(b=>b.onclick=()=>pick(+b.dataset.h));
+ const sh=st.sel!=null?s.hs[st.sel]:null;
+ $("bubble").className="bubble"+(sh?" show":"")+(sh&&sh.y>55?" up":"");$("bubble").innerHTML=sh?`<b>${sh.l}</b><br>${sh.f}`:"";
+ const done=seenAll(st.cur),cnt=s.hs.filter((h,i)=>st.seen[key(st.cur,i)]).length;
+ $("card").innerHTML=`<div class="step">장면 ${st.cur+1} / ${S.length}</div><h2>${s.name}</h2><p class="say">${s.say}</p>
+ <p class="hint">사진의 노란 번호나 아래 목록을 눌러 확인하세요 (${cnt}/${s.hs.length})${done?'':' · 모두 보면 판단 문제가 열려요'}</p>
+ <div class="lks">${s.hs.map((h,hi)=>`<button class="lk ${st.seen[key(st.cur,hi)]?'seen':''} ${st.sel===hi?'sel':''}" data-h="${hi}"><span class="n">${hi+1}</span>${h.l}</button>${st.sel===hi?`<div class="det"><p><span class="tag ${h.s}">${TAG[h.s]}</span>${h.f}</p><p class="why">${h.why}</p></div>`:""}`).join("")}</div>
+ ${done?`<div class="quiz"><p class="q">${s.q[0]}</p><div class="opts">${s.q[1].map((o,j)=>`<button class="opt ${a!=null?(o[1]?'right':(a===j?'wrong':'')):''}" data-o="${j}" ${a!=null?'disabled':''}>${o[0]}</button>`).join("")}</div>${a!=null?`<p class="fb">${s.q[1][a][2]}${s.q[1][a][1]?'':' 정답은 파란 칸이에요.'}</p>`:""}</div>`:""}
+ <div class="nav">${st.cur>0?`<button class="btn ghost" id="prev">이전 장면</button>`:""}${st.cur<S.length-1?`<button class="btn" id="next" aria-disabled="${a==null}">다음 장면으로 걸어가기</button>`:`<button class="btn" id="fin" aria-disabled="${a==null}">임장 끝! 판정 보기</button>`}</div>`;
+ $("card").querySelectorAll(".lk").forEach(b=>b.onclick=()=>pick(+b.dataset.h));
+ $("card").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(st.ans[st.cur]!=null)return;st.ans[st.cur]=+b.dataset.o;save();draw()});
+ const pv=$("prev");if(pv)pv.onclick=()=>go(st.cur-1);
+ const nx=$("next");if(nx)nx.onclick=()=>{if(a!=null)go(st.cur+1)};
+ const fn=$("fin");if(fn)fn.onclick=()=>{if(a!=null)report()};
+ prog();
+}
+function report(){
+ const right=S.filter((s,i)=>st.ans[i]!=null&&s.q[1][st.ans[i]][1]).length;
+ const ask=["이 땅에 상업지역·일반주거 중 어느 기준을 적용하나요? (구청 건축과·관광과)","201호와 202호를 합쳐 한 층 전체로 호스텔 등록이 되나요?","두 호실 사이 경계벽을 철거해도 되나요? 구조벽인가요?","호스텔 공간 안에 화장실·샤워실·주방을 둘 배관 위치가 나오나요?","뒤쪽 창은 방화창으로 바꿀까요, 막을까요? 이 구청은 방화석고보드를 인정하나요?","공사 시점에 간이스프링클러 기준이 바뀌면 비용이 얼마나 늘까요?"];
+ const ck=["두 용도지역에 걸친 땅은 지번으로 구청에 적용 기준 확인","상업지역은 추가 기준 없음, 일반주거는 도로·공지·높이 셋 다","층별 안내판·대장으로 한 층이 호수별로 나뉘었는지 확인","구분상가로는 호스텔 불가, 한 층 전체 독립 사용","다른 업종과 함께 쓰는 화장실은 호스텔 시설로 인정 어려움","편의시설·문화정보교류시설은 내 층 호스텔 공간 안에","소유자가 여럿이면 모두와 계약·동의","대지 안의 공지(1m)와 방화창(1.5m)은 다른 기준","일반숙박업은 상업지역만(구청 판단 먼저), 객실 취사 불가","간이스프링클러: 현재 300㎡ 이상, 300㎡ 미만 개정안 입법예고","주차 예외: 사용승인 5년 경과 + 연면적 1,000㎡ 미만","집합건축물대장이면 전유부를 호수별로 모두 확인","계약서 특약: 인허가 불가 시 해제·계약금 반환"];
+ const cnt=k=>SUM.filter(x=>x[0]===k).length;
+ $("reportBox").innerHTML=`<div class="step">임장 끝! · 판단 문제 ${S.length}개 중 ${right}개 정답 · ${right>=8?"합격! 서류 함정까지 잘 찾았어요":"합격은 8개부터. 틀린 장면을 다시 걸어 봐요"}</div>
+ <h2 style="margin-bottom:14px">오늘 임장 한 장 정리</h2>
+ <div class="sheet"><div class="sheet-h"><div><h3>역세권 상가 2층 임장 노트</h3><p>서울 상업(80%)+일반주거(20%) · 지상 5층 · 연면적 780㎡ · 2012년 사용승인 · 집합건축물</p></div>
+ <div class="tally"><span class="t-stop">멈춤 ${cnt("stop")}</span><span class="t-warn">확인 필요 ${cnt("warn")}</span><span class="t-ok">좋음 ${cnt("ok")}</span></div></div>
+ <div class="sgrid">${S.map((x,i)=>`<div class="tile ${SUM[i][0]}">${ART[i]().replace('style="width:100%;height:100%;object-fit:cover;display:block"','')}<div><span class="tn">${i+1} · <span class="tag ${SUM[i][0]}">${TAG[SUM[i][0]]}</span></span><b>${x.name}</b><p>${SUM[i][1]}</p></div></div>`).join("")}<div class="tile next" style="grid-column:span 2"><div><span class="tn">다음 할 일</span><ol><li>구청: 용도지역 적용 기준</li><li>202호 소유자·임차인 확인</li><li>건축사: 한 층 평면·경계벽·배관</li><li>두 소유자와 동시 계약, 특약</li></ol></div></div></div>
+ <div class="sheet-f"><span><b>판정: 계약 보류</b> · 201호만으로는 호스텔을 할 수 없어요. 202호까지 한 층 전체를 확보하고 구청 확인을 받은 뒤 결정</span><span class="brand2">고마운 숙박왕</span></div></div>
+ <h2>판정 자세히 보기</h2>
+ <p>당장 계약은 보류예요. 건물 상태보다 서류가 문제예요. 한 층이 두 호실로 쪼개져 있고, 땅도 두 용도지역에 걸쳐 있어요.</p>
+ <div class="verdict">
+  <div class="vbox stop"><h3>멈춤</h3><ul><li>2층이 201·202호로 나뉜 구분상가 → 한 층 전체 확보 전엔 불가</li><li>공용 화장실은 호스텔 시설로 인정 어려움</li><li>소유자 둘 → 동시 계약·동의 필요</li></ul></div>
+  <div class="vbox warn"><h3>확인 필요</h3><ul><li>상업·일반주거 중 적용 기준</li><li>경계벽 철거·평면</li><li>뒤쪽 창 방화창 처리</li><li>간이스프링클러 개정안</li></ul></div>
+  <div class="vbox ok"><h3>좋음</h3><ul><li>2층이라 완강기·직통계단 조항 제외</li><li>사용승인 2012·780㎡ 주차 예외</li><li>대지 안의 공지 1.3m</li><li>싱크대 배관 활용</li></ul></div>
+ </div>
+ <h3 style="font-size:22px;margin:0 0 6px">건축사 소장님께 물어볼 것</h3>
+ <div style="margin-bottom:20px">${ask.map((t,i)=>`<div class="chk"><span>${i+1}.</span><span>${t}</span></div>`).join("")}</div>
+ <h3 style="font-size:22px;margin:0 0 6px">다음 임장 때 들고 갈 체크리스트</h3>
+ <div class="cols">${ck.map((t,i)=>`<label class="chk"><input type="checkbox" data-c="${i}">${t}</label>`).join("")}</div>
+ <div class="nav"><button class="btn ghost" id="again">처음부터 다시 걷기</button></div>`;
+ let cs={};try{cs=JSON.parse(localStorage.getItem("cyber5bck")||"{}")}catch(e){}
+ $("reportBox").querySelectorAll("input").forEach(c=>{c.checked=!!cs[c.dataset.c];c.onchange=()=>{cs[c.dataset.c]=c.checked;try{localStorage.setItem("cyber5bck",JSON.stringify(cs))}catch(e){}}});
+ $("again").onclick=()=>{st.seen={};st.ans={};$("report").classList.remove("show");go(0)};
+ $("report").classList.add("show");$("report").scrollIntoView({behavior:"smooth"});
+}
+function begin(){if(!st.started){st.started=true;save()}$("intro").hidden=true;$("main").hidden=false;document.body.classList.remove("on-intro")}
+$("introArt").innerHTML=`<img src="img/c01.jpg" alt="" onerror="this.remove()" style="width:100%;height:100%;object-fit:cover;display:block">`;
+$("startBtn").onclick=()=>{st.seen={};st.ans={};begin();go(0)};
+prog();
+}
+</script>
+</body>
+</html>
