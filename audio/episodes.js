@@ -78,14 +78,14 @@ window.EPISODES = [
   },
   {
     id: 'day06', label: 'DAY 06', dur: '06:36',
-    title: '호스텔 1일 1학습 DAY 06',
+    title: '지구단위계획 확인',
     pages: '',
     notesTitle: '',
     notes: []
   },
   {
     id: 'day07', label: 'DAY 07', dur: '06:50',
-    title: '호스텔 1일 1학습 DAY 07',
+    title: '교육환경보호구역 확인',
     pages: '',
     notesTitle: '',
     notes: []
