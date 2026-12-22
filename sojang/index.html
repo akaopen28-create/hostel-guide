@@ -287,4 +287,6 @@ function hello(){$('host').append($('f'),$('pv'));L.textContent='';$('ta').place
 bot('안녕하세요, AI 건축소장입니다.\n호스텔로 바꾸려는 매물의 주소와 층을 보내 주세요. 임장 사진이나 영상도 같이 보내 주시면 보고서에 넣어 드립니다.',{q:[...(old?.region?[[`지난번 매물 다시 보기: ${s.v.addr}`,async()=>{addr=old.a;ck=s.ck||{};for(const k of['stair','ill'])if(s.v[k])$(k).value=s.v[k];await run(old.a,floorOf(s.v.addr))}]]:[]),['예시 매물로 보기',sample],['어떤 걸 검토하나요?',()=>reply2('뭘 할 수 있')]]});look()}
 function sample(){demo=true;addr='가상 매물 (대전 동구)';ck={c1:'예',c3:'아니오',c4:'예',c6:'예'};for(const[k,x]of Object.entries({floor:3,tot:5,area:132,use:'근린생활시설',zone:'상업지역',fire:'예',school:'표시 없음',stair:'1개',ill:'모름'}))$(k).value=x;look();bot('실제가 아닌 가상 매물로 보여 드리겠습니다.');report()}
 $('new').onclick=()=>{hello();scrollTo({top:0})};hello();
+/* 시험용: ?img=f1110,f1150 이면 이 사이트의 fig 사진을 첨부한다 */
+{const q=(new URLSearchParams(location.search).get('img')||'').split(',').filter(x=>/^f\d{4}$/.test(x)).slice(0,8);if(q.length)Promise.all(q.map(async x=>new File([await(await fetch(`../fig/${x}.jpg`)).blob()],x+'.jpg',{type:'image/jpeg'}))).then(take).catch(()=>{})}
 }</script></body></html>
