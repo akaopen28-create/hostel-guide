@@ -203,7 +203,7 @@ NUM=/[가-힣0-9]+(?:로|길|동|리|가)\s*(?:산\s*)?\d+(?:-\d+)?(?![\d-]|번?
 function addrOf(t){const m=t.match(NUM);if(!m)return null;const e=m.index+m[0].length,h=t.slice(0,e),r=h.search(RX),g=h.match(/[가-힣]+(?:시|군|구)\s/),region=r>=0||!!g;return{a:h.slice(r>=0?r:g?g.index:m.index).replace(/\s+/g,' ').trim(),region}}
 const fname=f=>f<0?`지하 ${-f}층`:f+'층',flo=()=>$('floor').value===''?null:+$('floor').value,mine=()=>photos.filter(p=>p.s);
 const HOW=()=>[['건물 정보 직접 넣기',form]];
-const post=(b,ms=100000)=>fetch(REV,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY,apikey:KEY},body:JSON.stringify(b),signal:AbortSignal.timeout(ms)}).then(r=>r.json());
+const post=(b,ms=120000)=>fetch(REV,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY,apikey:KEY},body:JSON.stringify(b),signal:AbortSignal.timeout(ms)}).then(r=>r.json());
 post({mode:'status'},15000).then(j=>{AI=!!j.ready;if(AI){$('i1').textContent='판정은 정해진 기준표로 하고, 사진 판독과 기준표에 없는 질문은 AI(구글 Gemini)가 답합니다. AI는 틀릴 수 있습니다.';$('i2').textContent='주소는 건물 정보를 조회할 때 전송합니다. 동의하고 보낸 사진(영상은 고른 장면)과 기준표에 없는 질문은 구글로 전송되며, 구글이 서비스 개선에 쓰거나 검수자가 볼 수 있습니다. 이 사이트는 사진과 대화를 저장하지 않습니다. 직접 답한 현장 내용과 주소만 이 기기에 남습니다.'}}).catch(()=>{});
 const agree=v=>{try{if(v!=null)localStorage.setItem('sojangAI',v);return localStorage.getItem('sojangAI')}catch{return agree.v=v??agree.v}};let no1=false;
 const unread=()=>AI&&!no1?mine().filter(p=>!p.r):[];
