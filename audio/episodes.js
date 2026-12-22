@@ -91,8 +91,8 @@ window.EPISODES = [
     notes: []
   },
   {
-    id: 'day09', label: 'DAY 09', dur: '06:56',
-    title: '호스텔이 가능한 용도지역',
+    id: 'day08', label: 'DAY 08', dur: '06:25',
+    title: '상대보호구역, 심의 준비와 신청',
     pages: '',
     notesTitle: '',
     notes: []
