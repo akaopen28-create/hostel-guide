@@ -36,8 +36,8 @@ input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var
 <label for="addr">매물 주소와 층</label><form id="ff"><input id="addr" autocomplete="off" maxlength="120" placeholder="예: 대전 동구 ○○로 12, 3층"><button id="go">검토하기</button></form>
 <div class="row"><button type="button" id="demo">예시 매물로 보기</button></div><p id="st" role="status"></p></div></header>
 <main id="main" hidden>
-<section class="band np"><div class="in"><h2>건물 정보</h2><p class="sub">정부 사이트 화면의 글을 복사해 붙여 넣으면 칸이 자동으로 채워집니다. 두 사이트 모두 로그인이 필요 없습니다.</p>
-<ol class="how"><li><a href="https://www.eum.go.kr" target="_blank" rel="noopener">토지이음</a>에서 주소를 검색해 결과 화면을 엽니다. 용도지역, 방화지구, 보호구역이 나옵니다.</li><li><a href="https://seereal.lh.or.kr" target="_blank" rel="noopener">씨:리얼</a>에서 지번을 검색하고 ‘건물’의 대장 줄을 눌러 층별 면적을 펼칩니다. 매물 층이 안 보이면 다음 쪽을 누릅니다.</li><li>화면마다 전체 선택(Ctrl+A, 맥은 ⌘A)하고 복사해 아래 칸에 붙여 넣습니다.</li></ol>
+<section class="band np"><div class="in"><h2>건물 정보</h2><p class="sub">정부 사이트 ‘씨:리얼’ 화면의 글을 한 번만 붙여 넣으면 칸이 자동으로 채워집니다. 로그인은 필요 없습니다.</p>
+<ol class="how"><li><a href="https://seereal.lh.or.kr" target="_blank" rel="noopener">씨:리얼</a>에서 ‘빠른 주소검색’에 시·구를 포함한 주소를 넣습니다.</li><li>결과 아래쪽 ‘건물기본정보’ 목록의 줄을 눌러 층별 면적을 펼칩니다. 매물 층이 안 보이면 목록의 다음 쪽을 누릅니다.</li><li>화면 전체를 선택(Ctrl+A, 맥은 ⌘A)하고 복사해 아래 칸에 붙여 넣습니다.</li></ol>
 <label for="pa" style="font-weight:600">화면 글 붙여넣기</label><textarea id="pa" rows="2" placeholder="여기에 붙여 넣으세요"></textarea><p id="pm" role="status"></p><div id="f"></div>
 <h2 style="margin-top:36px">현장에서 볼 것</h2><p class="sub">임장 가서 눌러 주세요. 안 고른 항목은 보고서에 ‘확인’으로 남습니다.</p><div id="ck"></div>
 <h2 style="margin-top:36px">현장 사진과 영상</h2><p class="sub">올린 뒤 사진에서 걱정되는 곳을 누르면 화살표가 생깁니다. 무엇인지 고르면 검토 의견이 보고서에 들어갑니다. 영상은 또렷한 장면만 골라 사진으로 바꿉니다. 사진은 이 기기 밖으로 나가지 않습니다.</p>
@@ -163,7 +163,7 @@ function fill(){const id=$('bld').value.split('|')[0],b=data.buildings?.find(x=>
 const cat=u=>/숙박/.test(u)?'숙박시설':/근린생활|소매점|음식점|사무소/.test(u)?'근린생활시설':/업무|오피스텔/.test(u)?'업무시설·사무실':/주택|아파트|기숙사/.test(u)?'주택':/판매/.test(u)?'판매시설':u.trim()?'그 밖':null;
 if(b){if(b.up)set('tot',b.up);set('use',cat(b.use));const fs=(data.floors||[]).filter(x=>x.id==b.id&&f!=null&&x.no==f);if(fs.length){set('area',+fs.reduce((s,x)=>s+x.area,0).toFixed(2));const u=[...new Set(fs.map(x=>cat(x.use+' '+x.etc)).filter(Boolean))];if(u.length==1)set('use',u[0])}else if(src.area){$('area').value='';delete src.area}}
 if(data.land){const n=data.land.map(l=>l.name).join(' '),z=/전용주거/.test(n)?'전용주거지역':/일반주거/.test(n)?'일반주거지역':/준주거/.test(n)?'준주거지역':/준공업/.test(n)?'준공업지역':/상업지역/.test(n)?'상업지역':/녹지|공업|관리지역|농림/.test(n)?'그 밖':null;set('zone',z);set('fire',/방화지구/.test(n)?'예':'아니오');set('school',/절대보호구역/.test(n)?'절대보호구역':/상대보호구역/.test(n)?'상대보호구역':'표시 없음')}mark()}
-const MSG={not_ready:'아래 순서대로 정부 사이트 화면의 글을 붙여 넣으면 칸이 채워집니다.',not_found:'이 주소를 찾지 못했습니다. 도로명과 번호를 확인하거나 아래 칸을 직접 채워 주세요.',too_many:'잠시 뒤에 다시 눌러 주세요. 아래 칸을 직접 채워도 됩니다.'};
+const MSG={not_ready:'아래 순서대로 씨:리얼 화면의 글을 붙여 넣으면 칸이 채워집니다.',not_found:'이 주소를 찾지 못했습니다. 도로명과 번호를 확인하거나 아래 칸을 직접 채워 주세요.',too_many:'잠시 뒤에 다시 눌러 주세요. 아래 칸을 직접 채워도 됩니다.'};
 async function go(e){e?.preventDefault();const a=$('addr').value.trim();if(a.length<5){$('st').textContent='시·구와 도로명, 번호까지 넣어 주세요.';$('addr').focus();return}
 if(demo||a!==go.last){if(go.last||demo)clearPh();for(const[k,,t]of F)$(k).value=Array.isArray(t)?(t[0]??''):'';ck={}}demo=false;go.last=a;src={};data=null;$('pm').textContent='';$('bw').hidden=true;const fl=floorOf(a);if(fl!=null)$('floor').value=fl;mark();$('go').disabled=true;$('st').textContent='건물과 토지 정보를 찾는 중입니다.';let m='';
 try{const clean=a.replace(/[,(].*$/,'').replace(/\s*(지하\s*\d*|\d+)\s*층.*$/,'').trim(),r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY,apikey:KEY},body:JSON.stringify({address:clean}),signal:AbortSignal.timeout(40000)}),j=await r.json();
@@ -175,7 +175,7 @@ const fl=[...t.matchAll(/(지\s*\d+|\d+)\s*층?\s+(지하|지상)\s+[^\d\n\t]+\s
 if(m||fl.length){const old=d.buildings?.[0]?.id=='p'?d.floors:[];d.buildings=[{id:'p',use:m?m[1]:d.buildings?.[0]?.use||'',up:0}];d.floors=[...old.filter(o=>!fl.some(n=>n.no==o.no)),...fl];$('bw').hidden=true;$('bld').innerHTML='<option value="p"></option>';got.push('현재 용도')}
 if(!got.length)return'읽을 수 있는 내용을 찾지 못했습니다. 주소를 검색한 결과 화면에서 전체 선택 후 복사했는지 확인해 주세요.';data=d;fill();upd();const f=$('floor').value;
 let n='';if(d.floors?.length){if(f==='')n=' 매물 층을 넣으면 면적도 채웁니다.';else if(d.floors.some(x=>x.no==f))got.push(`${f}층 면적`);else n=` ${f}층 면적은 이 화면에 없습니다. 씨:리얼 층 목록의 다음 쪽을 복사해 주세요.`}
-const j=t.match(/소재지\s+([^\n\t]*\d)/);return`채운 항목: ${got.join(', ')}.${n}${j?` 읽은 땅은 ‘${j[1].trim()}’입니다. 매물이 맞는지 확인해 주세요.`:' 매물과 같은 주소인지 확인해 주세요.'}`}
+const j=t.match(/소재지\s+([^\n\t]*\d)/)||t.match(/\(([가-힣]+(?:시|도) [가-힣 ]+(?:동|리|가|로) (?:산 ?)?\d+(?:-\d+)?)\)/);return`채운 항목: ${got.join(', ')}.${n}${j?` 읽은 땅은 ‘${j[1].trim()}’입니다. 매물이 맞는지 확인해 주세요.`:' 매물과 같은 주소인지 확인해 주세요.'}`}
 $('pa').oninput=e=>{const t=e.target.value;if(t.length<20)return;e.target.value='';$('pm').textContent=paste(t)};
 $('ff').onsubmit=go;$('f').oninput=e=>{delete src[e.target.id];if(data&&/^(bld|floor)$/.test(e.target.id))fill();mark();upd()};
 $('demo').addEventListener('click',()=>$('pm').textContent='');$('ck').onchange=e=>{ck[e.target.name]=e.target.value;draw()};
