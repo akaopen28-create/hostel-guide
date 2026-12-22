@@ -92,7 +92,7 @@ window.EPISODES = [
   },
   {
     id: 'day09', label: 'DAY 09', dur: '06:56',
-    title: '호스텔 1일 1학습 DAY 09',
+    title: '호스텔이 가능한 용도지역',
     pages: '',
     notesTitle: '',
     notes: []
