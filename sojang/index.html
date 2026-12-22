@@ -217,7 +217,7 @@ const info=()=>rows(val()).map(r=>`${r[0]}: ${r[1]||'모름'}`).join(', ');
 function photosFirst(then){const U=unread();if(!U.length)return then();if(agree()=='1')return readPhotos(U).then(then);const yes=()=>{pend=null;agree('1');return readPhotos(unread()).then(then)},no=()=>{pend=null;no1=true;return then()};
 pend=t=>/^(네|넵|예|응|좋|그래|보내)/.test(t.trim())?yes():/^(아니|아뇨|싫|안)/.test(t.trim())?no():false;pend.again=()=>photosFirst(then);
 bot(`사진 ${U.length}장을 AI가 읽고 소방·건축 기준으로 판단하겠습니다. 그러려면 사진을 구글 AI로 보내야 합니다.\n구글이 서비스 개선에 쓰거나 검수자가 볼 수 있으니, 얼굴·연락처·서류가 나온 사진은 보내지 마세요.`,{q:[['보내고 판독받기',yes],['보내지 않고 계속',no]]})}
-async function readPhotos(U){const id=ep,w=bot(`사진 ${U.length}장을 소방·건축 기준으로 살펴보고 있습니다`,{c:'wait'});lock(true);end();let j;
+async function readPhotos(U){const id=ep,w=bot(`사진 ${U.length}장을 소방·건축 기준으로 살펴보고 있습니다. 보통 30초쯤, 붐비면 1분 넘게 걸립니다`,{c:'wait'});lock(true);end();let j;
 try{for(let k=0;k<U.length;k+=8){const G=U.slice(k,k+8),r=await post({mode:'read',info:info(),images:await Promise.all(G.map(b64))});if(id!=ep)return;if(r.error){j=r;break}
 for(const p of G){p.r=1;p.w=null}for(const f of r.findings){const p=G[f.photo-1];p.m.push({x:f.x,y:f.y,ai:f,i:f.kind})}
 if(PS)for(const x of['fire','arch','facility','fireEasy','archEasy','facilityEasy'])PS[x]=[PS[x],r[x]].filter(Boolean).join(' ');else PS=r;PQ.push(...r.questions.filter(q=>!/위반|무단|직통계단|건물주|건축물대장/.test(q)))}}catch{j={error:'net'}}
