@@ -36,9 +36,9 @@ input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var
 <label for="addr">매물 주소와 층</label><form id="ff"><input id="addr" autocomplete="off" maxlength="120" placeholder="예: 대전 동구 ○○로 12, 3층"><button id="go">검토하기</button></form>
 <div class="row"><button type="button" id="demo">예시 매물로 보기</button></div><p id="st" role="status"></p></div></header>
 <main id="main" hidden>
-<section class="band np"><div class="in"><h2>건물 정보</h2><p class="sub">정부 사이트 ‘씨:리얼’ 화면의 글을 한 번만 붙여 넣으면 칸이 자동으로 채워집니다. 로그인은 필요 없습니다.</p>
+<section class="band np"><div class="in"><h2>건물 정보</h2><div id="pw"><p class="sub">자동 조회가 안 될 때는 정부 사이트 ‘씨:리얼’ 화면의 글을 붙여 넣으면 칸이 채워집니다. 로그인은 필요 없습니다.</p>
 <ol class="how"><li><a href="https://seereal.lh.or.kr" target="_blank" rel="noopener">씨:리얼</a>에서 ‘빠른 주소검색’에 시·구를 포함한 주소를 넣습니다.</li><li>결과 아래쪽 ‘건물기본정보’ 목록의 줄을 눌러 층별 면적을 펼칩니다. 매물 층이 안 보이면 목록의 다음 쪽을 누릅니다.</li><li>화면 전체를 선택(Ctrl+A, 맥은 ⌘A)하고 복사해 아래 칸에 붙여 넣습니다.</li></ol>
-<label for="pa" style="font-weight:600">화면 글 붙여넣기</label><textarea id="pa" rows="2" placeholder="여기에 붙여 넣으세요"></textarea><p id="pm" role="status"></p><div id="f"></div>
+<label for="pa" style="font-weight:600">화면 글 붙여넣기</label><textarea id="pa" rows="2" placeholder="여기에 붙여 넣으세요"></textarea></div><p id="pm" role="status"></p><div id="f"></div>
 <h2 style="margin-top:36px">현장에서 볼 것</h2><p class="sub">임장 가서 눌러 주세요. 안 고른 항목은 보고서에 ‘확인’으로 남습니다.</p><div id="ck"></div>
 <h2 style="margin-top:36px">현장 사진과 영상</h2><p class="sub">올린 뒤 사진에서 걱정되는 곳을 누르면 화살표가 생깁니다. 무엇인지 고르면 검토 의견이 보고서에 들어갑니다. 영상은 또렷한 장면만 골라 사진으로 바꿉니다. 사진은 이 기기 밖으로 나가지 않습니다.</p>
 <p style="margin-top:12px"><button type="button" id="up">사진, 영상 올리기</button></p><input type="file" id="pick" accept="image/*,video/*" multiple hidden><p id="ps" role="status"></p><div id="ph"></div></div></section>
@@ -47,7 +47,7 @@ input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var
 <footer class="band np"><div class="in sub"><p>직접 입력한 내용은 이 기기에만 저장되고, 정부 자료와 사진은 저장하지 않으니 필요하면 보고서를 PDF로 저장해 주세요. 주소는 건물 정보를 조회할 때만 전송하고, 붙여 넣은 글은 전송하지 않습니다. 이 도구는 AI가 아니라 정해진 기준표로 판단합니다.</p><p style="margin-top:10px">자동 조회 자료: 국토교통부 브이월드(V-World) 오픈API, 국토교통부 건축HUB 건축물대장정보(공공데이터포털)</p><p style="margin-top:10px"><a href="../">고마운 숙박왕 호스텔 창업 가이드</a></p></div></footer>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const FN='https://wbfyjdzbicusxqopqpmv.supabase.co/functions/v1/building-lookup',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndiZnlqZHpiaWN1c3hxb3BxcG12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODYzNDIsImV4cCI6MjExMjU2MjM0Mn0.H5dwaawV-UIYdd_3a5izyWNvUKZ9dGv2ZS-HJss-e4M';
+const FN='https://wbfyjdzbicusxqopqpmv.supabase.co/functions/v1/building-lookup?forceFunctionRegion=ap-northeast-2',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndiZnlqZHpiaWN1c3hxb3BxcG12Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5ODYzNDIsImV4cCI6MjExMjU2MjM0Mn0.H5dwaawV-UIYdd_3a5izyWNvUKZ9dGv2ZS-HJss-e4M';
 const LV={bad:'위험',warn:'주의',ask:'확인',ok:'양호'},VD={go:'추진 가능',cond:'조건부 추진',risk:'계약 보류'};
 const F=[['bld','건물 (여러 동일 때)',[]],['floor','매물 층 (지하는 -1)','n'],['tot','지상 층수','n'],['area','용도변경할 면적 (㎡)','n'],['use','현재 용도',['모름','근린생활시설','업무시설·사무실','주택','판매시설','숙박시설','그 밖']],['zone','용도지역',['모름','상업지역','준주거지역','일반주거지역','전용주거지역','준공업지역','그 밖']],['fire','방화지구',['모름','예','아니오']],['school','교육환경보호구역',['모름','절대보호구역','상대보호구역','표시 없음']],['stair','직통계단 수',['모름','1개','2개 이상']],['ill','위반건축물 표시',['모름','있음','없음']]];
 const CK=[
@@ -168,7 +168,7 @@ async function go(e){e?.preventDefault();const a=$('addr').value.trim();if(a.len
 if(demo||a!==go.last){if(go.last||demo)clearPh();for(const[k,,t]of F)$(k).value=Array.isArray(t)?(t[0]??''):'';ck={}}demo=false;go.last=a;src={};data=null;$('pm').textContent='';$('bw').hidden=true;const fl=floorOf(a);if(fl!=null)$('floor').value=fl;mark();$('go').disabled=true;$('st').textContent='건물과 토지 정보를 찾는 중입니다.';let m='';
 try{const clean=a.replace(/[,(].*$/,'').replace(/\s*(지하\s*\d*|\d+)\s*층.*$/,'').trim(),r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+KEY,apikey:KEY},body:JSON.stringify({address:clean}),signal:AbortSignal.timeout(40000)}),j=await r.json();
 if(j.error)m=MSG[j.error]||'지금은 자동 조회가 되지 않습니다. 아래 칸을 직접 채워 주세요.';else{data=j;const B=j.buildings||[];$('bld').innerHTML=B.map((b,i)=>`<option value="${esc(b.id)}">${esc(b.name||`${i+1}번 건물`)} (${esc(b.total)}㎡)</option>`).join('');$('bw').hidden=B.length<2;fill();m=`${j.jibun||'이 주소'}의 정부 자료를 불러왔습니다.${j.land&&B.length?'':' 일부 항목은 나오지 않아 직접 채워 주세요.'}`}}catch{m='지금은 자동 조회가 되지 않습니다. 아래 칸을 직접 채워 주세요.'}
-$('go').disabled=false;$('st').textContent=m;$('main').hidden=false;upd()}
+$('go').disabled=false;$('pw').hidden=!!(data?.land&&data?.buildings?.length);$('st').textContent=m;$('main').hidden=false;upd()}
 function paste(t){const got=[],d=data||{};let m=t.match(/지역\s*[·ㆍ]?\s*지구\s*등\s*지정\s*여부([\s\S]*?)(?:확인도면|토지이용계획도)/);
 if(m&&/지역|지구/.test(m[1])){d.land=[...new Set(m[1].match(/[가-힣0-9]+(?:지역|지구|구역|특구)/g)||[])].map(name=>({name}));got.push('용도지역, 방화지구, 보호구역')}
 const fl=[...t.matchAll(/(지\s*\d+|\d+)\s*층?\s+(지하|지상)\s+[^\d\n\t]+\s+([\d,]+\.\d+)\s+([^\n\t]+)/g)].map(x=>({id:'p',no:(x[2]=='지하'?-1:1)*x[1].replace(/\D/g,''),area:+x[3].replace(/,/g,''),use:'',etc:x[4].trim()}));m=t.match(/주용도명?\s+([가-힣0-9]+)/);
