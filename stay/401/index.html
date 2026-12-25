@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>더그루 루프탑 숙소 안내</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="더그루 루프탑 숙소 안내">
+<meta property="og:description" content="필요한 버튼을 눌러 확인하세요">
+<meta property="og:image" content="https://akaopen28-create.github.io/hostel-guide/stay/401/hero.jpg">
+<meta property="og:url" content="https://akaopen28-create.github.io/hostel-guide/stay/401/">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121c25);--ink:light-dark(#15293a,#eef5fb);--soft:light-dark(#4a6072,#afc2d2);--tile:light-dark(#e6f3fd,#1f3242);--blue:light-dark(#a8d5f7,#9ccdf2);--on:#0f2c44;--line:light-dark(#cfe2f1,#324859);--mark:light-dark(#0b5f9e,#9ccdf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:clip}
+main{max-width:640px;margin:auto;padding-bottom:100px}
+h1,h2,h3{font-family:"Do Hyeon","Noto Sans KR",sans-serif;font-weight:400;line-height:1.1;margin:0}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}h2:focus{outline:0}
+svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.gate{max-width:420px;margin:22vh auto;padding:0 24px}.gate h1{font-size:34px}
+</style>
+</head>
+<body>
+<div id="app"><div class="gate"><p>안내를 불러오는 중입니다.</p></div></div>
+<script>
+{
+const root=document.getElementById('app'),[K]=location.hash.slice(1).split('.');
+const fail=m=>{root.innerHTML='<div class="gate"><h1>숙소 안내</h1><p></p></div>';root.querySelector('p').textContent=m};
+const start=()=>{
+const $=s=>[...document.querySelectorAll(s)],home=document.getElementById('home'),toast=document.getElementById('toast');
+$('.v header').forEach(h=>h.insertAdjacentHTML('afterbegin','<a href="#home" aria-label="홈으로"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>'));
+$('a[href^="#"]').forEach(a=>{a.dataset.v=a.getAttribute('href').slice(1);a.href='#'+K+(a.dataset.v==='home'?'':'.'+a.dataset.v)});
+let first=true;
+const show=()=>{
+  const id=location.hash.split('.')[1]||'home',v=document.getElementById('v-'+id);
+  home.hidden=!!v;$('.v').forEach(x=>x.hidden=x!==v);
+  $('.tab a').forEach(a=>a.dataset.v===(v?id:'home')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  scrollTo(0,0);
+  if(v&&!first){const h=v.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})}
+  first=false;
+};
+addEventListener('hashchange',show);show();
+let t;
+const say=m=>{toast.textContent=m;clearTimeout(t);t=setTimeout(()=>toast.textContent='',2200)};
+$('[data-copy]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);say('복사했습니다')}catch{say('복사가 안 되면 글자를 길게 눌러 주세요')}});
+$('.pic').forEach(b=>b.onclick=()=>{const z=b.classList.toggle('z');b.scrollLeft=z?b.clientWidth*.65:0});
+};
+(async()=>{
+  if(!K){addEventListener('hashchange',()=>location.reload());return fail('전용 링크로만 열 수 있습니다. 호스트에게 받으신 링크 전체를 눌러 주세요.')}
+  let d;
+  try{const r=await fetch('data.bin',{cache:'no-cache'});if(!r.ok)throw 0;d=await r.arrayBuffer()}
+  catch{return fail('안내를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.')}
+  try{
+    const raw=Uint8Array.from(atob(K.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},key,d.slice(12));
+    root.innerHTML=new TextDecoder().decode(out);
+  }catch{return fail('링크가 올바르지 않습니다. 호스트에게 받으신 링크 전체를 다시 눌러 주세요.')}
+  start();
+})();
+}
+</script>
+</body>
+</html>
